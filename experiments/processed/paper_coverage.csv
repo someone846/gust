@@ -1,0 +1,121 @@
+field,system,initial_rate,bits,status,data_origin,samples,statistic,reason,source,security_report
+Goldilocks,Gust[RS],1/2,20,verified,paper measurement,3,median,,raw/paper-gust/rs-n20-r2-S2,security/paper/rs-n20-r2-S2.json
+Goldilocks,Gust[RS],1/2,22,verified,paper measurement,3,median,,raw/paper-gust/rs-n22-r2-S2,security/paper/rs-n22-r2-S2.json
+Goldilocks,Gust[RS],1/2,24,verified,paper measurement,3,median,,raw/paper-gust/rs-n24-r2-S2,security/paper/rs-n24-r2-S2.json
+Goldilocks,Gust[RS],1/2,26,verified,paper measurement,3,median,,raw/paper-gust/rs-n26-r2-S2,security/paper/rs-n26-r2-S2.json
+Goldilocks,Gust[RS],1/2,28,verified,paper measurement,3,median,,raw/paper-gust/rs-n28-r2-S2,security/paper/rs-n28-r2-S2.json
+Goldilocks,Gust[RS],1/2,30,verified,paper measurement,2,median,,raw/paper-gust-n30/rs-n30-r2-S2,security/paper/rs-n30-r2-S2.json
+Goldilocks,Gust[RS],1/4,20,verified,paper measurement,3,median,,raw/paper-gust-r4/rs-n20-r4-S2,security/paper/rs-n20-r4-S2.json
+Goldilocks,Gust[RS],1/4,22,verified,paper measurement,3,median,,raw/paper-gust-r4/rs-n22-r4-S2,security/paper/rs-n22-r4-S2.json
+Goldilocks,Gust[RS],1/4,24,verified,paper measurement,3,median,,raw/paper-gust-r4/rs-n24-r4-S2,security/paper/rs-n24-r4-S2.json
+Goldilocks,Gust[RS],1/4,26,verified,paper measurement,3,median,,raw/paper-gust-r4/rs-n26-r4-S2,security/paper/rs-n26-r4-S2.json
+Goldilocks,Gust[RS],1/4,28,verified,paper measurement,3,median,,raw/paper-gust-r4/rs-n28-r4-S2,security/paper/rs-n28-r4-S2.json
+Goldilocks,Gust[RS],1/4,30,verified,paper measurement,1,median,,raw/paper-gust-n30-r4/rs-n30-r4-S2,security/paper/rs-n30-r4-S2.json
+Goldilocks,Gust[HFCRS],1/2,20,verified,paper measurement,3,median,,raw/paper-gust/hfc-rs-n20-r2-S2-rank-one,security/paper/hfc-rs-n20-r2-S2.json
+Goldilocks,Gust[HFCRS],1/2,22,verified,paper measurement,3,median,,raw/paper-gust/hfc-rs-n22-r2-S2-rank-one,security/paper/hfc-rs-n22-r2-S2.json
+Goldilocks,Gust[HFCRS],1/2,24,verified,paper measurement,3,median,,raw/paper-gust/hfc-rs-n24-r2-S2-rank-one,security/paper/hfc-rs-n24-r2-S2.json
+Goldilocks,Gust[HFCRS],1/2,26,verified,paper measurement,3,median,,raw/paper-gust/hfc-rs-n26-r2-S2-rank-one,security/paper/hfc-rs-n26-r2-S2.json
+Goldilocks,Gust[HFCRS],1/2,28,verified,paper measurement,3,median,,raw/paper-gust/hfc-rs-n28-r2-S2-rank-one,security/paper/hfc-rs-n28-r2-S2.json
+Goldilocks,Gust[HFCRS],1/2,30,verified,paper measurement,2,median,,raw/paper-gust-n30/hfc-rs-n30-r2-S2-rank-one,security/paper/hfc-rs-n30-r2-S2.json
+Goldilocks,Gust[HFCRS],1/4,20,verified,paper measurement,3,median,,raw/paper-gust-r4/hfc-rs-n20-r4-S2-rank-one,security/paper/hfc-rs-n20-r4-S2.json
+Goldilocks,Gust[HFCRS],1/4,22,verified,paper measurement,3,median,,raw/paper-gust-r4/hfc-rs-n22-r4-S2-rank-one,security/paper/hfc-rs-n22-r4-S2.json
+Goldilocks,Gust[HFCRS],1/4,24,verified,paper measurement,3,median,,raw/paper-gust-r4/hfc-rs-n24-r4-S2-rank-one,security/paper/hfc-rs-n24-r4-S2.json
+Goldilocks,Gust[HFCRS],1/4,26,verified,paper measurement,3,median,,raw/paper-gust-r4/hfc-rs-n26-r4-S2-rank-one,security/paper/hfc-rs-n26-r4-S2.json
+Goldilocks,Gust[HFCRS],1/4,28,verified,paper measurement,3,median,,raw/paper-gust-r4/hfc-rs-n28-r4-S2-rank-one,security/paper/hfc-rs-n28-r4-S2.json
+Goldilocks,Gust[HFCRS],1/4,30,verified,paper measurement,1,median,,raw/paper-gust-n30-r4/hfc-rs-n30-r4-S2-rank-one,security/paper/hfc-rs-n30-r4-S2.json
+Goldilocks,WHIR,1/2,20,verified,prior verified run,3,median,,raw/pcs-refresh-whir-r2/whir-n20,
+Goldilocks,WHIR,1/2,22,verified,prior verified run,3,median,,raw/pcs-refresh-whir-r2/whir-n22,
+Goldilocks,WHIR,1/2,24,verified,prior verified run,3,median,,raw/pcs-refresh-whir-r2/whir-n24,
+Goldilocks,WHIR,1/2,26,verified,prior verified run,3,median,,raw/pcs-refresh-whir-r2/whir-n26,
+Goldilocks,WHIR,1/2,28,verified,prior verified run,3,median,,raw/pcs-refresh-whir-r2/whir-n28,
+Goldilocks,WHIR,1/2,30,verified,prior verified run,1,median,,raw/pcs-refresh-whir-r2/whir-n30,
+Goldilocks,WHIR,1/4,20,verified,prior verified run,3,median,,raw/pcs-refresh-whir-r4/whir-n20,
+Goldilocks,WHIR,1/4,22,verified,prior verified run,3,median,,raw/pcs-refresh-whir-r4/whir-n22,
+Goldilocks,WHIR,1/4,24,verified,prior verified run,3,median,,raw/pcs-refresh-whir-r4/whir-n24,
+Goldilocks,WHIR,1/4,26,verified,prior verified run,3,median,,raw/pcs-refresh-whir-r4/whir-n26,
+Goldilocks,WHIR,1/4,28,verified,prior verified run,3,median,,raw/pcs-refresh-whir-r4/whir-n28,
+Goldilocks,WHIR,1/4,30,verified,prior verified run,1,median,,raw/pcs-refresh-whir-r4-retry/whir-n30,
+Goldilocks,BaseFold[RS],1/2,20,verified,published archive,3,median,,raw/paper-archives/basefold.csv,
+Goldilocks,BaseFold[RS],1/2,22,verified,published archive,3,median,,raw/paper-archives/basefold.csv,
+Goldilocks,BaseFold[RS],1/2,24,verified,paper measurement,3,median,,raw/paper-native/basefold-rs-n24/attempt-001,
+Goldilocks,BaseFold[RS],1/2,26,verified,paper measurement,3,median,,raw/paper-native/basefold-rs-n26/attempt-001,
+Goldilocks,BaseFold[RS],1/2,28,verified,paper measurement,3,median,,raw/paper-native/basefold-rs-n28/attempt-001,
+Goldilocks,BaseFold[RS],1/2,30,allocation_failure,,,,,raw/paper-native/basefold-rs-n30/attempt-002/result.json,
+Goldilocks,BaseFold[RS],1/4,20,unavailable,,,,no native rate-quarter profile in this cohort,,
+Goldilocks,BaseFold[RS],1/4,22,unavailable,,,,no native rate-quarter profile in this cohort,,
+Goldilocks,BaseFold[RS],1/4,24,unavailable,,,,no native rate-quarter profile in this cohort,,
+Goldilocks,BaseFold[RS],1/4,26,unavailable,,,,no native rate-quarter profile in this cohort,,
+Goldilocks,BaseFold[RS],1/4,28,unavailable,,,,no native rate-quarter profile in this cohort,,
+Goldilocks,BaseFold[RS],1/4,30,unavailable,,,,no native rate-quarter profile in this cohort,,
+Goldilocks,HyperFold[RS],1/2,20,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+Goldilocks,HyperFold[RS],1/2,22,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+Goldilocks,HyperFold[RS],1/2,24,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+Goldilocks,HyperFold[RS],1/2,26,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+Goldilocks,HyperFold[RS],1/2,28,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+Goldilocks,HyperFold[RS],1/2,30,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+Goldilocks,HyperFold[RS],1/4,20,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+Goldilocks,HyperFold[RS],1/4,22,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+Goldilocks,HyperFold[RS],1/4,24,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+Goldilocks,HyperFold[RS],1/4,26,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+Goldilocks,HyperFold[RS],1/4,28,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+Goldilocks,HyperFold[RS],1/4,30,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+M127,Gust[HFC],1/2,20,verified,paper measurement,3,median,,raw/paper-gust/hfc-n20-r2-S2-rank-one,security/paper/hfc-n20-r2-S2.json
+M127,Gust[HFC],1/2,22,verified,paper measurement,3,median,,raw/paper-gust/hfc-n22-r2-S2-rank-one,security/paper/hfc-n22-r2-S2.json
+M127,Gust[HFC],1/2,24,verified,paper measurement,3,median,,raw/paper-gust/hfc-n24-r2-S2-rank-one,security/paper/hfc-n24-r2-S2.json
+M127,Gust[HFC],1/2,26,verified,paper measurement,3,median,,raw/paper-gust/hfc-n26-r2-S2-rank-one,security/paper/hfc-n26-r2-S2.json
+M127,Gust[HFC],1/2,28,verified,paper measurement,3,median,,raw/paper-gust/hfc-n28-r2-S2-rank-one,security/paper/hfc-n28-r2-S2.json
+M127,Gust[HFC],1/2,30,verified,paper measurement,2,median,,raw/paper-gust-n30/hfc-n30-r2-S2-rank-one,security/paper/hfc-n30-r2-S2.json
+M127,Gust[HFC],1/4,20,verified,paper measurement,3,median,,raw/paper-gust-r4/hfc-n20-r4-S2-rank-one,security/paper/hfc-n20-r4-S2.json
+M127,Gust[HFC],1/4,22,verified,paper measurement,3,median,,raw/paper-gust-r4/hfc-n22-r4-S2-rank-one,security/paper/hfc-n22-r4-S2.json
+M127,Gust[HFC],1/4,24,verified,paper measurement,3,median,,raw/paper-gust-r4/hfc-n24-r4-S2-rank-one,security/paper/hfc-n24-r4-S2.json
+M127,Gust[HFC],1/4,26,verified,paper measurement,3,median,,raw/paper-gust-r4/hfc-n26-r4-S2-rank-one,security/paper/hfc-n26-r4-S2.json
+M127,Gust[HFC],1/4,28,verified,paper measurement,3,median,,raw/paper-gust-r4/hfc-n28-r4-S2-rank-one,security/paper/hfc-n28-r4-S2.json
+M127,Gust[HFC],1/4,30,verified,paper measurement,1,median,,raw/paper-gust-n30-r4/hfc-n30-r4-S2-rank-one,security/paper/hfc-n30-r4-S2.json
+M127,HyperFold[QA],1/2,20,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+M127,HyperFold[QA],1/2,22,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+M127,HyperFold[QA],1/2,24,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+M127,HyperFold[QA],1/2,26,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+M127,HyperFold[QA],1/2,28,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+M127,HyperFold[QA],1/2,30,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+M127,HyperFold[QA],1/4,20,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+M127,HyperFold[QA],1/4,22,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+M127,HyperFold[QA],1/4,24,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+M127,HyperFold[QA],1/4,26,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+M127,HyperFold[QA],1/4,28,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+M127,HyperFold[QA],1/4,30,verified,published archive,,mean,,raw/paper-archives/hyperfold.csv,
+M127,BaseFold[QA],1/2,20,verified,published archive,3,median,,raw/paper-archives/basefold.csv,
+M127,BaseFold[QA],1/2,22,verified,published archive,3,median,,raw/paper-archives/basefold.csv,
+M127,BaseFold[QA],1/2,24,verified,paper measurement,3,median,,raw/paper-native/basefold-qa-n24/attempt-001,
+M127,BaseFold[QA],1/2,26,verified,paper measurement,3,median,,raw/paper-native/basefold-qa-n26/attempt-001,
+M127,BaseFold[QA],1/2,28,verified,paper measurement,3,median,,raw/paper-native/basefold-qa-n28/attempt-001,
+M127,BaseFold[QA],1/2,30,allocation_failure,,,,,raw/paper-native/basefold-qa-n30/attempt-002/result.json,
+M127,BaseFold[QA],1/4,20,unavailable,,,,no native rate-quarter profile in this cohort,,
+M127,BaseFold[QA],1/4,22,unavailable,,,,no native rate-quarter profile in this cohort,,
+M127,BaseFold[QA],1/4,24,unavailable,,,,no native rate-quarter profile in this cohort,,
+M127,BaseFold[QA],1/4,26,unavailable,,,,no native rate-quarter profile in this cohort,,
+M127,BaseFold[QA],1/4,28,unavailable,,,,no native rate-quarter profile in this cohort,,
+M127,BaseFold[QA],1/4,30,unavailable,,,,no native rate-quarter profile in this cohort,,
+M127,Brakedown,1/2,20,verified,audited archive,3,median,,raw/paper-archives/brakedown.csv,
+M127,Brakedown,1/2,22,verified,audited archive,3,median,,raw/paper-archives/brakedown.csv,
+M127,Brakedown,1/2,24,verified,paper measurement,3,median,,raw/paper-native/brakedown-n24/attempt-002,
+M127,Brakedown,1/2,26,verified,paper measurement,3,median,,raw/paper-native/brakedown-n26/attempt-002,
+M127,Brakedown,1/2,28,verified,paper measurement,3,median,,raw/paper-native/brakedown-n28/attempt-002,
+M127,Brakedown,1/2,30,verified,audited archive,3,median,,raw/paper-archives/brakedown.csv,
+M127,Brakedown,1/4,20,unavailable,,,,no native rate-quarter profile in this cohort,,
+M127,Brakedown,1/4,22,unavailable,,,,no native rate-quarter profile in this cohort,,
+M127,Brakedown,1/4,24,unavailable,,,,no native rate-quarter profile in this cohort,,
+M127,Brakedown,1/4,26,unavailable,,,,no native rate-quarter profile in this cohort,,
+M127,Brakedown,1/4,28,unavailable,,,,no native rate-quarter profile in this cohort,,
+M127,Brakedown,1/4,30,unavailable,,,,no native rate-quarter profile in this cohort,,
+M127,Quasar D3,1/2,20,unavailable,,,,no matched D3 parameter ledger,,
+M127,Quasar D3,1/2,22,verified,audited archive,3,median,,raw/paper-archives/quasar-d3.csv,
+M127,Quasar D3,1/2,24,verified,paper measurement,3,median,,raw/paper-native/quasar-d3-n24/attempt-001,
+M127,Quasar D3,1/2,26,verified,paper measurement,3,median,,raw/paper-native/quasar-d3-n26/attempt-001,
+M127,Quasar D3,1/2,28,verified,paper measurement,3,median,,raw/paper-native/quasar-d3-n28/attempt-001,
+M127,Quasar D3,1/2,30,unavailable,,,,no matched D3 parameter ledger,,
+M127,Quasar D3,1/4,20,unavailable,,,,no native rate-quarter profile in this cohort,,
+M127,Quasar D3,1/4,22,unavailable,,,,no native rate-quarter profile in this cohort,,
+M127,Quasar D3,1/4,24,unavailable,,,,no native rate-quarter profile in this cohort,,
+M127,Quasar D3,1/4,26,unavailable,,,,no native rate-quarter profile in this cohort,,
+M127,Quasar D3,1/4,28,unavailable,,,,no native rate-quarter profile in this cohort,,
+M127,Quasar D3,1/4,30,unavailable,,,,no native rate-quarter profile in this cohort,,

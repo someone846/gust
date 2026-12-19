@@ -1,0 +1,2 @@
+FRI arities [5, 5, 5, 5]
+RESULT {"system":"Binius","k":30,"sample":0,"field":"BinaryField128b","field_bits":128,"security_bits":100,"inverse_rate":4,"hash":"Groestl256","threads":32,"commit_ms":384720.074708,"open_ms":321044.017311,"verify_ms":10.998794,"prover_ms":705764.092019,"proof_bytes":623904,"verified":true}

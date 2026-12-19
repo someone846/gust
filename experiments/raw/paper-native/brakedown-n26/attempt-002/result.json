@@ -1,0 +1,145 @@
+{
+  "status": "ok",
+  "runs": [
+    {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63",
+        "/usr/bin/time",
+        "-f",
+        "%M",
+        "-o",
+        "$WORKSPACE/hypershift/experiments/raw/paper-native/brakedown-n26/attempt-002/rss-0.kib",
+        "$WORKSPACE/results/shepherding/revision/plonkish/target/release/examples/pcs_compare",
+        "brakedown-calibrated",
+        "26",
+        "1",
+        "32",
+        "18",
+        "2070",
+        "1",
+        "0.1"
+      ],
+      "elapsed_s": 8.631817834975664
+    },
+    {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63",
+        "/usr/bin/time",
+        "-f",
+        "%M",
+        "-o",
+        "$WORKSPACE/hypershift/experiments/raw/paper-native/brakedown-n26/attempt-002/rss-1.kib",
+        "$WORKSPACE/results/shepherding/revision/plonkish/target/release/examples/pcs_compare",
+        "brakedown-calibrated",
+        "26",
+        "1",
+        "32",
+        "18",
+        "2070",
+        "1",
+        "0.1"
+      ],
+      "elapsed_s": 10.286773976986296
+    },
+    {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63",
+        "/usr/bin/time",
+        "-f",
+        "%M",
+        "-o",
+        "$WORKSPACE/hypershift/experiments/raw/paper-native/brakedown-n26/attempt-002/rss-2.kib",
+        "$WORKSPACE/results/shepherding/revision/plonkish/target/release/examples/pcs_compare",
+        "brakedown-calibrated",
+        "26",
+        "1",
+        "32",
+        "18",
+        "2070",
+        "1",
+        "0.1"
+      ],
+      "elapsed_s": 9.183964675001334
+    },
+    {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63",
+        "/usr/bin/time",
+        "-f",
+        "%M",
+        "-o",
+        "$WORKSPACE/hypershift/experiments/raw/paper-native/brakedown-n26/attempt-002/rss-3.kib",
+        "$WORKSPACE/results/shepherding/revision/plonkish/target/release/examples/pcs_compare",
+        "brakedown-calibrated",
+        "26",
+        "1",
+        "32",
+        "18",
+        "2070",
+        "1",
+        "0.1"
+      ],
+      "elapsed_s": 8.632062791031785
+    }
+  ],
+  "samples": [
+    {
+      "setup_ms": 2435.465472,
+      "commit_ms": 4930.782629,
+      "open_ms": 221.255044,
+      "verify_ms": 648.058801,
+      "commitment_bytes": 32,
+      "proof_bytes": 18125888,
+      "row_log": 18,
+      "qa_queries": 2070,
+      "projections": 1,
+      "verified": true,
+      "rss_kib": 4164048,
+      "sample": 1
+    },
+    {
+      "setup_ms": 1972.209459,
+      "commit_ms": 4316.903187,
+      "open_ms": 202.912518,
+      "verify_ms": 650.459751,
+      "commitment_bytes": 32,
+      "proof_bytes": 18125888,
+      "row_log": 18,
+      "qa_queries": 2070,
+      "projections": 1,
+      "verified": true,
+      "rss_kib": 4165044,
+      "sample": 2
+    },
+    {
+      "setup_ms": 1996.732128,
+      "commit_ms": 3632.866053,
+      "open_ms": 198.875398,
+      "verify_ms": 648.802199,
+      "commitment_bytes": 32,
+      "proof_bytes": 18125888,
+      "row_log": 18,
+      "qa_queries": 2070,
+      "projections": 1,
+      "verified": true,
+      "rss_kib": 4163488,
+      "sample": 3
+    }
+  ]
+}

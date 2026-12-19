@@ -1,7 +1,7 @@
 use crate::{
     Params, Profile, Result,
     code::{Word, leaves_batch},
-    field::modulus,
+    field::{BASE_BYTES, Base, modulus},
     merkle_batch,
     params::prefix,
     pcs::VerifyClock,
@@ -26,8 +26,15 @@ pub struct PathMetrics {
 }
 
 pub struct Paths {
-    pub leaves: Vec<[u64; 48]>,
+    pub leaves: Vec<[Base; 48]>,
     pub nodes: Vec<Digest>,
+}
+
+#[derive(Default)]
+pub struct BuildMetrics {
+    pub sparse: Duration,
+    pub hash: Duration,
+    pub upper: Duration,
 }
 
 pub struct Tree {
@@ -52,13 +59,13 @@ impl MerkleHash {
             node: make(5),
         }
     }
-    fn leaf(&self, leaf: &[u64]) -> Digest {
-        let mut bytes = [0; 404];
+    fn leaf(&self, leaf: &[Base]) -> Digest {
+        let mut bytes = [0; 20 + 48 * BASE_BYTES];
         bytes[..20].copy_from_slice(&self.leaf);
-        for (a, b) in leaf.iter().zip(bytes[20..].chunks_exact_mut(8)) {
+        for (a, b) in leaf.iter().zip(bytes[20..].chunks_exact_mut(BASE_BYTES)) {
             b.copy_from_slice(&a.to_le_bytes());
         }
-        *blake3::hash(&bytes[..20 + leaf.len() * 8]).as_bytes()
+        *blake3::hash(&bytes[..20 + leaf.len() * BASE_BYTES]).as_bytes()
     }
     fn node(&self, a: &Digest, b: &Digest) -> Digest {
         let mut bytes = [0; 84];
@@ -83,7 +90,7 @@ fn subtree<const C: u64>(
     n: usize,
     kernel: Kernel,
     heap: &mut [Digest],
-    mut leaf: impl FnMut(usize, &[u64]),
+    mut leaf: impl FnMut(usize, &[Base]),
 ) {
     let hash = MerkleHash::new::<C>(i);
     leaves_batch(pp, i, word, start, n, kernel, |j, row| {
@@ -94,6 +101,7 @@ fn subtree<const C: u64>(
 }
 
 impl Tree {
+    #[cfg(all(test, not(feature = "m127")))]
     pub fn build<const C: u64>(
         pp: &Params<C>,
         i: usize,
@@ -101,19 +109,77 @@ impl Tree {
         height: u8,
         kernel: Kernel,
     ) -> Self {
-        let count = pp.profile.leaves(i);
+        Self::build_measured(pp, i, word, height, kernel, &mut BuildMetrics::default())
+    }
+
+    pub fn build_measured<const C: u64>(
+        pp: &Params<C>,
+        i: usize,
+        word: &Word,
+        height: u8,
+        kernel: Kernel,
+        metrics: &mut BuildMetrics,
+    ) -> Self {
+        let count = pp.leaves(i);
         let height = height.min(count.ilog2() as u8);
         let n = 1 << height;
         let upper = count / n;
         let mut top = vec![[0; 32]; 2 * upper];
-        top[upper..].par_iter_mut().enumerate().for_each_init(
-            || vec![[0; 32]; 2 * n],
-            |heap, (j, root)| {
-                subtree(pp, i, word, j * n, n, kernel, heap, |_, _| {});
-                *root = heap[1];
-            },
-        );
+        if cfg!(feature = "verify-profile") {
+            let width = pp.profile.leaf_words(i);
+            let hash = MerkleHash::new::<C>(i);
+            let (sparse, hashing) = top[upper..]
+                .par_iter_mut()
+                .enumerate()
+                .map_init(
+                    || (vec![[0; 32]; 2 * n], vec![0; n * width]),
+                    |(heap, scratch), (j, root)| {
+                        let start = j * n;
+                        let sparse = start + n > pp.native(i);
+                        let generated = Instant::now();
+                        if sparse {
+                            leaves_batch(pp, i, word, start, n, kernel, |k, row| {
+                                let k = (k - start) * width;
+                                scratch[k..k + width].copy_from_slice(row);
+                            });
+                        }
+                        let sparse_time = if sparse {
+                            generated.elapsed()
+                        } else {
+                            Duration::ZERO
+                        };
+                        let hashing = Instant::now();
+                        if sparse {
+                            for (out, row) in heap[n..].iter_mut().zip(scratch.chunks_exact(width))
+                            {
+                                *out = hash.leaf(row);
+                            }
+                            parents(&hash, heap);
+                        } else {
+                            subtree(pp, i, word, start, n, kernel, heap, |_, _| {});
+                        }
+                        *root = heap[1];
+                        (sparse_time, hashing.elapsed())
+                    },
+                )
+                .reduce(
+                    || (Duration::ZERO, Duration::ZERO),
+                    |(a, b), (c, d)| (a + c, b + d),
+                );
+            metrics.sparse = sparse;
+            metrics.hash = hashing;
+        } else {
+            top[upper..].par_iter_mut().enumerate().for_each_init(
+                || vec![[0; 32]; 2 * n],
+                |heap, (j, root)| {
+                    subtree(pp, i, word, j * n, n, kernel, heap, |_, _| {});
+                    *root = heap[1];
+                },
+            );
+        }
+        let finish = VerifyClock::now();
         parents(&MerkleHash::new::<C>(i), &mut top);
+        metrics.upper = finish.elapsed();
         Self { top, height }
     }
 
@@ -134,7 +200,7 @@ impl Tree {
     ) -> (Paths, PathMetrics) {
         let start = Instant::now();
         let n = 1 << self.height;
-        let count = pp.profile.leaves(i);
+        let count = pp.leaves(i);
         let schedule = schedule(count, unique);
         // All missing nodes below the stored top tree belong to a queried subtree.
         let boundary = count / n * 2;
@@ -259,7 +325,7 @@ pub struct AuthMetrics {
     pub layout_time: Duration,
 }
 
-#[cfg(test)]
+#[cfg(all(test, not(feature = "m127")))]
 pub fn check<const C: u64>(
     profile: Profile,
     i: usize,
@@ -267,11 +333,12 @@ pub fn check<const C: u64>(
     paths: &Paths,
     root: &Digest,
 ) -> Result<()> {
-    check_legacy::<C>(profile, i, unique, paths, root, None).map(|_| ())
+    check_legacy::<C>(profile, profile.leaves(i), i, unique, paths, root, None).map(|_| ())
 }
 
 pub fn check_legacy<const C: u64>(
     profile: Profile,
+    n: usize,
     i: usize,
     unique: &[usize],
     paths: &Paths,
@@ -280,7 +347,6 @@ pub fn check_legacy<const C: u64>(
 ) -> Result<Digest> {
     let h = MerkleHash::new::<C>(i);
     let width = profile.leaf_words(i);
-    let n = profile.leaves(i);
     let t = VerifyClock::now();
     let mut layer: Vec<_> = unique
         .iter()
@@ -382,7 +448,7 @@ impl BatchLayout {
 
 fn batch_leaves<const N: usize>(
     h: &MerkleHash,
-    leaves: &[[u64; 48]],
+    leaves: &[[Base; 48]],
     out: &mut [Digest],
     simd: bool,
     mut metrics: Option<&mut AuthMetrics>,
@@ -392,7 +458,7 @@ fn batch_leaves<const N: usize>(
     for leaf in leaves {
         let mut bytes = [0; N];
         bytes[..20].copy_from_slice(&h.leaf);
-        for (dst, &word) in bytes[20..].chunks_exact_mut(8).zip(leaf) {
+        for (dst, &word) in bytes[20..].chunks_exact_mut(BASE_BYTES).zip(leaf) {
             dst.copy_from_slice(&word.to_le_bytes());
         }
         messages.push(bytes);
@@ -419,10 +485,18 @@ pub fn check_batch<const C: u64>(
     let h = MerkleHash::new::<C>(i);
     let mut layer = vec![[0; 32]; paths.leaves.len()];
     let mut next = layer.clone();
-    match width {
-        12 => batch_leaves::<116>(&h, &paths.leaves, &mut layer, simd, metrics.as_deref_mut()),
-        16 => batch_leaves::<148>(&h, &paths.leaves, &mut layer, simd, metrics.as_deref_mut()),
-        48 => batch_leaves::<404>(&h, &paths.leaves, &mut layer, simd, metrics.as_deref_mut()),
+    match (BASE_BYTES, width) {
+        (8, 12) => batch_leaves::<116>(&h, &paths.leaves, &mut layer, simd, metrics.as_deref_mut()),
+        (8, 16) | (16, 8) => {
+            batch_leaves::<148>(&h, &paths.leaves, &mut layer, simd, metrics.as_deref_mut())
+        }
+        (8, 48) => batch_leaves::<404>(&h, &paths.leaves, &mut layer, simd, metrics.as_deref_mut()),
+        (16, 16) => {
+            batch_leaves::<276>(&h, &paths.leaves, &mut layer, simd, metrics.as_deref_mut())
+        }
+        (16, 32) => {
+            batch_leaves::<532>(&h, &paths.leaves, &mut layer, simd, metrics.as_deref_mut())
+        }
         _ => return Err("invalid leaf width"),
     }
     let mut template = [0; 84];
@@ -463,10 +537,10 @@ pub fn check_batch<const C: u64>(
     Ok(layer[0])
 }
 
-pub fn decode_leaf<const C: u64>(bytes: &[u8]) -> Result<[u64; 48]> {
+pub fn decode_leaf<const C: u64>(bytes: &[u8]) -> Result<[Base; 48]> {
     let mut out = [0; 48];
-    for (a, b) in out.iter_mut().zip(bytes.chunks_exact(8)) {
-        *a = u64::from_le_bytes(b.try_into().unwrap());
+    for (a, b) in out.iter_mut().zip(bytes.chunks_exact(BASE_BYTES)) {
+        *a = Base::from_le_bytes(b.try_into().unwrap());
         if *a >= modulus::<C>() {
             return Err("noncanonical leaf element");
         }

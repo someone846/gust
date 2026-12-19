@@ -1,0 +1,80 @@
+{
+  "config": {
+    "id": "hfc-rs-n24-S2",
+    "schedule": "S2",
+    "schedule_aliases": [
+      "S4"
+    ],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 24,
+    "pow": 0,
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      231,
+      82,
+      49,
+      34
+    ],
+    "modeled_interactive_bits": "105.609480740725066455938869533223743608998858",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 44564480,
+    "sparse_parity_muladds_build": 165543936
+  },
+  "binary_sha256": "517acfbd607bb71325a92f510ce783265f4f591302146889ea9b2486191d8913",
+  "cpus": [
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127
+  ],
+  "numa_memory_policy": "default first-touch",
+  "reencode": false,
+  "verifier_threads": [
+    1,
+    32
+  ],
+  "verify_reps": 3,
+  "timeout_s": 180,
+  "rlimit_as_gib": 24
+}

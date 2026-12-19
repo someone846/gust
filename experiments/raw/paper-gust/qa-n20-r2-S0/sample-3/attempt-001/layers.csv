@@ -1,0 +1,4 @@
+base,expansion,refresh_mode,transform_table_bytes,round,n,k,native_n,L,t,queries,leaf_bytes,path_bytes,protocol_bytes,kernel_or_local_ms,layout_ms,root_ms,root_sparse_worker_ms,root_hash_worker_ms,root_upper_ms,transpose_ms,rank_one_ms
+Qa,DistinctSparse,reencode,559104,0,131072,65536,131072,1,0,519,66432,115936,1128,9.706550,1.588680,4.262356,0.000000,0.000000,0.000000,4.461041,0.000000
+Qa,DistinctSparse,reencode,559104,1,8192,4096,8192,1,0,520,195072,53536,1048,0.845201,1.488697,1.888587,0.000000,0.000000,0.000000,0.573054,0.000000
+Qa,DistinctSparse,reencode,559104,2,512,256,512,1,0,524,129024,4608,7112,0.050731,0.252866,0.403620,0.000000,0.000000,0.000000,0.000000,0.000000

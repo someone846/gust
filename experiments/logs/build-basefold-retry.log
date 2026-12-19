@@ -1,0 +1,7 @@
+error: failed to load source for dependency `halo2curves`
+
+Caused by:
+  unable to update https://github.com/han0110/halo2curves?branch=feature%2Fhash-to-curve#421537b5
+
+Caused by:
+  can't checkout from 'https://github.com/han0110/halo2curves': you are in the offline mode (--offline)

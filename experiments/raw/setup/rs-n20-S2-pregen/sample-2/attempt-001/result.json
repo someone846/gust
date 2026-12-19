@@ -1,0 +1,124 @@
+{
+  "status": "ok",
+  "generation": {
+    "status": "ok",
+    "exit_code": 0,
+    "argv": [
+      "taskset",
+      "-c",
+      "32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63",
+      "$WORKSPACE/hypershift/experiments/.build/setup/release/gust",
+      "prove",
+      "--domain",
+      "gold",
+      "--base-code",
+      "rs",
+      "--bits",
+      "20",
+      "--pow",
+      "0",
+      "--threads",
+      "32",
+      "--sample",
+      "26012002",
+      "--setup-seed",
+      "26012102",
+      "--factors",
+      "1,4,16",
+      "--weights",
+      "0,20,16",
+      "--query-counts",
+      "216,80,48",
+      "--verify-reps",
+      "3",
+      "--out",
+      "experiments/raw/setup/rs-n20-S2-pregen/sample-2/attempt-001",
+      "--precompute-sparse"
+    ],
+    "elapsed_s": 0.21757872798480093
+  },
+  "verification": {
+    "verify-1-wire": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "32",
+        "$WORKSPACE/hypershift/experiments/.build/setup/release/gust",
+        "verify",
+        "experiments/raw/setup/rs-n20-S2-pregen/sample-2/attempt-001/instance.bin",
+        "--threads",
+        "1",
+        "--reps",
+        "3",
+        "--samples",
+        "experiments/raw/setup/rs-n20-S2-pregen/sample-2/attempt-001/verify-1-wire.csv"
+      ],
+      "elapsed_s": 0.06719527096720412
+    },
+    "verify-1-container": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "32",
+        "$WORKSPACE/hypershift/experiments/.build/setup/release/gust",
+        "verify",
+        "experiments/raw/setup/rs-n20-S2-pregen/sample-2/attempt-001/instance.bin",
+        "--threads",
+        "1",
+        "--reps",
+        "3",
+        "--samples",
+        "experiments/raw/setup/rs-n20-S2-pregen/sample-2/attempt-001/verify-1-container.csv",
+        "--include-container-parse"
+      ],
+      "elapsed_s": 0.11767189996317029
+    },
+    "verify-32-wire": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63",
+        "$WORKSPACE/hypershift/experiments/.build/setup/release/gust",
+        "verify",
+        "experiments/raw/setup/rs-n20-S2-pregen/sample-2/attempt-001/instance.bin",
+        "--threads",
+        "32",
+        "--reps",
+        "3",
+        "--samples",
+        "experiments/raw/setup/rs-n20-S2-pregen/sample-2/attempt-001/verify-32-wire.csv"
+      ],
+      "elapsed_s": 0.06771030102390796
+    },
+    "verify-32-container": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63",
+        "$WORKSPACE/hypershift/experiments/.build/setup/release/gust",
+        "verify",
+        "experiments/raw/setup/rs-n20-S2-pregen/sample-2/attempt-001/instance.bin",
+        "--threads",
+        "32",
+        "--reps",
+        "3",
+        "--samples",
+        "experiments/raw/setup/rs-n20-S2-pregen/sample-2/attempt-001/verify-32-container.csv",
+        "--include-container-parse"
+      ],
+      "elapsed_s": 0.11747524602105841
+    }
+  },
+  "commitment_sha256": "6f8e7a8661054c739e24207fcc1c1385fe779a69f1b9f1cece49e6f1bccc54d1",
+  "root_hex": "b684ca313dca2f11115bddd861118147baef6ec58a3192c93ab53ca32fd10c10",
+  "setup_seed_hex": "a70c4ed974cb0cd53b6d2e35edaa40732799d71e38e491b13e2425ccd908e246",
+  "instance_sha256": "f18be2aaf99c14e6b80a74a2649b9c5f03456e2ec718b0295637d48faa326b1f"
+}

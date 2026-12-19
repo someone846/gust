@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95",
+    "/usr/bin/time",
+    "-f",
+    "%M",
+    "-o",
+    "$WORKSPACE/hypershift/experiments/raw/baselines/whir-n26/sample-2/rss-kib.txt",
+    "$WORKSPACE/hypershift/compare-whir/target/release/hypershift-compare-whir",
+    "matched-pow0",
+    "26",
+    "26012002",
+    "32",
+    "$WORKSPACE/hypershift/experiments/raw/baselines/whir-n26/sample-2"
+  ],
+  "elapsed_s": 13.33858791802777,
+  "binary_sha256": "12bff9fb45c249b4fc3f40a70e0dd384042587bbea1f14b18973bff709f6b32d",
+  "scope": "native single-opening Johnson RBR; PoW zero; not a two-adaptive-opening certification"
+}

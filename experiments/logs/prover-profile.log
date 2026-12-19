@@ -1,0 +1,16 @@
+hfc-rs-n24-S2-reencode warmup-0 ok
+hfc-rs-n24-S2-reencode sample-1 ok
+hfc-rs-n24-S2-reencode sample-2 ok
+hfc-rs-n24-S2-reencode sample-3 ok
+hfc-rs-n24-S2 warmup-0 ok
+hfc-rs-n24-S2 sample-1 ok
+hfc-rs-n24-S2 sample-2 ok
+hfc-rs-n24-S2 sample-3 ok
+hfc-rs-n24-S2-reencode-rank-one warmup-0 ok
+hfc-rs-n24-S2-reencode-rank-one sample-1 ok
+hfc-rs-n24-S2-reencode-rank-one sample-2 ok
+hfc-rs-n24-S2-reencode-rank-one sample-3 ok
+hfc-rs-n24-S2-rank-one warmup-0 ok
+hfc-rs-n24-S2-rank-one sample-1 ok
+hfc-rs-n24-S2-rank-one sample-2 ok
+hfc-rs-n24-S2-rank-one sample-3 ok

@@ -1,0 +1,22 @@
+[
+  {
+    "system": "Binius",
+    "k": 26,
+    "sample": 0,
+    "field": "BinaryField128b",
+    "field_bits": 128,
+    "security_bits": 100,
+    "inverse_rate": 2,
+    "hash": "Groestl256",
+    "threads": 32,
+    "commit_ms": 10749.11178,
+    "open_ms": 14998.642082,
+    "verify_ms": 9.487511,
+    "prover_ms": 25747.753862,
+    "proof_bytes": 593120,
+    "verified": true,
+    "verify_32_ms": 9.487511,
+    "commit_bytes": 32,
+    "total_bytes": 593152
+  }
+]

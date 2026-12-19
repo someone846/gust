@@ -1,44 +1,55 @@
-use crate::{E, Params, field::*, simd::Kernel};
+use crate::{E, Params, base_kernel, field::*, simd::Kernel};
 use rayon::prelude::*;
+use std::time::{Duration, Instant};
 
 pub enum Word {
-    Base(Vec<u64>),
-    Ext(Vec<u64>),
+    Base(Vec<Base>),
+    Ext(Vec<Base>),
 }
 
 impl Word {
     pub fn bytes(&self) -> usize {
         match self {
-            Self::Base(v) | Self::Ext(v) => v.capacity() * 8,
+            Self::Base(v) | Self::Ext(v) => v.capacity() * BASE_BYTES,
         }
     }
 }
 
 // Initial bottom encodings are grouped by the remaining message branch prefix.
 // The outermost 16 branches are interleaved in the SIMD lanes throughout.
-pub fn initial<const C: u64>(pp: &Params<C>, msg: &[u64], kernel: Kernel) -> Word {
-    let blocks = msg.len() / 16 / 256;
-    let branch = msg.len() / 16;
+pub fn initial<const C: u64>(pp: &Params<C>, msg: &[Base], kernel: Kernel) -> Word {
+    Word::Base(hfc_interleaved(pp, 0, msg, kernel))
+}
+
+fn hfc_interleaved<const C: u64>(
+    pp: &Params<C>,
+    start: usize,
+    msg: &[Base],
+    kernel: Kernel,
+) -> Vec<Base> {
+    let outer = pp.profile.arity(start);
+    let blocks = msg.len() / outer / 256;
+    let branch = msg.len() / outer;
     let mut word = vec![0; msg.len() * 2];
-    word.par_chunks_mut(512 * 16)
+    word.par_chunks_mut(512 * outer)
         .enumerate()
         .for_each(|(j, out)| {
-            for a in 0..16 {
-                let input: &[u64; 256] = msg[a * branch + j * 256..][..256].try_into().unwrap();
+            for a in 0..outer {
+                let input: &[Base; 256] = msg[a * branch + j * 256..][..256].try_into().unwrap();
                 for k in 0..256 {
-                    out[k * 16 + a] = input[k];
-                    out[(256 + k) * 16 + a] = kernel.dot::<C>(input, &pp.r[k]);
+                    out[k * outer + a] = input[k];
+                    out[(256 + k) * outer + a] = kernel.dot::<C>(input, &pp.r[k]);
                 }
             }
         });
     let mut n = 512;
     let mut groups = blocks;
-    for layer in (0..pp.profile.rounds() - 1).rev() {
+    for layer in (start..pp.profile.rounds() - 1).rev() {
         let arity = pp.profile.arity(layer + 1);
-        let block_words = arity * 16;
+        let block_words = arity * outer;
         groups /= arity;
         let mut next = vec![0; word.len()];
-        let step = n * 16;
+        let step = n * outer;
         next.par_chunks_mut(block_words * 128)
             .enumerate()
             .for_each(|(block, output)| {
@@ -46,16 +57,15 @@ pub fn initial<const C: u64>(pp: &Params<C>, msg: &[u64], kernel: Kernel) -> Wor
                     let id = block * 128 + j;
                     let (group, k) = (id / n, id % n);
                     let d = pp.diagonals(layer, k);
-                    for (b, lane) in chunk.chunks_exact_mut(16).enumerate() {
+                    for (b, lane) in chunk.chunks_exact_mut(outer).enumerate() {
                         let edges = std::array::from_fn::<_, 16, _>(|a| {
                             (
-                                (group * arity + a) * step + k * 16,
+                                (group * arity + a) * step + k * outer,
                                 mul::<C>(d[a], pp.h[a][b]),
                             )
                         });
-                        let mut out = [0; 16];
-                        kernel.row::<C, 16>(&mut out, &word, &edges[..arity]);
-                        lane.copy_from_slice(&out);
+                        debug_assert_eq!(outer, 16);
+                        kernel.row::<C, 16>(lane.try_into().unwrap(), &word, &edges[..arity]);
                     }
                 }
             });
@@ -63,7 +73,75 @@ pub fn initial<const C: u64>(pp: &Params<C>, msg: &[u64], kernel: Kernel) -> Wor
         n *= arity;
     }
     debug_assert_eq!(groups, 1);
-    Word::Base(word)
+    word
+}
+
+pub fn encode_base<const C: u64>(
+    pp: &Params<C>,
+    input: &[Base],
+    kernel: Kernel,
+) -> (Word, Duration) {
+    if pp.config.base.is_hfc() {
+        return (initial(pp, input, kernel), Duration::ZERO);
+    }
+    let arity = pp.profile.arity(0);
+    let size = input.len() / arity;
+    let branches: Vec<_> = input
+        .par_chunks(size)
+        .map(|msg| base_kernel::encode(pp, 0, msg, true))
+        .collect();
+    let start = Instant::now();
+    let mut out = vec![0; pp.native(0) * arity];
+    out.par_chunks_mut(arity).enumerate().for_each(|(j, leaf)| {
+        for (v, b) in leaf.iter_mut().zip(&branches) {
+            *v = b[j];
+        }
+    });
+    (Word::Base(out), start.elapsed())
+}
+
+pub fn reencode<const C: u64>(
+    pp: &Params<C>,
+    layer: usize,
+    input: &[E],
+    kernel: Kernel,
+) -> (Word, Duration) {
+    let arity = pp.profile.arity(layer);
+    let mut layout = Duration::ZERO;
+    if pp.config.base.is_hfc() {
+        let planes: Vec<_> = (0..EXT_DEGREE)
+            .map(|plane| {
+                let start = Instant::now();
+                let input: Vec<_> = input.par_iter().map(|v| v.0[plane]).collect();
+                layout += start.elapsed();
+                hfc_interleaved(pp, layer, &input, kernel)
+            })
+            .collect();
+        let start = Instant::now();
+        let mut out = vec![0; pp.native(layer) * arity * EXT_DEGREE];
+        out.par_chunks_mut(EXT_DEGREE)
+            .enumerate()
+            .for_each(|(j, e)| {
+                for (x, p) in e.iter_mut().zip(&planes) {
+                    *x = p[j];
+                }
+            });
+        return (Word::Ext(out), layout + start.elapsed());
+    }
+    let branches: Vec<_> = input
+        .par_chunks(input.len() / arity)
+        .map(|msg| base_kernel::encode(pp, layer, msg, true))
+        .collect();
+    let start = Instant::now();
+    let mut out = vec![0; pp.native(layer) * arity * EXT_DEGREE];
+    out.par_chunks_mut(EXT_DEGREE * arity)
+        .enumerate()
+        .for_each(|(j, leaf)| {
+            for (e, b) in leaf.chunks_exact_mut(EXT_DEGREE).zip(&branches) {
+                e.copy_from_slice(&b[j].0);
+            }
+        });
+    (Word::Ext(out), start.elapsed())
 }
 
 pub fn leaves_batch<const C: u64>(
@@ -73,36 +151,34 @@ pub fn leaves_batch<const C: u64>(
     start: usize,
     count: usize,
     kernel: Kernel,
-    mut push: impl FnMut(usize, &[u64]),
+    push: impl FnMut(usize, &[Base]),
 ) {
     if let Word::Base(base) = word {
-        for j in start..start + count {
-            push(j, &base[j * 16..(j + 1) * 16]);
-        }
+        sparse_leaves::<C, 16>(pp, layer, base, start..start + count, kernel, push);
         return;
     }
     let Word::Ext(ext) = word else { unreachable!() };
     if pp.profile.arity(layer) == 4 {
-        sparse_leaves::<C, 12>(pp, layer, ext, start..start + count, kernel, push);
+        sparse_leaves::<C, { 4 * EXT_DEGREE }>(pp, layer, ext, start..start + count, kernel, push);
     } else {
-        sparse_leaves::<C, 48>(pp, layer, ext, start..start + count, kernel, push);
+        sparse_leaves::<C, { 16 * EXT_DEGREE }>(pp, layer, ext, start..start + count, kernel, push);
     }
 }
 
 fn sparse_leaves<const C: u64, const N: usize>(
     pp: &Params<C>,
     layer: usize,
-    ext: &[u64],
+    ext: &[Base],
     range: std::ops::Range<usize>,
     kernel: Kernel,
-    mut push: impl FnMut(usize, &[u64]),
+    mut push: impl FnMut(usize, &[Base]),
 ) {
     let (start, end) = (range.start, range.end);
-    let native = pp.profile.native(layer);
+    let native = pp.native(layer);
     for j in start..end.min(native) {
         push(j, &ext[j * N..(j + 1) * N]);
     }
-    let degree = pp.profile.degree(layer);
+    let degree = pp.degree(layer);
     // 1,024 graph rows per batch independent of the Merkle subtree height.
     let mut graph = Vec::with_capacity(1024);
     for begin in (start.max(native)..end).step_by(1024) {
@@ -124,7 +200,7 @@ fn sparse_leaves<const C: u64, const N: usize>(
                 }
             }
             let edges = edges[..degree].iter().map(|&(j, a)| (j * N, a));
-            let mut scaled = [(0, 0); 16];
+            let mut scaled = [(0, 0); crate::params::MAX_WEIGHT];
             scaled[..degree]
                 .iter_mut()
                 .zip(edges)
@@ -136,24 +212,26 @@ fn sparse_leaves<const C: u64, const N: usize>(
     }
 }
 
-pub fn fold_leaf<const C: u64>(row: &[u64], beta: &[E]) -> E {
-    if row.len() == 16 {
+pub fn fold_leaf<const C: u64>(row: &[Base], beta: &[E]) -> E {
+    if row.len() == beta.len() {
         row.iter()
             .zip(beta)
             .fold(E::ZERO, |s, (&a, &b)| s.add::<C>(b.scale::<C>(a)))
     } else {
-        row.chunks_exact(3).zip(beta).fold(E::ZERO, |s, (a, &b)| {
-            s.add::<C>(b.mul::<C>(E(a.try_into().unwrap())))
-        })
+        row.chunks_exact(EXT_DEGREE)
+            .zip(beta)
+            .fold(E::ZERO, |s, (a, &b)| {
+                s.add::<C>(b.mul::<C>(E(a.try_into().unwrap())))
+            })
     }
 }
 
 pub fn refresh<const C: u64>(pp: &Params<C>, layer: usize, old: &Word, beta: &[E]) -> Word {
     let arity = pp.profile.arity(layer);
-    let width = 3 * arity;
+    let width = EXT_DEGREE * arity;
     let old_width = pp.profile.leaf_words(layer - 1);
     let hinv = pp.inverse_mixing(arity);
-    let mut next = vec![0; pp.profile.native(layer) * width];
+    let mut next = vec![0; pp.native(layer) * width];
     const BATCH: usize = 256;
     next.par_chunks_mut(width * BATCH)
         .enumerate()
@@ -187,7 +265,7 @@ pub fn refresh<const C: u64>(pp: &Params<C>, layer: usize, old: &Word, beta: &[E
                         }
                     };
                 }
-                for (a, o) in out.chunks_exact_mut(3).enumerate() {
+                for (a, o) in out.chunks_exact_mut(EXT_DEGREE).enumerate() {
                     let v = mixed[..arity]
                         .iter()
                         .enumerate()
@@ -205,7 +283,7 @@ pub fn expand_queries<const C: u64>(
     query: &[usize],
     weights: &[E],
 ) -> Vec<(usize, E)> {
-    let n = pp.profile.native(layer);
+    let n = pp.native(layer);
     let mut rows = Vec::new();
     for (&j, &w) in query.iter().zip(weights) {
         if j < n {
@@ -213,7 +291,7 @@ pub fn expand_queries<const C: u64>(
         } else {
             let edges = pp.edges(layer, j - n);
             rows.extend(
-                edges[..pp.profile.degree(layer)]
+                edges[..pp.degree(layer)]
                     .iter()
                     .map(|&(k, c)| (k, w.scale::<C>(c))),
             );
@@ -230,6 +308,9 @@ pub fn adjoint<const C: u64>(
     mut rows: Vec<(usize, E)>,
     kernel: Kernel,
 ) -> Vec<E> {
+    if !pp.config.base.is_hfc() {
+        return base_kernel::transpose(pp, layer, &rows);
+    }
     rows.sort_unstable_by_key(|r| r.0);
     let mut merged: Vec<(usize, E)> = Vec::new();
     for (j, w) in rows {
@@ -241,7 +322,7 @@ pub fn adjoint<const C: u64>(
             merged.push((j, w));
         }
     }
-    let mut out = vec![E::ZERO; pp.profile.native(layer) / 2];
+    let mut out = vec![E::ZERO; pp.native(layer) / 2];
     adjoint_into(pp, layer, &merged, kernel, &mut out);
     out
 }
@@ -254,7 +335,7 @@ fn adjoint_into<const C: u64>(
     out: &mut [E],
 ) {
     if out.len() == 256 {
-        let mut parity = [[0; 256]; 3];
+        let mut parity = [[0; 256]; EXT_DEGREE];
         for &(j, w) in rows {
             if j < 256 {
                 out[j] = w;
@@ -265,7 +346,7 @@ fn adjoint_into<const C: u64>(
             }
         }
         if rows.last().is_some_and(|r| r.0 >= 256) {
-            for (v, r) in out.iter_mut().zip(&pp.rt) {
+            for (v, r) in out.iter_mut().zip(pp.rt.iter()) {
                 *v = v.add::<C>(kernel.dot3::<C>(&parity, r));
             }
         }
@@ -309,9 +390,14 @@ impl Cache {
         }
     }
     fn slot(&self, key: u32) -> usize {
-        let mut s = (key.wrapping_mul(0x9e37_79b9) >> 20) as usize;
+        let start = (key.wrapping_mul(0x9e37_79b9) >> 20) as usize;
+        let mut s = start;
         while self.keys[s] != u32::MAX && self.keys[s] != key {
             s = (s + 1) & (CACHE_SIZE - 1);
+            if s == start {
+                // Experimental query schedules can fill this fixed-size cache.
+                break;
+            }
         }
         s
     }
@@ -321,7 +407,7 @@ pub fn encode_tail<const C: u64>(pp: &Params<C>, y: &[E], kernel: Kernel) -> [E;
     let mut base = [E::ZERO; 512];
     base[..256].copy_from_slice(y);
     let planes = std::array::from_fn(|i| std::array::from_fn(|j| y[j].0[i]));
-    for (out, r) in base[256..].iter_mut().zip(&pp.r) {
+    for (out, r) in base[256..].iter_mut().zip(pp.r.iter()) {
         *out = kernel.dot3::<C>(&planes, r);
     }
     base
@@ -332,6 +418,7 @@ pub struct Tail<'a, const C: u64> {
     base: [E; 512],
     beta_h: Vec<[[E; 16]; 16]>,
     cache: Vec<Cache>,
+    memoized: bool,
 }
 
 impl<'a, const C: u64> Tail<'a, C> {
@@ -354,14 +441,24 @@ impl<'a, const C: u64> Tail<'a, C> {
             base,
             beta_h,
             cache: (0..betas.len()).map(|_| Cache::new()).collect(),
+            memoized: true,
         }
     }
+
+    pub fn independent(mut self) -> Self {
+        self.memoized = false;
+        self.cache.clear();
+        self
+    }
+
     fn native(&mut self, i: usize, j: usize) -> E {
         if i == self.beta_h.len() {
             return self.base[j];
         }
-        let slot = self.cache[i].slot(j as u32);
-        if self.cache[i].keys[slot] == j as u32 {
+        let slot = self.memoized.then(|| self.cache[i].slot(j as u32));
+        if let Some(slot) = slot
+            && self.cache[i].keys[slot] == j as u32
+        {
             return self.cache[i].values[slot];
         }
         let arity = self.pp.profile.arity(i + 1);
@@ -371,8 +468,10 @@ impl<'a, const C: u64> Tail<'a, C> {
             .zip(d)
             .fold(E::ZERO, |s, (&x, c)| s.add::<C>(x.scale::<C>(c)));
         let val = f.mul::<C>(self.native(i + 1, j / arity));
-        self.cache[i].keys[slot] = j as u32;
-        self.cache[i].values[slot] = val;
+        if let Some(slot) = slot {
+            self.cache[i].keys[slot] = j as u32;
+            self.cache[i].values[slot] = val;
+        }
         val
     }
     pub fn query(&mut self, i: usize, j: usize) -> E {
@@ -381,7 +480,7 @@ impl<'a, const C: u64> Tail<'a, C> {
             return self.native(i, j);
         }
         let edges = self.pp.edges(i, j - n);
-        edges[..self.pp.profile.degree(i)]
+        edges[..self.pp.degree(i)]
             .iter()
             .fold(E::ZERO, |s, &(j, c)| {
                 s.add::<C>(self.native(i, j).scale::<C>(c))

@@ -1,0 +1,13 @@
+error: failed to download `semver v1.0.23`
+
+Caused by:
+  unable to get packages from source
+
+Caused by:
+  failed to unpack package `semver v1.0.23`
+
+Caused by:
+  failed to create directory `$BENCHMARK_HOME/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/semver-1.0.23`
+
+Caused by:
+  Read-only file system (os error 30)

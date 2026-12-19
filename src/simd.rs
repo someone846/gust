@@ -1,31 +1,38 @@
 // AVX-512 IFMA52 dot product, adapted from the attached shift-revision/dot.hpp.
 // Each accumulator handles at most 256 products (three 52-bit terms per push).
+use crate::{
+    E,
+    field::{Base, EXT_DEGREE},
+};
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Kernel {
     Scalar,
+    #[cfg_attr(feature = "m127", allow(dead_code))]
     Ifma,
 }
 
 impl Kernel {
     pub fn select(force_scalar: bool) -> Self {
-        #[cfg(target_arch = "x86_64")]
+        #[cfg(all(target_arch = "x86_64", not(feature = "m127")))]
         if !force_scalar
             && std::arch::is_x86_feature_detected!("avx512ifma")
             && std::arch::is_x86_feature_detected!("avx512dq")
         {
             return Self::Ifma;
         }
+        let _ = force_scalar;
         Self::Scalar
     }
 
     pub fn row<const C: u64, const N: usize>(
         self,
-        out: &mut [u64; N],
-        input: &[u64],
-        edges: &[(usize, u64)],
+        out: &mut [Base; N],
+        input: &[Base],
+        edges: &[(usize, Base)],
     ) {
         debug_assert!(N > 0 && N <= 48 && edges.len() <= 256);
-        #[cfg(target_arch = "x86_64")]
+        #[cfg(all(target_arch = "x86_64", not(feature = "m127")))]
         if self == Self::Ifma {
             // The slice bounds for each SIMD load are checked in the kernel.
             unsafe { x86::row::<C, N>(out, input, edges) };
@@ -38,8 +45,8 @@ impl Kernel {
         }
     }
 
-    pub fn dot3<const C: u64>(self, x: &[[u64; 256]; 3], y: &[u64; 256]) -> crate::E {
-        #[cfg(target_arch = "x86_64")]
+    pub fn dot3<const C: u64>(self, x: &[[Base; 256]; EXT_DEGREE], y: &[Base; 256]) -> crate::E {
+        #[cfg(all(target_arch = "x86_64", not(feature = "m127")))]
         if self == Self::Ifma {
             return unsafe { x86::dot3::<C, 256>(x, y) };
         }
@@ -48,11 +55,11 @@ impl Kernel {
 
     pub fn dot_planes<const C: u64>(
         self,
-        x: &[[u64; 16]; 3],
-        y: &[u64; 16],
+        x: &[[Base; 16]; EXT_DEGREE],
+        y: &[Base; 16],
         arity: usize,
     ) -> crate::E {
-        #[cfg(target_arch = "x86_64")]
+        #[cfg(all(target_arch = "x86_64", not(feature = "m127")))]
         if arity == 16 && self == Self::Ifma {
             return unsafe { x86::dot3::<C, 16>(x, y) };
         }
@@ -63,21 +70,46 @@ impl Kernel {
         }))
     }
 
+    pub(crate) fn evaluate_polynomial<const C: u64>(
+        self,
+        coefficients: &[E],
+        points: &[Base],
+    ) -> Vec<E> {
+        let mut out = vec![E::ZERO; points.len()];
+        #[cfg(all(target_arch = "x86_64", not(feature = "m127")))]
+        let vectorized = if self == Self::Ifma {
+            let count = points.len() / 8 * 8;
+            unsafe {
+                x86::evaluate_polynomial::<C>(coefficients, &points[..count], &mut out[..count])
+            };
+            count
+        } else {
+            0
+        };
+        #[cfg(not(all(target_arch = "x86_64", not(feature = "m127"))))]
+        let vectorized = 0;
+        for (&x, value) in points[vectorized..].iter().zip(&mut out[vectorized..]) {
+            *value = crate::base_kernel::horner::<C>(coefficients, x);
+        }
+        out
+    }
+
     pub fn tail_value<const C: u64>(
         self,
         y: &[crate::E; 256],
-        planes: &[[u64; 256]; 3],
+        planes: &[[Base; 256]; EXT_DEGREE],
         z: &[crate::E],
     ) -> crate::E {
-        #[cfg(target_arch = "x86_64")]
+        #[cfg(all(target_arch = "x86_64", not(feature = "m127")))]
         if self == Self::Ifma {
             return unsafe { x86::tail_value::<C>(planes, z) };
         }
+        let _ = planes;
         crate::scan::direct_eval::<C>(y, z)
     }
 
-    pub fn dot<const C: u64>(self, x: &[u64; 256], y: &[u64; 256]) -> u64 {
-        #[cfg(target_arch = "x86_64")]
+    pub fn dot<const C: u64>(self, x: &[Base; 256], y: &[Base; 256]) -> Base {
+        #[cfg(all(target_arch = "x86_64", not(feature = "m127")))]
         if self == Self::Ifma {
             return unsafe { x86::dot::<C>(x, y) };
         }
@@ -87,7 +119,7 @@ impl Kernel {
     }
 }
 
-#[cfg(target_arch = "x86_64")]
+#[cfg(all(target_arch = "x86_64", not(feature = "m127")))]
 mod x86 {
     use crate::{
         E,
@@ -242,6 +274,43 @@ mod x86 {
         let mut d = LongDot::zero();
         d.push(a, b, _mm512_srli_epi64::<52>(b));
         d.finish::<C>()
+    }
+
+    #[target_feature(enable = "avx512f,avx512dq,avx512ifma")]
+    pub fn evaluate_polynomial<const C: u64>(coefficients: &[E], points: &[u64], out: &mut [E]) {
+        const BLOCK: usize = 8;
+        let one = _mm512_set1_epi64(1);
+        for (points, out) in points.chunks_exact(8).zip(out.chunks_exact_mut(8)) {
+            let x = unsafe { _mm512_loadu_si512(points.as_ptr().cast()) };
+            let mut powers = [one; BLOCK + 1];
+            powers[1] = x;
+            for degree in 2..=BLOCK {
+                powers[degree] = mul::<C>(powers[degree - 1], x);
+            }
+            let high = powers.map(|power| _mm512_srli_epi64::<52>(power));
+            let mut values = [_mm512_setzero_si512(); 3];
+            // Horner in x^8. Accumulate a whole coefficient block before
+            // reducing each lane, reusing the same small powers for all blocks.
+            for block in coefficients.chunks(BLOCK).rev() {
+                let mut sum = [LongDot::zero(); 3];
+                for (acc, value) in sum.iter_mut().zip(values) {
+                    acc.push(value, powers[BLOCK], high[BLOCK]);
+                }
+                for (degree, coefficient) in block.iter().enumerate() {
+                    for (acc, c) in sum.iter_mut().zip(coefficient.0) {
+                        acc.push(_mm512_set1_epi64(c as i64), powers[degree], high[degree]);
+                    }
+                }
+                values = sum.map(|acc| acc.finish::<C>());
+            }
+            let mut planes = [[0u64; 8]; 3];
+            for (plane, value) in planes.iter_mut().zip(values) {
+                unsafe { _mm512_storeu_si512(plane.as_mut_ptr().cast(), value) };
+            }
+            for (i, slot) in out.iter_mut().enumerate() {
+                *slot = E(std::array::from_fn(|p| planes[p][i]));
+            }
+        }
     }
 
     #[target_feature(enable = "avx512f,avx512dq,avx512ifma")]

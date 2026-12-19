@@ -1,0 +1,2 @@
+domain,bits,sample,threads,verify_reps,pow,field_wire_bytes,rows,row_len,codeword_len,delta,queries,proximity_reps,commit_bytes,proof_bytes,total_bytes,leaf_bytes,auth_bytes,folded_bytes,setup_ms,trim_ms,claim_ms,commit_ms,open_ms,verify_median_ms,verify_p95_ms,rss_kib,value0,value_high
+gold,20,1,8,30,0,16,64,16384,32768,0.250000000,797,3,32,2247264,2247296,816128,382560,1048576,0.440011,0.259187,1.537948,31.164584,17.318259,20.968630,22.983760,55296,4856539843847133382,0

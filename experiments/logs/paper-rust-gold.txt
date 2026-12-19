@@ -1,0 +1,16 @@
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running unittests src/lib.rs (experiments/.build/paper-gold/release/deps/gust-369b4c6e190aa7aa)
+
+running 9 tests
+test merkle_batch::tests::independent_messages ... ok
+test tests::field_and_simd ... ok
+test tests::grouped_openings_with_duplicates ... ok
+test tests::historical_rows_against_direct_encoder ... ok
+test tests::base_kernel_matrices_and_right_extension ... ok
+test tests::rs_verifier_uses_high_bit_coefficient_layout ... ok
+test tests::base_code_end_to_end_and_legacy_refresh ... ok
+test tests::scheduled_hfcrs_openings_and_legacy_equivalence ... ok
+test tests::complete_reference_and_tampering ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.06s
+

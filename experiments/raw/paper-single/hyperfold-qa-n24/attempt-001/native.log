@@ -1,0 +1,4 @@
+RESULT {"sample":0,"threads":1,"queries":476,"setup_ms":3259.849720,"commit_ms":14398.730276,"open_ms":13736.488843,"verify_ms":20.069628,"commitment_bytes":96,"proof_bytes":1920565,"verified":true}
+RESULT {"sample":1,"threads":1,"queries":476,"setup_ms":3192.927699,"commit_ms":14171.276308,"open_ms":13569.630829,"verify_ms":20.097359,"commitment_bytes":96,"proof_bytes":1920565,"verified":true}
+RESULT {"sample":2,"threads":1,"queries":476,"setup_ms":3213.720465,"commit_ms":14217.590228,"open_ms":13630.356967,"verify_ms":20.086428,"commitment_bytes":96,"proof_bytes":1920565,"verified":true}
+RESULT {"sample":3,"threads":1,"queries":476,"setup_ms":3185.479514,"commit_ms":14162.179982,"open_ms":13771.400849,"verify_ms":20.163650,"commitment_bytes":96,"proof_bytes":1920565,"verified":true}

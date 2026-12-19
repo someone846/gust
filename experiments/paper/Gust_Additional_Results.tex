@@ -1,0 +1,17 @@
+\section{Additional Performance Results}
+\label{app:gust-additional}
+
+Tables~\ref{tab:gust-gold-full} and \ref{tab:gust-m127-full} give the underlying
+measurements at $N=2^{24},2^{26},2^{28}$ at starting rate $1/2$. Prove is the
+per-sample sum of Commit and Open, summarized with the same statistic as the
+component timings. Peak RSS measures the whole process. Dashes indicate
+unavailable measurements.
+
+Table~\ref{tab:gust-quarter} gives selected rate-$1/4$ results at $N=2^{28}$.
+Gust uses a rate-$1/2$ base code and doubles the root codeword length.
+This extends the manuscript's construction, which starts from an uninflated
+root. These results describe the performance of that extension.
+
+\input{experiments/tables/paper-gold-full.tex}
+\input{experiments/tables/paper-m127-full.tex}
+\input{experiments/tables/paper-quarter.tex}

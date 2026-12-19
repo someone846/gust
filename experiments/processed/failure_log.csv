@@ -1,0 +1,8 @@
+family,config,sample,status,path
+baseline,basefold-n26,warmup-0,allocation_failure,raw/baselines/basefold-n26/warmup-0/result.json
+baseline,basefold-n28,warmup-0,allocation_failure,raw/baselines/basefold-n28/warmup-0/result.json
+baseline,binius-n28,warmup-0,allocation_failure,raw/baselines/binius-n28/warmup-0/result.json
+baseline,hyperfold-qa-n28,warmup-0,allocation_failure,raw/baselines/hyperfold-qa-n28/warmup-0/result.json
+baseline,hyperfold-rs-n28,warmup-0,allocation_failure,raw/baselines/hyperfold-rs-n28/warmup-0/result.json
+baseline,basefold-n28,warmup-0,allocation_failure,raw/baselines-n28-retry/basefold-n28/warmup-0/result.json
+baseline,binius-n28,warmup-0,timeout,raw/baselines-n28-retry/binius-n28/warmup-0/result.json

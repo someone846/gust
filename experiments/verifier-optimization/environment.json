@@ -1,0 +1,10 @@
+{
+  "cpu": 96,
+  "threads": 1,
+  "repetitions": 25,
+  "binary_sha256": {
+    "before": "0aee3c472ea965f5c3db40f8e28a02d68b88a76fc31fd1c877a0856480b0706c",
+    "after": "ea39286c888e14ff3585e6aa3f5186a363609a8cdc335985411d4c0e28835677",
+    "profile": "326f83a5c62137de2dfe2bd3283f732a7b96565c5c2c0d8c8f50cf3ef45a26fc"
+  }
+}

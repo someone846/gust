@@ -1,0 +1,4 @@
+PARAMETERS {"k":28,"field":"Mersenne127","threads":32,"inverse_rate":2,"log_rate":1,"bottom_log":6,"bottom_message":64,"bottom_codeword":128,"depth":22,"distance":0.332186814397573,"epsilon":0.05,"eta":0.000244140625,"beta":0.900743715389691,"queries":677,"security_target_bits":100,"query_component_bits":102,"distance_component_bits":102,"mca_union_events":56,"mca_error":8.0889057664263906e-32,"sumcheck_error":3.2913841823024050e-37,"query_error":1.8409412807306231e-31,"conditional_interactive_bits_estimate":100.771257611}
+VERIFIER QUERY PHASE
+CHALLENGES LENGTH 677
+RESULT {"protocol":"BaseFold-single-RS","k":28,"sample":0,"threads":32,"field":"Mersenne127","hash":"BLAKE3-256","rate":0.5,"bottom_log":6,"queries":677,"setup_ms":59460.226000,"input_ms":4862.117539,"eval_prepare_ms":1847.757902,"commit_ms":39154.737743,"open_ms":17794.002930,"prover_ms":56948.740673,"verify_ms":88.865109,"proof_bytes":17445472,"verified":true}

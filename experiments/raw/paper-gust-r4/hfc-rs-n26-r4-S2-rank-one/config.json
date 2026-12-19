@@ -1,0 +1,83 @@
+{
+  "config": {
+    "id": "hfc-rs-n26-r4-S2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 26,
+    "initial_rate": "1/4",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      2,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      20,
+      16
+    ],
+    "queries": [
+      144,
+      83,
+      49,
+      34,
+      27
+    ],
+    "oracle_symbols": 312999936,
+    "sparse_parity_muladds_build": 2289401856,
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "105.597738734631542594852483313199779726541100"
+  },
+  "binary_sha256": "2c4781f4fd3e79f54a4a504b459cbf8b2f9f5472c3ef9f927c07b6ee2b882449",
+  "cpus": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+  ],
+  "numa_memory_policy": "default first-touch",
+  "reencode": false,
+  "verifier_threads": [
+    1,
+    32
+  ],
+  "verify_reps": 10,
+  "timeout_s": 720,
+  "rlimit_as_gib": 85,
+  "rank_one": true
+}

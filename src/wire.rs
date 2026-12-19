@@ -1,6 +1,6 @@
 use crate::{
-    Commitment, E, Params, Profile, Result,
-    field::modulus,
+    CodeConfig, Commitment, E, Params, Profile, Result,
+    field::{BASE_BYTES, Base, EXT_BYTES, modulus},
     merkle::{Digest, Paths, decode_leaf},
 };
 use std::{fs, io, path::Path};
@@ -14,9 +14,9 @@ impl<'a> Reader<'a> {
         Ok(a)
     }
     pub fn elem<const C: u64>(&mut self) -> Result<E> {
-        let a = self.take(24)?;
+        let a = self.take(EXT_BYTES)?;
         let v = E(std::array::from_fn(|i| {
-            u64::from_le_bytes(a[8 * i..8 * i + 8].try_into().unwrap())
+            Base::from_le_bytes(a[BASE_BYTES * i..BASE_BYTES * (i + 1)].try_into().unwrap())
         }));
         if !v.canonical::<C>() {
             return Err("noncanonical extension element");
@@ -42,7 +42,7 @@ impl<'a> Reader<'a> {
         unique: usize,
         count: usize,
     ) -> Result<Paths> {
-        let width = words * 8;
+        let width = words * BASE_BYTES;
         let leaves = (0..unique)
             .map(|_| decode_leaf::<C>(self.take(width)?))
             .collect::<Result<_>>()?;
@@ -106,10 +106,27 @@ pub fn write_instance<const C: u64>(
     value: E,
     proof: &[u8],
 ) -> io::Result<()> {
-    let mut out = b"HSIFT001".to_vec();
+    let config = pp.config();
+    let slots = pp.profile.rounds().max(5);
+    let mut out = if slots == 6 {
+        b"GUST0004"
+    } else if pp.inflation.is_some() {
+        b"GUST0003"
+    } else if config == CodeConfig::default() {
+        b"HSIFT001"
+    } else {
+        b"HSIFT002"
+    }
+    .to_vec();
     out.extend(modulus::<C>().to_le_bytes());
     out.extend([pp.profile.bits, pp.profile.pow]);
     out.extend(pp.seed);
+    if config != CodeConfig::default() || pp.inflation.is_some() {
+        out.extend(config.encode(slots));
+    }
+    if let Some(schedule) = pp.inflation {
+        out.extend(schedule.encode(slots));
+    }
     out.extend(commitment(c));
     elems(&mut out, point);
     elems(&mut out, &[value]);
@@ -118,19 +135,45 @@ pub fn write_instance<const C: u64>(
 }
 pub fn read_instance<const C: u64>(data: &[u8]) -> Result<Instance<C>> {
     let mut r = Reader(data);
-    if r.take(8)? != b"HSIFT001" || r.nonce()? != modulus::<C>() {
+    let version = r.take(8)?;
+    let extended = version == b"GUST0004";
+    let scheduled = extended || version == b"GUST0003";
+    if !scheduled && version != b"HSIFT001" && version != b"HSIFT002"
+        || Base::from_le_bytes(r.take(BASE_BYTES)?.try_into().unwrap()) != modulus::<C>()
+    {
         return Err("wrong container version or domain");
     }
     let profile = r.take(2)?;
+    if extended != (profile[0] == 30) {
+        return Err("noncanonical schedule size");
+    }
+    let slots = if extended { 6 } else { 5 };
     let seed = r.take(32)?.try_into().unwrap();
-    let pp = Params::<C>::setup(
+    let config = if scheduled || version == b"HSIFT002" {
+        let config = CodeConfig::decode(r.take(2 + 2 * slots)?)?;
+        if !scheduled && config == CodeConfig::default() {
+            return Err("noncanonical legacy config");
+        }
+        config
+    } else {
+        CodeConfig::default()
+    };
+    let schedule = if scheduled {
+        use crate::InflationSchedule;
+        Some(InflationSchedule::decode(r.take(3 * slots)?, slots))
+    } else {
+        None
+    };
+    let pp = Params::<C>::setup_for_verification(
         Profile {
             bits: profile[0],
             pow: profile[1],
         },
         seed,
+        config,
+        schedule,
     )?;
-    let commitment = decode_commitment::<C>(r.take(80)?)?;
+    let commitment = decode_commitment::<C>(r.take(32 + 2 * EXT_BYTES)?)?;
     let point = (0..pp.profile.bits)
         .map(|_| r.elem::<C>())
         .collect::<Result<_>>()?;

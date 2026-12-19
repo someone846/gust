@@ -1,0 +1,78 @@
+{
+  "config": {
+    "id": "rs-n20-S2",
+    "schedule": "S2",
+    "schedule_aliases": [
+      "S4"
+    ],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 20,
+    "pow": 0,
+    "factors": [
+      1,
+      4,
+      16
+    ],
+    "weights": [
+      0,
+      20,
+      16
+    ],
+    "queries": [
+      216,
+      80,
+      48
+    ],
+    "modeled_interactive_bits": "105.460839373777612568266392800665950566762274",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 2752512,
+    "sparse_parity_muladds_build": 9830400
+  },
+  "binary_sha256": "0aee3c472ea965f5c3db40f8e28a02d68b88a76fc31fd1c877a0856480b0706c",
+  "cpus": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+  ],
+  "numa_memory_policy": "default first-touch",
+  "reencode": false,
+  "verifier_threads": [
+    1,
+    32
+  ],
+  "verify_reps": 3,
+  "timeout_s": 180,
+  "rlimit_as_gib": 24,
+  "precompute_sparse": true
+}

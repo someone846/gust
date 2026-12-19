@@ -1,0 +1,26 @@
+{
+  "status": "invalid_measurements",
+  "exit_code": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63",
+    "/usr/bin/time",
+    "-f",
+    "%M",
+    "-o",
+    "$WORKSPACE/hypershift/experiments/raw/paper-native/brakedown-n24/attempt-001/rss.kib",
+    "$WORKSPACE/results/shepherding/revision/plonkish/target/release/examples/pcs_compare",
+    "brakedown-calibrated",
+    "24",
+    "4",
+    "32",
+    "17",
+    "2070",
+    "1",
+    "0.1"
+  ],
+  "elapsed_s": 3.5249388329684734,
+  "rss_kib": 1290444,
+  "observed": 0
+}

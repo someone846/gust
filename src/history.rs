@@ -1,11 +1,17 @@
-use crate::{E, Params, field::mul, pcs::VerifyClock, simd::Kernel};
+use crate::{
+    E, Params,
+    field::{BASE_BYTES, Base, EXT_DEGREE, mul},
+    pcs::VerifyClock,
+    simd::Kernel,
+};
+use rayon::prelude::*;
 use std::time::Duration;
 
 /// Reusable coefficients of the deepest native mixing layer. The table is
 /// tied to its immutable Setup instance, including its field and seed.
 pub struct BottomTable<'a, const C: u64> {
     params: &'a Params<C>,
-    columns: Vec<u64>,
+    columns: Vec<Base>,
     arity: usize,
     layer: usize,
 }
@@ -36,12 +42,12 @@ impl<'a, const C: u64> BottomTable<'a, C> {
         table
     }
     pub fn bytes(&self) -> usize {
-        self.columns.len() * 8
+        self.columns.len() * BASE_BYTES
     }
     pub(crate) fn matches(&self, params: &Params<C>) -> bool {
         std::ptr::eq(self.params, params)
     }
-    fn column(&self, k: usize, b: usize) -> [u64; 16] {
+    fn column(&self, k: usize, b: usize) -> [Base; 16] {
         let start = (k * self.arity + b) * self.arity;
         let mut coeffs = [0; 16];
         coeffs[..self.arity].copy_from_slice(&self.columns[start..start + self.arity]);
@@ -63,13 +69,66 @@ pub struct HistoryMetrics {
     pub refill: Duration,
 }
 
+/// Expand every native column of each interleaved layer and then read the queries.
+pub fn dense<const C: u64>(
+    pp: &Params<C>,
+    base: &[E; 512],
+    betas: &[Vec<E>],
+    queries: &[&[usize]],
+    kernel: Kernel,
+) -> Vec<Vec<E>> {
+    let mut native = base.to_vec();
+    let mut answers = vec![Vec::new(); queries.len()];
+    for (i, indices) in queries.iter().enumerate().rev() {
+        if let Some(beta) = betas.get(i) {
+            let arity = pp.profile.arity(i + 1);
+            let planes: [[[Base; 16]; EXT_DEGREE]; 16] = std::array::from_fn(|b| {
+                std::array::from_fn(|plane| {
+                    std::array::from_fn(|a| {
+                        beta.get(a)
+                            .map_or(0, |value| mul::<C>(value.0[plane], pp.h[a][b]))
+                    })
+                })
+            });
+            let mut child = vec![E::ZERO; native.len() * arity];
+            child
+                .par_chunks_mut(arity)
+                .zip(native.par_iter())
+                .enumerate()
+                .for_each(|(k, (row, &value))| {
+                    let diagonal = pp.diagonals(i, k);
+                    for (cell, weights) in row.iter_mut().zip(&planes) {
+                        *cell = kernel
+                            .dot_planes::<C>(weights, &diagonal, arity)
+                            .mul::<C>(value);
+                    }
+                });
+            native = child;
+        }
+        answers[i] = indices
+            .iter()
+            .map(|&j| {
+                if j < native.len() {
+                    native[j]
+                } else {
+                    let edges = pp.edges(i, j - native.len());
+                    edges[..pp.degree(i)].iter().fold(E::ZERO, |sum, &(k, c)| {
+                        sum.add::<C>(native[k].scale::<C>(c))
+                    })
+                }
+            })
+            .collect();
+    }
+    answers
+}
+
 #[derive(Default)]
 struct Layer {
     coords: Vec<u32>,
     values: Vec<E>,
     // Terms remain in original query order, including repeated queries
     // and repeated positions inside sparse rows.
-    terms: Vec<(u32, u64)>,
+    terms: Vec<(u32, Base)>,
     offsets: Vec<usize>,
 }
 
@@ -80,13 +139,14 @@ pub fn grouped<const C: u64>(
     queries: &[&[usize]],
     kernel: Kernel,
     table: Option<&BottomTable<'_, C>>,
+    cache_bottom: bool,
     mut stats: Option<&mut [HistoryMetrics]>,
 ) -> Vec<Vec<E>> {
     let mut stages: Vec<Layer> = (0..queries.len()).map(|_| Layer::default()).collect();
     for (i, (layer, queries)) in stages.iter_mut().zip(queries).enumerate() {
         let t = VerifyClock::now();
-        let n = pp.profile.native(i);
-        let degree = pp.profile.degree(i);
+        let n = pp.native(i);
+        let degree = pp.degree(i);
         for &index in *queries {
             layer.offsets.push(layer.terms.len());
             if index < n {
@@ -145,8 +205,8 @@ pub fn grouped<const C: u64>(
         let shift = arity.trailing_zeros();
         let t = VerifyClock::now();
         let table = table.filter(|t| t.layer == i);
-        let planes: [[[u64; 16]; 3]; 16] = std::array::from_fn(|b| {
-            let mut coeff = [[0; 16]; 3];
+        let planes: [[[Base; 16]; EXT_DEGREE]; 16] = std::array::from_fn(|b| {
+            let mut coeff = [[0; 16]; EXT_DEGREE];
             for (a, &v) in beta.iter().enumerate() {
                 let v = if table.is_some() {
                     v
@@ -171,7 +231,7 @@ pub fn grouped<const C: u64>(
                 None
             };
             let d = if table.is_none() {
-                pp.diagonals(i, k)
+                pp.verifier_diagonals(i, k, arity, cache_bottom)
             } else {
                 [0; 16]
             };

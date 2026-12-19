@@ -1,0 +1,38 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "96",
+    "/usr/bin/time",
+    "-f",
+    "%M",
+    "-o",
+    "$WORKSPACE/hypershift/experiments/raw/verifier/profile/n28/sample-2/independent-columns-1/rss-kib.txt",
+    "$WORKSPACE/hypershift/experiments/.build/profile/release/gust",
+    "verify",
+    "$WORKSPACE/hypershift/experiments/raw/clean/hfc-rs-n28-S2/sample-2/attempt-001/instance.bin",
+    "--threads",
+    "1",
+    "--backend",
+    "independent-columns",
+    "--samples",
+    "$WORKSPACE/hypershift/experiments/raw/verifier/profile/n28/sample-2/independent-columns-1/timings.csv",
+    "--reps",
+    "5",
+    "--audit",
+    "$WORKSPACE/hypershift/experiments/raw/verifier/profile/n28/sample-2/independent-columns-1/audit.csv"
+  ],
+  "elapsed_s": 0.06778053398011252,
+  "proof_sha256": "7e3935ac86a6f13d74cf81493d0079d1b4d2e4676f88d3ece74220008ded8f59",
+  "sample": 2,
+  "backend": "independent-columns",
+  "threads": 1,
+  "log2_n": 28,
+  "profile": true,
+  "cpu_affinity": [
+    96
+  ],
+  "binary_sha256": "517acfbd607bb71325a92f510ce783265f4f591302146889ea9b2486191d8913"
+}

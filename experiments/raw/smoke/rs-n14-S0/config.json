@@ -1,0 +1,44 @@
+{
+  "config": {
+    "id": "rs-n14-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 14,
+    "pow": 0,
+    "factors": [
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0
+    ],
+    "queries": [
+      214,
+      214
+    ],
+    "modeled_interactive_bits": "105.032980164194052774001309873868366132031188",
+    "interactive_bound_status": "BEEP interactive oracle model",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 34816,
+    "sparse_parity_muladds_build": 0
+  },
+  "binary_sha256": "75d125f6d51e9f9093f643cd65b0272888a072e19b529a24508ed4322dadea2a",
+  "cpus": [
+    96,
+    97,
+    98,
+    99
+  ],
+  "numa_memory_policy": "default first-touch",
+  "reencode": false,
+  "verifier_threads": [
+    1,
+    4
+  ],
+  "verify_reps": 3,
+  "timeout_s": 180,
+  "rlimit_as_gib": 24
+}

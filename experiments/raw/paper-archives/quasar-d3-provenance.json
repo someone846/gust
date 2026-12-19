@@ -1,0 +1,46 @@
+[
+  {
+    "log2_N": 22,
+    "run_id": "d3_cpu_k22_f9c08c700ec8",
+    "binary_sha256": "f9c08c700ec81d36f98c79b0470413f4d60e7ec744e2f6a3403c1377e4519209",
+    "ledger_sha256": "cfd9eba290a85f6c91ba633b91bd8c0e3292dc458dbc8a476de03b7d0983d8f8",
+    "source_commit": "e1b2f35b9d2b3db5e6a9d58b1da95f710ba96229",
+    "cpus": "32-63",
+    "threads": 32,
+    "peak_rss_kib": 249856,
+    "verified_samples": 3
+  },
+  {
+    "log2_N": 24,
+    "run_id": "d3_cpu_k24_f9c08c700ec8",
+    "binary_sha256": "f9c08c700ec81d36f98c79b0470413f4d60e7ec744e2f6a3403c1377e4519209",
+    "ledger_sha256": "cfd9eba290a85f6c91ba633b91bd8c0e3292dc458dbc8a476de03b7d0983d8f8",
+    "source_commit": "e1b2f35b9d2b3db5e6a9d58b1da95f710ba96229",
+    "cpus": "32-63",
+    "threads": 32,
+    "peak_rss_kib": 995328,
+    "verified_samples": 3
+  },
+  {
+    "log2_N": 26,
+    "run_id": "d3_cpu_k26_f9c08c700ec8",
+    "binary_sha256": "f9c08c700ec81d36f98c79b0470413f4d60e7ec744e2f6a3403c1377e4519209",
+    "ledger_sha256": "cfd9eba290a85f6c91ba633b91bd8c0e3292dc458dbc8a476de03b7d0983d8f8",
+    "source_commit": "e1b2f35b9d2b3db5e6a9d58b1da95f710ba96229",
+    "cpus": "32-63",
+    "threads": 32,
+    "peak_rss_kib": 3995132,
+    "verified_samples": 3
+  },
+  {
+    "log2_N": 28,
+    "run_id": "d3_cpu_k28_f9c08c700ec8",
+    "binary_sha256": "f9c08c700ec81d36f98c79b0470413f4d60e7ec744e2f6a3403c1377e4519209",
+    "ledger_sha256": "cfd9eba290a85f6c91ba633b91bd8c0e3292dc458dbc8a476de03b7d0983d8f8",
+    "source_commit": "e1b2f35b9d2b3db5e6a9d58b1da95f710ba96229",
+    "cpus": "32-63",
+    "threads": 32,
+    "peak_rss_kib": 16082832,
+    "verified_samples": 3
+  }
+]

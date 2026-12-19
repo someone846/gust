@@ -1,0 +1,3 @@
+round,leaves,subtree_height,upper_edges,queries,unique,hit_subtrees,recomputed_leaves,recomputed_hashes,auth_nodes,upper_bytes,native_bytes,opening_ms,binding_ms,next_refresh_ms,next_root_ms,pow_ms,attempts
+0,2048,10,1,517,452,2,2048,4094,770,128,262144,1.333609,0.101733,0.045521,1.541133,0.000360,1
+1,2048,10,1,103,101,2,2048,4094,363,128,49152,1.493812,0.034201,0.000000,0.000000,0.000380,1

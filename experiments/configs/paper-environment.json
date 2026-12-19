@@ -1,0 +1,33 @@
+{
+  "cpu": "AMD EPYC 9754",
+  "physical_cores_per_process": 32,
+  "memory_gib": 503,
+  "numa": "4 nodes; one NUMA node per run, first-touch memory policy",
+  "rust": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2",
+  "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+  "gust_base_commit": "2512cf717adbaec0473a222735c36d8f66ce1e46",
+  "source_file_sha256": {
+    "Cargo.lock": "39e415905cfbc215798b2fb554b56db3932af0fa730ddade28743ad0ecad3d65",
+    "Cargo.toml": "15a405dd9dec8881e7c6a77f7b43008defbd0b88b5457a2f2f8c9e9f30d6b1b6",
+    "src/base_kernel.rs": "b629dfcff84c70b7121d9c71817374ac0a18cf599b7ab616826d5012800fc62f",
+    "src/benchmark_inputs.rs": "e834b21c6c4ffbdf716dcf2dcdbbaed988dac8f4cfec737c98b5c4f0643ca703",
+    "src/code.rs": "29e31fc495661756117747dfe2b61aa53d1135999ac5a7854aafe68d203b0dd4",
+    "src/field.rs": "f236f66170d29ea83197e564bdb6f37cff09c7721cb99a688f917384a66cd4a9",
+    "src/field_m127.rs": "4c3cbfea17b9c6e76f219d2bbc5b5e7e7c7e78d1413c6167d0a3c6d15cb09367",
+    "src/history.rs": "c88f403213fee4be0e51396a1ae45478a2b9790d3eb64b7008eaf28e61a782e6",
+    "src/legacy_cli.rs": "bd2e9d17083a836f9df96edecb18427f6f8644882d59ecf4357a28d7d3a385c5",
+    "src/lib.rs": "7e6ac92c890ee11fd225a4e75474445a83edfc39d113265f10a0eb238345adac",
+    "src/main.rs": "dafdb6495592d0bda85b8dd857b5c3233d3522c3d836e2a4d8c0ea3b78d84e93",
+    "src/merkle.rs": "552ae60c711e2fce12d002b6dd1d62c1c1f39cedb8f8cf9fb5fe4292765bb5cb",
+    "src/merkle_batch.rs": "e20f9d1ec951230de301af60eae3ac4bcc00e2066028a72e13b5a3fb05a1af26",
+    "src/params.rs": "10830d650ca3791abbb8963011b34e9dfffc2587b35a4366feaa5e279a29402c",
+    "src/pcs.rs": "f2a7b1b818c8558b96020eb4675cee6cfbd7db396b7347f1bab718dc29c0c0e5",
+    "src/rank_one.rs": "7619eccd866c61f9ecde071727f99405913b2024d9e3c0abd202034480ebb96e",
+    "src/rs_verify.rs": "0c6607b61bdaacd86fcdb6ce6f7f771d795c77b018fa4ca7206fc589c3f89c7e",
+    "src/scan.rs": "ef0116b9ef997370c6103dbc54fcd2d50deb03e4d501e792c7583fafcedd98ba",
+    "src/simd.rs": "f9b15d7a46f77ccbcd2e53dfdecb5a68f70415c2146483889b97a19aee5f6a4a",
+    "src/tests.rs": "4eaceaf888e3c73b205dff5af380c9c5dabfc240ba90098205363bedfc3415d9",
+    "src/transcript.rs": "10a93ae336c950768fbf0704e283975864ca680c15a240cb99e6dd6b22b8b915",
+    "src/wire.rs": "0e1cb0d7060081f781aabf7c66aa67177147a118baa999a1f15778191915f11c"
+  }
+}

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" role="img">
+<title>Gust[RS] · Single-thread verification (ms) vs. proof size at 2²⁴</title>
+<style>text{font:14px Arial,sans-serif;fill:#263246}.head{font-size:20px;font-weight:700}.tick{font-size:12px;fill:#45566a}.label{font-size:13px;font-weight:600}.grid{stroke:#dce3eb;stroke-width:1}.axis{stroke:#475973;stroke-width:1.2}</style>
+<rect width="760" height="450" fill="white"/>
+<text x="90.00" y="34.00" class="head" >Gust[RS] · Single-thread verification (ms) vs. proof size at 2²⁴</text>
+<line class="grid" x1="90" y1="330.21" x2="722" y2="330.21"/>
+<text x="80.00" y="334.21" class="tick" text-anchor="end">3.43</text>
+<line class="grid" x1="90" y1="268.35" x2="722" y2="268.35"/>
+<text x="80.00" y="272.35" class="tick" text-anchor="end">4.71</text>
+<line class="grid" x1="90" y1="206.50" x2="722" y2="206.50"/>
+<text x="80.00" y="210.50" class="tick" text-anchor="end">5.98</text>
+<line class="grid" x1="90" y1="144.65" x2="722" y2="144.65"/>
+<text x="80.00" y="148.65" class="tick" text-anchor="end">7.26</text>
+<line class="grid" x1="90" y1="82.79" x2="722" y2="82.79"/>
+<text x="80.00" y="86.79" class="tick" text-anchor="end">8.54</text>
+<line class="grid" x1="118.73" y1="63" x2="118.73" y2="350"/>
+<text x="118.73" y="370.00" class="tick" text-anchor="middle">207</text>
+<line class="grid" x1="191.61" y1="63" x2="191.61" y2="350"/>
+<text x="191.61" y="370.00" class="tick" text-anchor="middle">237</text>
+<line class="grid" x1="274.41" y1="63" x2="274.41" y2="350"/>
+<text x="274.41" y="370.00" class="tick" text-anchor="middle">271</text>
+<line class="grid" x1="319.64" y1="63" x2="319.64" y2="350"/>
+<text x="319.64" y="370.00" class="tick" text-anchor="middle">289</text>
+<line class="grid" x1="693.27" y1="63" x2="693.27" y2="350"/>
+<text x="693.27" y="370.00" class="tick" text-anchor="middle">442</text>
+<path d="M90 63 V350 H722" class="axis" fill="none"/>
+<text x="406.00" y="394.00" class="label" text-anchor="middle">Total proof (KiB)</text>
+<text x="20.00" y="206.50" class="label" text-anchor="middle" transform="rotate(-90 20 206.5)">Single-thread verification (ms)</text>
+<circle cx="118.73" cy="248.55" r="4" fill="#2454a6"/>
+<text x="124.73" y="242.55" class="tick" >S5</text>
+<circle cx="191.61" cy="158.74" r="4" fill="#2454a6"/>
+<text x="197.61" y="152.74" class="tick" >S2</text>
+<circle cx="274.41" cy="91.27" r="4" fill="#2454a6"/>
+<text x="280.41" y="85.27" class="tick" >S3</text>
+<circle cx="319.64" cy="82.79" r="4" fill="#2454a6"/>
+<text x="325.64" y="76.79" class="tick" >S1</text>
+<circle cx="693.27" cy="330.21" r="4" fill="#2454a6"/>
+<text x="699.27" y="324.21" class="tick" >S0</text>
+<circle cx="95" cy="410" r="4" fill="#2454a6"/>
+<text x="106.00" y="414.00" class="tick" >All measured schedules</text>
+<polyline points="118.73,248.55 693.27,330.21" fill="none" stroke="#b34d25" stroke-width="2"/>
+<circle cx="118.73" cy="248.55" r="4" fill="#b34d25"/>
+<circle cx="693.27" cy="330.21" r="4" fill="#b34d25"/>
+<circle cx="310" cy="410" r="4" fill="#b34d25"/>
+<text x="321.00" y="414.00" class="tick" >Pareto frontier</text>
+</svg>

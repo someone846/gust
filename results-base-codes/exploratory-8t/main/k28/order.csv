@@ -1,0 +1,6 @@
+sample,mode,variant,order_seed,prover_cpus,replay_cpu
+1,target,qa,808,104-111,104
+1,fixed,hfc-local,808,104-111,104
+1,target,rs-direct,808,104-111,104
+1,target,hfc-reencode,808,104-111,104
+1,target,qa-fixed,808,104-111,104

@@ -1,0 +1,16 @@
+family,profile,status,source,sample
+BaseFold[QA],basefold-qa-n30,allocation_failure,raw/paper-native/basefold-qa-n30/attempt-001/result.json,
+BaseFold[QA],basefold-qa-n30,allocation_failure,raw/paper-native/basefold-qa-n30/attempt-002/result.json,
+BaseFold[RS],basefold-rs-n30,allocation_failure,raw/paper-native/basefold-rs-n30/attempt-001/result.json,
+BaseFold[RS],basefold-rs-n30,allocation_failure,raw/paper-native/basefold-rs-n30/attempt-002/result.json,
+Brakedown,brakedown-n24,invalid_measurements,raw/paper-native/brakedown-n24/attempt-001/result.json,
+Brakedown,brakedown-n26,invalid_measurements,raw/paper-native/brakedown-n26/attempt-001/result.json,
+Brakedown,brakedown-n28,invalid_measurements,raw/paper-native/brakedown-n28/attempt-001/result.json,
+Gust,hfc-n20-r2-S2-rank-one,process_error,raw/paper-gust-initial-cli-failure/hfc-n20-r2-S2-rank-one/warmup-0/attempt-001/result.json,warmup-0
+Gust,hfc-n22-r2-S2-rank-one,process_error,raw/paper-gust-initial-cli-failure/hfc-n22-r2-S2-rank-one/warmup-0/attempt-001/result.json,warmup-0
+Gust,hfc-n24-r2-S0-rank-one,process_error,raw/paper-gust-initial-cli-failure/hfc-n24-r2-S0-rank-one/warmup-0/attempt-001/result.json,warmup-0
+Gust,hfc-n24-r2-S2-rank-one,process_error,raw/paper-gust-initial-cli-failure/hfc-n24-r2-S2-rank-one/warmup-0/attempt-001/result.json,warmup-0
+Gust,hfc-n26-r2-S2-rank-one,process_error,raw/paper-gust-initial-cli-failure/hfc-n26-r2-S2-rank-one/warmup-0/attempt-001/result.json,warmup-0
+Gust,hfc-n28-r2-S0-rank-one,process_error,raw/paper-gust-initial-cli-failure/hfc-n28-r2-S0-rank-one/warmup-0/attempt-001/result.json,warmup-0
+Gust,hfc-n28-r2-S2-rank-one,process_error,raw/paper-gust-initial-cli-failure/hfc-n28-r2-S2-rank-one/warmup-0/attempt-001/result.json,warmup-0
+Gust,hfc-n30-r2-S2-rank-one,process_error,raw/paper-gust-n30-initial-cli-failure/hfc-n30-r2-S2-rank-one/sample-1/attempt-001/result.json,sample-1

@@ -1,0 +1,239 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded arrayref v0.3.9
+  Downloaded equivalent v1.0.2
+  Downloaded cpufeatures v0.3.0
+  Downloaded cfg-if v1.0.4
+  Downloaded quote v1.0.45
+  Downloaded proc-macro2 v1.0.106
+  Downloaded sha2-asm v0.6.4
+  Downloaded block-buffer v0.10.4
+  Downloaded digest v0.10.7
+  Downloaded cpufeatures v0.2.17
+  Downloaded either v1.16.0
+  Downloaded shlex v1.3.0
+  Downloaded itoa v1.0.18
+  Downloaded version_check v0.9.5
+  Downloaded generic-array v0.14.7
+  Downloaded crypto-common v0.1.7
+  Downloaded constant_time_eq v0.4.2
+  Downloaded arrayvec v0.7.6
+  Downloaded zmij v1.0.21
+  Downloaded sha2 v0.10.9
+  Downloaded bincode v1.3.3
+  Downloaded find-msvc-tools v0.1.9
+  Downloaded crossbeam-epoch v0.9.18
+  Downloaded serde_spanned v0.6.9
+  Downloaded serde_derive v1.0.228
+  Downloaded crossbeam-deque v0.8.6
+  Downloaded toml_write v0.1.2
+  Downloaded toml_datetime v0.6.11
+  Downloaded unicode-ident v1.0.24
+  Downloaded toml v0.8.23
+  Downloaded crossbeam-utils v0.8.21
+  Downloaded serde_core v1.0.228
+  Downloaded toml_edit v0.22.27
+  Downloaded cc v1.2.62
+  Downloaded rayon-core v1.13.0
+  Downloaded rayon v1.12.0
+  Downloaded indexmap v2.14.0
+  Downloaded typenum v1.20.0
+  Downloaded serde v1.0.228
+  Downloaded blake3 v1.8.5
+  Downloaded memchr v2.8.1
+  Downloaded syn v2.0.117
+  Downloaded serde_json v1.0.150
+  Downloaded winnow v0.7.15
+  Downloaded hashbrown v0.17.1
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.45
+   Compiling serde_core v1.0.228
+   Compiling find-msvc-tools v0.1.9
+   Compiling shlex v1.3.0
+   Compiling version_check v0.9.5
+   Compiling cc v1.2.62
+   Compiling serde v1.0.228
+   Compiling syn v2.0.117
+   Compiling generic-array v0.14.7
+   Compiling crossbeam-utils v0.8.21
+   Compiling typenum v1.20.0
+   Compiling crossbeam-epoch v0.9.18
+   Compiling sha2-asm v0.6.4
+   Compiling equivalent v1.0.2
+   Compiling rayon-core v1.13.0
+   Compiling hashbrown v0.17.1
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling crossbeam-deque v0.8.6
+   Compiling blake3 v1.8.5
+   Compiling toml_write v0.1.2
+   Compiling cfg-if v1.0.4
+   Compiling zmij v1.0.21
+   Compiling winnow v0.7.15
+   Compiling serde_derive v1.0.228
+   Compiling indexmap v2.14.0
+   Compiling digest v0.10.7
+   Compiling arrayref v0.3.9
+   Compiling arrayvec v0.7.6
+   Compiling constant_time_eq v0.4.2
+   Compiling either v1.16.0
+   Compiling serde_json v1.0.150
+   Compiling cpufeatures v0.3.0
+   Compiling cpufeatures v0.2.17
+   Compiling sha2 v0.10.9
+   Compiling rayon v1.12.0
+   Compiling itoa v1.0.18
+   Compiling memchr v2.8.1
+   Compiling toml_datetime v0.6.11
+   Compiling serde_spanned v0.6.9
+   Compiling toml_edit v0.22.27
+   Compiling bincode v1.3.3
+   Compiling toml v0.8.23
+   Compiling flock-core v0.1.0 ($WORKSPACE/hypershift/experiments/.build/flock/crates/flock-core)
+error[E0425]: cannot find value `full_xb` in this scope
+    --> crates/flock-core/src/zerocheck/multilinear.rs:2838:35
+     |
+2838 |     let pure_cpu = pure_wanted && full_xb && head_compact;
+     |                                   ^^^^^^^ not found in this scope
+
+warning: unused import: `g66_b16::g66_b16_enabled`
+    --> crates/flock-core/src/gpu_commit.rs:1397:16
+     |
+1397 | pub(crate) use g66_b16::g66_b16_enabled;
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unnecessary parentheses around block return value
+  --> crates/flock-core/src/tmark.rs:17:5
+   |
+17 |     (::std::option::Option::<::std::ffi::OsString>::None.is_some())
+   |     ^                                                             ^
+   |
+   = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+   |
+17 -     (::std::option::Option::<::std::ffi::OsString>::None.is_some())
+17 +     ::std::option::Option::<::std::ffi::OsString>::None.is_some()
+   |
+
+warning: unused import: `kernels::is_static_b_certified`
+  --> crates/flock-core/src/zerocheck/univariate_skip_optimized.rs:84:16
+   |
+84 | pub(crate) use kernels::is_static_b_certified;
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `t_outer`
+   --> crates/flock-core/src/ntt/additive_ntt_f128/kernels.rs:119:5
+    |
+119 |     t_outer: F128,
+    |     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_t_outer`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `t_inner_a`
+   --> crates/flock-core/src/ntt/additive_ntt_f128/kernels.rs:120:5
+    |
+120 |     t_inner_a: F128,
+    |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_t_inner_a`
+
+warning: unused variable: `t_inner_b`
+   --> crates/flock-core/src/ntt/additive_ntt_f128/kernels.rs:121:5
+    |
+121 |     t_inner_b: F128,
+    |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_t_inner_b`
+
+warning: unused variable: `shared_tail_on`
+    --> crates/flock-core/src/pcs/ligerito/c2.rs:1733:13
+     |
+1733 |         let shared_tail_on = c2_shared_tail_enabled();
+     |             ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_shared_tail_on`
+
+warning: unused variable: `tw_table_opt`
+    --> crates/flock-core/src/pcs/ligerito/c2.rs:1907:13
+     |
+1907 |         let tw_table_opt = if w6_c2_enabled() {
+     |             ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_tw_table_opt`
+
+warning: unused variable: `drop_log`
+    --> crates/flock-core/src/pcs/ligerito.rs:4847:5
+     |
+4847 |     drop_log: usize,
+     |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_drop_log`
+
+warning: unused variable: `n_positions`
+    --> crates/flock-core/src/pcs/ligerito.rs:4848:5
+     |
+4848 |     n_positions: usize,
+     |     ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_n_positions`
+
+warning: variable does not need to be mutable
+     --> crates/flock-core/src/pcs/ligerito.rs:12594:13
+      |
+12594 |         let mut zf_used = 0usize;
+      |             ----^^^^^^^
+      |             |
+      |             help: remove this `mut`
+      |
+      = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `qlen`
+     --> crates/flock-core/src/pcs/ligerito.rs:12411:13
+      |
+12411 |         let qlen = block_len / 4;
+      |             ^^^^ help: if this is intentional, prefix it with an underscore: `_qlen`
+
+warning: unused variable: `ranked_shape`
+   --> crates/flock-core/src/pcs.rs:319:5
+    |
+319 |     ranked_shape: bool,
+    |     ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_ranked_shape`
+
+warning: unused variable: `pair_base`
+    --> crates/flock-core/src/zerocheck/multilinear.rs:3741:13
+     |
+3741 |         let pair_base = 2 * x_hi * out_chunk;
+     |             ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_pair_base`
+
+warning: unused variable: `pair_base`
+    --> crates/flock-core/src/zerocheck/multilinear.rs:4178:13
+     |
+4178 |         let pair_base = 2 * x_hi * out_chunk;
+     |             ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_pair_base`
+
+warning: value assigned to `outv` is never read
+    --> crates/flock-core/src/zerocheck/multilinear.rs:4179:24
+     |
+4179 |         let mut outv = [F128::ZERO; 8];
+     |                        ^^^^^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+     = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `static_b_certified`
+    --> crates/flock-core/src/zerocheck/univariate_skip_optimized.rs:2400:5
+     |
+2400 |     static_b_certified: bool,
+     |     ^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_static_b_certified`
+
+warning: variable does not need to be mutable
+    --> crates/flock-core/src/zerocheck/univariate_skip_optimized.rs:4601:9
+     |
+4601 |     let mut bank_bits = fold.bank_bits(n_lo);
+     |         ----^^^^^^^^^
+     |         |
+     |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> crates/flock-core/src/zerocheck/univariate_skip_optimized.rs:5363:9
+     |
+5363 |     let mut quad = if crate::zerocheck::multilinear::zc_serial_opt_enabled() {
+     |         ----^^^^
+     |         |
+     |         help: remove this `mut`
+
+For more information about this error, try `rustc --explain E0425`.
+warning: `flock-core` (lib) generated 19 warnings
+error: could not compile `flock-core` (lib) due to 1 previous error; 19 warnings emitted
+warning: build failed, waiting for other jobs to finish...

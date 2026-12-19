@@ -1,0 +1,1 @@
+RESULT {"system":"Binius","k":22,"sample":0,"field":"BinaryField128b","field_bits":128,"security_bits":100,"inverse_rate":2,"hash":"Groestl256","threads":32,"commit_ms":567.148254,"open_ms":913.740385,"verify_ms":6.856407,"prover_ms":1480.888639,"proof_bytes":405216,"verified":true}

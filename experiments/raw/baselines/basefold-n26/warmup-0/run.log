@@ -1,0 +1,3 @@
+PARAMETERS {"k":26,"field":"Mersenne127","threads":32,"inverse_rate":2,"log_rate":1,"bottom_log":6,"bottom_message":64,"bottom_codeword":128,"depth":20,"distance":0.346686005592346,"epsilon":0.05,"eta":0.000244140625,"beta":0.894185803537701,"queries":633,"security_target_bits":100,"query_component_bits":102,"distance_component_bits":102,"mca_union_events":52,"mca_error":7.5111267831102198e-32,"sumcheck_error":3.0562853121379475e-37,"query_error":1.7938195680794360e-31,"conditional_interactive_bits_estimate":100.804378060}
+memory allocation of 67108864 bytes failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

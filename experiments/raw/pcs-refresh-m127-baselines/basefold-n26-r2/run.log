@@ -1,0 +1,12 @@
+VERIFIER QUERY PHASE
+CHALLENGES LENGTH 661
+RESULT {"sample":0,"setup_ms":9202.264684,"commit_ms":14883.035527,"open_ms":4994.277523,"verify_ms":119.613384,"commitment_bytes":32,"proof_bytes":15421984,"verified":true}
+VERIFIER QUERY PHASE
+CHALLENGES LENGTH 661
+RESULT {"sample":1,"setup_ms":9202.264684,"commit_ms":15817.088917,"open_ms":5078.898963,"verify_ms":120.356751,"commitment_bytes":32,"proof_bytes":15421984,"verified":true}
+VERIFIER QUERY PHASE
+CHALLENGES LENGTH 661
+RESULT {"sample":2,"setup_ms":9202.264684,"commit_ms":12969.624133,"open_ms":4925.227550,"verify_ms":120.203868,"commitment_bytes":32,"proof_bytes":15421984,"verified":true}
+VERIFIER QUERY PHASE
+CHALLENGES LENGTH 661
+RESULT {"sample":3,"setup_ms":9202.264684,"commit_ms":16696.822664,"open_ms":4904.370073,"verify_ms":120.209988,"commitment_bytes":32,"proof_bytes":15421984,"verified":true}

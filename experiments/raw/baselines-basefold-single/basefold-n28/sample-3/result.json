@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95",
+    "/usr/bin/time",
+    "-f",
+    "%M",
+    "-o",
+    "experiments/raw/baselines-basefold-single/basefold-n28/sample-3/rss-kib.txt",
+    "experiments/.build/basefold/release/examples/basefold_m127_khatam",
+    "28",
+    "1",
+    "32"
+  ],
+  "elapsed_s": 129.85379294597078,
+  "binary_sha256": "7973e509fdb1794b5560ec5a7401ba1ec11dfac2b2ccbf6210353a87534f1ed8",
+  "scope": "native conditional interactive one-opening estimate; setup seed fixed",
+  "rlimit_as_gib": 112,
+  "numa_memory_policy": "default first-touch"
+}

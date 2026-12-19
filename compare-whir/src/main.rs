@@ -49,15 +49,23 @@ impl Fp3Config for Gold7 {
 }
 
 fn parameters<F: Field<BasePrimeField = Field64> + Codec>(bits: u32) -> Config<Basefield<F>> {
+    parameters_with_pow(bits, 20, 1)
+}
+
+fn parameters_with_pow<F: Field<BasePrimeField = Field64> + Codec>(
+    bits: u32,
+    pow_bits: usize,
+    starting_log_inv_rate: usize,
+) -> Config<Basefield<F>> {
     Config::<Basefield<F>>::new(
         1 << bits,
         &ProtocolParameters {
             security_level: 100,
-            pow_bits: 20,
+            pow_bits,
             initial_folding_factor: 4,
             folding_factor: 4,
             decoding_regime: DecodingRegime::Johnson,
-            starting_log_inv_rate: 1,
+            starting_log_inv_rate,
             batch_size: 1,
             hash_id: AvailableHash::Blake3.hash_id(),
         },
@@ -98,6 +106,8 @@ fn measure<F: Field<BasePrimeField = Field64> + Codec>(
     threads: usize,
     path: &Path,
     matched: bool,
+    pow_zero: bool,
+    log_inv_rate: usize,
 ) -> Result<(), Box<dyn Error>>
 where
     Standard: Distribution<F>,
@@ -106,10 +116,15 @@ where
     if matched {
         pool.install(warm::<F>)?;
     }
-    let params = parameters::<F>(bits);
+    let setup_start = Instant::now();
+    let params = parameters_with_pow::<F>(bits, if pow_zero { 0 } else { 20 }, log_inv_rate);
+    let setup_ms = setup_start.elapsed().as_secs_f64() * 1e3;
     let actual_pow = (0..=64)
         .find(|&x| params.check_max_pow_bits(Bits::new(f64::from(x))))
         .unwrap();
+    if pow_zero && actual_pow != 0 {
+        return Err("WHIR generated nonzero PoW for this parameter profile".into());
+    }
     eprintln!("{params}");
     let ds = DomainSeparator::protocol(&params)
         .session(&"HyperShift comparison, WHIR")
@@ -149,7 +164,29 @@ where
     let serialize = start.elapsed().as_secs_f64() * 1e3;
     fs::create_dir_all(path)?;
     fs::write(path.join("whir-proof.bin"), wire)?;
+    if pow_zero {
+        fs::write(
+            path.join("scope.csv"),
+            format!(
+                "setup_ms,native_rbr_bits,terminal_input_dimension,terminal_output_dimension,oracle_trees,wire_proof_file_bytes,row_queries\n{setup_ms:.6},{:.9},{},{},{},{},{}\n",
+                params.security_level(1, 1),
+                params.final_sumcheck.initial_size(),
+                params.final_size(),
+                params.n_rounds() + 1,
+                fs::metadata(path.join("whir-proof.bin"))?.len(),
+                params.initial_committer.in_domain_samples()
+                    + params
+                        .round_configs
+                        .iter()
+                        .map(|round| round.irs_committer.in_domain_samples())
+                        .sum::<usize>(),
+            ),
+        )?;
+    }
     verify_file(&params, &form, value, path, "verify.csv")?;
+    if pow_zero {
+        verify_file_with_threads(&params, &form, value, path, "verify-32.csv", threads)?;
+    }
     let value_bytes: Vec<_> = value
         .to_base_prime_field_elements()
         .flat_map(|x| x.into_bigint().0[0].to_le_bytes())
@@ -214,6 +251,17 @@ fn verify_file<F: Field<BasePrimeField = Field64> + Codec>(
     path: &Path,
     csv: &str,
 ) -> Result<(), Box<dyn Error>> {
+    verify_file_with_threads(params, form, value, path, csv, 1)
+}
+
+fn verify_file_with_threads<F: Field<BasePrimeField = Field64> + Codec>(
+    params: &Config<Basefield<F>>,
+    form: &MultilinearExtension<F>,
+    value: F,
+    path: &Path,
+    csv: &str,
+    threads: usize,
+) -> Result<(), Box<dyn Error>> {
     let disk_start = Instant::now();
     let wire = fs::read(path.join("whir-proof.bin"))?;
     let disk_ms = disk_start.elapsed().as_secs_f64() * 1e3;
@@ -247,7 +295,7 @@ fn verify_file<F: Field<BasePrimeField = Field64> + Codec>(
             .map_err(|_| "verify MLE")?;
         vt.check_eof().map_err(|_| "trailing bytes")
     };
-    let verifier = ThreadPoolBuilder::new().num_threads(1).build()?;
+    let verifier = ThreadPoolBuilder::new().num_threads(threads).build()?;
     for _ in 0..5 {
         verifier.install(v)?;
     }
@@ -322,7 +370,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     if a.len() == 5 && a[1] == "matched-verify" {
         return matched_verify(a[2].parse()?, a[3].parse()?, Path::new(&a[4]));
     }
-    if a.len() == 6 && a[1] == "matched" {
+    if a.len() == 6 && ["matched", "matched-pow0", "matched-pow0-rate4"].contains(&a[1].as_str()) {
         register_matched_field();
         return measure::<MatchedField>(
             a[2].parse()?,
@@ -330,6 +378,8 @@ fn main() -> Result<(), Box<dyn Error>> {
             a[4].parse()?,
             Path::new(&a[5]),
             true,
+            a[1] != "matched",
+            if a[1] == "matched-pow0-rate4" { 2 } else { 1 },
         );
     }
     if a.len() != 5 {
@@ -341,5 +391,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         a[3].parse()?,
         Path::new(&a[4]),
         false,
+        false,
+        1,
     )
 }

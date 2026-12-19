@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95",
+    "/usr/bin/time",
+    "-f",
+    "%M",
+    "-o",
+    "$WORKSPACE/hypershift/experiments/raw/baselines/flock-n22/sample-2/rss-kib.txt",
+    "$WORKSPACE/hypershift/experiments/.build/flock/target/challenge/examples/gust_pcs_compare",
+    "22",
+    "26012002",
+    "32",
+    "$WORKSPACE/hypershift/experiments/raw/baselines/flock-n22/sample-2"
+  ],
+  "elapsed_s": 0.2692461750120856,
+  "binary_sha256": "d71ca8b4e623e4bffda1398433eb4bd32ebaa8c784365f572ec229a2717a8915",
+  "scope": "native F128 Ligerito UDR level bounds with both kinds of grinding zero; no full PCS union",
+  "rlimit_as_gib": 24,
+  "numa_memory_policy": "default first-touch"
+}

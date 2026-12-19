@@ -1,0 +1,24 @@
+{
+  "hyperfold": {
+    "archive_path": "hyperfold-latest/results/hyperfold.csv",
+    "archive_sha256": "5d8bd9e75c130760045973f9556cc8d8acbc4f8edb1e55d427e1ad77b171f749",
+    "source_commit": "de2eacefd3d39c38ad9f478aa09602e99240a944"
+  },
+  "basefold": {
+    "archive_path": "hyperfold-latest/results/basefold.csv",
+    "archive_sha256": "6f33878122a3e4de6bf41f0696f589187be46c30ca899c7ca172a6f7b7c72c31",
+    "source_commit": "9bd2d12d07382154dbcd4f6adba88c4376fec8ec"
+  },
+  "brakedown": {
+    "archive_path": "quasar-usenix-artifact/data/raw/pcs_m127_raw.csv",
+    "archive_sha256": "491a94ddda0d7efc496fcdfa09fdddbf10f90825de5e89aee2c21fdb76427fd8",
+    "source_commit": [
+      "9bd2d12d07382154dbcd4f6adba88c4376fec8ec"
+    ]
+  },
+  "quasar-d3": {
+    "archive_path": "quasar-usenix-artifact/data/raw/quasar_d3.csv",
+    "archive_sha256": "17b91362b0d43348734817aee0ee296f39454f02901249c257ed9a9da4c06123",
+    "source_commit": "e1b2f35b9d2b3db5e6a9d58b1da95f710ba96229"
+  }
+}

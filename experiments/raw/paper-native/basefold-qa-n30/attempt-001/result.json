@@ -1,0 +1,22 @@
+{
+  "status": "allocation_failure",
+  "exit_code": 134,
+  "argv": [
+    "taskset",
+    "-c",
+    "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31",
+    "/usr/bin/time",
+    "-f",
+    "%M",
+    "-o",
+    "$WORKSPACE/hypershift/experiments/raw/paper-native/basefold-qa-n30/attempt-001/rss.kib",
+    "$WORKSPACE/plonkish_basefold/plonkish/target/release/examples/basefold_m1272_qa",
+    "30",
+    "803",
+    "2",
+    "32",
+    "--hf-merkle"
+  ],
+  "elapsed_s": 170.60570796998218,
+  "rss_kib": 234902888
+}
