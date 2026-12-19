@@ -1,0 +1,63 @@
+Security level: 100.40 bits using list decoding
+Source field: 64.00 bits, target field: 192.00 bits
+Initial:
+  commit   size 1×1073741824/16 rate 2⁻2.00 samples 108 in-domain
+  sumcheck size 1073741824 rounds 4 pow 0.00 standard
+Round 0:
+  commit   size 1×67108864/16 rate 2⁻5.00 samples 42 in-domain
+  pow      0.00 bits
+  sumcheck size 67108864 rounds 4 pow 0.00 standard
+Round 1:
+  commit   size 1×4194304/16 rate 2⁻8.00 samples 26 in-domain
+  pow      0.00 bits
+  sumcheck size 4194304 rounds 4 pow 0.00 standard
+Round 2:
+  commit   size 1×262144/16 rate 2⁻11.00 samples 19 in-domain
+  pow      0.00 bits
+  sumcheck size 262144 rounds 4 pow 0.00 standard
+Round 3:
+  commit   size 1×16384/16 rate 2⁻14.00 samples 15 in-domain
+  pow      0.00 bits
+  sumcheck size 16384 rounds 4 pow 0.00 standard
+Round 4:
+  commit   size 1×1024/16 rate 2⁻17.00 samples 12 in-domain
+  pow      0.00 bits
+  sumcheck size 1024 rounds 4 pow 0.00 standard
+Round 5:
+  commit   size 1×64/16 rate 2⁻20.00 samples 11 in-domain
+  pow      0.00 bits
+  sumcheck size 64 rounds 4 pow 0.00 standard
+Final:
+  pow      0.00bits
+  sumcheck size 4 rounds 2 pow 0.00 standard
+------------------------------------
+Round by round soundness analysis:
+------------------------------------
+no loss -- initial vector RLC (1 vector)
+188.8 bits -- initial linear-form RLC (10 linear form)
+152.4 bits -- OOD commitment
+144.6 bits -- (x4) prox gaps: 144.6, sumcheck: 185.7, pow: 0.0, list size 2^5.3
+150.4 bits -- OOD sample
+100.4 bits -- query error: 100.4, combination: 175.9, pow: 0.0
+141.1 bits -- (x4) prox gaps: 141.1, sumcheck: 182.7, pow: 0.0, list size 2^8.3
+148.4 bits -- OOD sample
+102.0 bits -- query error: 102.0, combination: 174.3, pow: 0.0
+137.6 bits -- (x4) prox gaps: 137.6, sumcheck: 179.7, pow: 0.0, list size 2^11.3
+146.4 bits -- OOD sample
+102.2 bits -- query error: 102.2, combination: 171.9, pow: 0.0
+134.1 bits -- (x4) prox gaps: 134.1, sumcheck: 176.7, pow: 0.0, list size 2^14.3
+144.4 bits -- OOD sample
+103.2 bits -- query error: 103.2, combination: 169.4, pow: 0.0
+130.6 bits -- (x4) prox gaps: 130.6, sumcheck: 173.7, pow: 0.0, list size 2^17.3
+142.4 bits -- OOD sample
+103.9 bits -- query error: 103.9, combination: 166.7, pow: 0.0
+127.1 bits -- (x4) prox gaps: 127.1, sumcheck: 170.7, pow: 0.0, list size 2^20.3
+140.4 bits -- OOD sample
+101.2 bits -- query error: 101.2, combination: 164.0, pow: 0.0
+123.6 bits -- (x4) prox gaps: 123.6, sumcheck: 167.7, pow: 0.0, list size 2^23.3
+109.2 bits -- query error: 109.2, pow: 0.0
+191.0 bits -- (x2) combination: 191.0, pow: 0.0
+
+WHIR Commit 81.128 s, Open
+memory allocation of 51539607552 bytes failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

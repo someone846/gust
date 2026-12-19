@@ -1,6 +1,6 @@
 use crate::{
-    E, Params,
-    field::{Xof, extension},
+    CodeConfig, E, Expansion, Params,
+    field::{BASE_BYTES, EXT_BYTES, Xof, extension},
     params::{hash_domain, prefix},
 };
 use blake3::Hasher;
@@ -18,6 +18,7 @@ pub const TAIL: u8 = 25;
 pub const NONCE: u8 = 26;
 pub const QUERIES: u8 = 27;
 pub const QUERY_BATCH: u8 = 28;
+const OPENING_CONFIG: u8 = 29;
 
 pub struct Transcript<const C: u64>(Hasher);
 
@@ -26,7 +27,31 @@ impl<const C: u64> Transcript<C> {
         let mut h = hash_domain::<C>(6);
         h.update(&[pp.profile.bits, pp.profile.pow]);
         h.update(&pp.seed);
+        if pp.inflation.is_some() {
+            h.update(b"Gust/commit-config/v1")
+                .update(&[pp.config().base as u8]);
+            if pp.factor(0) != 1 && pp.config().expansion == Expansion::DistinctSparse {
+                h.update(b"Gust/distinct-sparse/v1");
+            }
+            if pp.factor(0) != 1 {
+                h.update(b"Gust/root-inflation/v1")
+                    .update(&(pp.factor(0) as u16).to_le_bytes())
+                    .update(&[pp.degree(0) as u8]);
+            }
+        } else if pp.config() != CodeConfig::default() {
+            h.update(b"base-code-config/v1")
+                .update(&pp.config().encode(5));
+        }
         Self(h)
+    }
+
+    pub fn opening_config(&mut self, pp: &Params<C>) {
+        if let Some(schedule) = pp.inflation {
+            let slots = pp.profile.rounds().max(5);
+            let mut bytes = pp.config().encode(slots);
+            bytes.extend(schedule.encode(slots));
+            self.bytes(OPENING_CONFIG, 0, &bytes);
+        }
     }
 
     fn header(tag: u8, i: usize, n: usize) -> [u8; 10] {
@@ -43,15 +68,16 @@ impl<const C: u64> Transcript<C> {
     }
 
     pub fn elems(&mut self, tag: u8, i: usize, data: &[E]) {
-        self.0.update(&Self::header(tag, i, data.len() * 24));
+        self.0.update(&Self::header(tag, i, data.len() * EXT_BYTES));
         for block in data.chunks(16) {
-            let mut bytes = [0; 384];
+            let mut bytes = [0; 16 * EXT_BYTES];
             for (j, e) in block.iter().enumerate() {
                 for (k, x) in e.0.iter().enumerate() {
-                    bytes[24 * j + 8 * k..24 * j + 8 * k + 8].copy_from_slice(&x.to_le_bytes());
+                    bytes[EXT_BYTES * j + BASE_BYTES * k..EXT_BYTES * j + BASE_BYTES * (k + 1)]
+                        .copy_from_slice(&x.to_le_bytes());
                 }
             }
-            self.0.update(&bytes[..24 * block.len()]);
+            self.0.update(&bytes[..EXT_BYTES * block.len()]);
         }
     }
 

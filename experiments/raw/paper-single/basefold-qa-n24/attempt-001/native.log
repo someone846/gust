@@ -1,0 +1,12 @@
+VERIFIER QUERY PHASE
+CHALLENGES LENGTH 683
+RESULT {"k":24,"sample":0,"queries":683,"threads":1,"setup_ms":11103.818,"commit_ms":13394.659,"open_ms":13984.102,"main_loop_ms":13815.351,"merkle_ms":6922.850,"hf_merkle":true,"verify_ms":42.080,"proof_bytes":2928576,"verified":true}
+VERIFIER QUERY PHASE
+CHALLENGES LENGTH 683
+RESULT {"k":24,"sample":1,"queries":683,"threads":1,"setup_ms":11103.818,"commit_ms":13348.105,"open_ms":14249.704,"main_loop_ms":14075.030,"merkle_ms":6904.863,"hf_merkle":true,"verify_ms":42.381,"proof_bytes":2941408,"verified":true}
+VERIFIER QUERY PHASE
+CHALLENGES LENGTH 683
+RESULT {"k":24,"sample":2,"queries":683,"threads":1,"setup_ms":11103.818,"commit_ms":13317.245,"open_ms":14097.876,"main_loop_ms":13930.090,"merkle_ms":6814.855,"hf_merkle":true,"verify_ms":41.940,"proof_bytes":2955392,"verified":true}
+VERIFIER QUERY PHASE
+CHALLENGES LENGTH 683
+RESULT {"k":24,"sample":3,"queries":683,"threads":1,"setup_ms":11103.818,"commit_ms":13290.807,"open_ms":14245.706,"main_loop_ms":14065.824,"merkle_ms":6910.038,"hf_merkle":true,"verify_ms":41.768,"proof_bytes":2918560,"verified":true}

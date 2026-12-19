@@ -1,16 +1,19 @@
 use crate::{
     E, Params, Result,
     code::{self, Tail, Word},
-    field::{eq_table, modulus},
+    field::{Base, EXT_BYTES, EXT_DEGREE, eq_table, modulus},
     history::{self, BottomTable, HistoryMetrics},
     merkle::{self, Digest, PathMetrics, Paths, Tree},
     merkle_batch,
+    rank_one::ClaimColumns,
+    rs_verify,
     scan::{self, Message, Scan, Tensor},
     simd::Kernel,
     transcript::*,
     wire::{self, Reader},
 };
 use rayon::prelude::*;
+use std::sync::atomic::Ordering;
 use std::time::{Duration, Instant};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -33,6 +36,7 @@ pub struct Options {
     pub height: u8,
     pub fused: bool,
     pub scalar: bool,
+    pub reencode: bool,
 }
 
 impl Default for Options {
@@ -41,6 +45,7 @@ impl Default for Options {
             height: 10,
             fused: true,
             scalar: false,
+            reencode: false,
         }
     }
 }
@@ -48,18 +53,24 @@ impl Default for Options {
 #[derive(Default)]
 pub struct Metrics {
     pub encoding: Duration,
+    pub layout: [Duration; 6],
+    pub adjoint: [Duration; 5],
+    pub rank_one: [Duration; 6],
     pub initial_root: Duration,
     pub claim: Duration,
-    pub binding: [Duration; 5],
-    pub scans: [Duration; 20],
-    pub folds: [Duration; 20],
-    pub weight_updates: [Duration; 21],
-    pub query_weights: [Duration; 4],
+    pub binding: [Duration; 6],
+    pub scans: [Duration; 22],
+    pub separated_sumcheck: [Duration; 22],
+    pub separated_fingerprints: [Duration; 22],
+    pub folds: [Duration; 22],
+    pub weight_updates: [Duration; 23],
+    pub query_weights: [Duration; 5],
     pub scan_passes: usize,
-    pub refresh: [Duration; 4],
-    pub root: [Duration; 4],
-    pub pow: [Duration; 5],
-    pub attempts: [u64; 5],
+    pub refresh: [Duration; 5],
+    pub root: [Duration; 5],
+    pub tree_build: [merkle::BuildMetrics; 6],
+    pub pow: [Duration; 6],
+    pub attempts: [u64; 6],
     pub paths: Vec<PathMetrics>,
     pub commit_state_bytes: usize,
     pub dense_weight_bytes: usize,
@@ -77,6 +88,7 @@ pub struct Verification {
     pub bottom_encode: Duration,
     pub bottom_and_history: Duration,
     pub tail_inner_product: Duration,
+    pub right_extension: [crate::base_kernel::RightExtensionMetrics; 6],
     pub audit: Option<VerificationAudit>,
 }
 
@@ -87,6 +99,12 @@ pub enum VerifyBackend {
     B,
     Ab,
     AbTable,
+    AbUncached,
+    DenseColumns,
+    IndependentColumns,
+    RsHorner,
+    RsLookup,
+    RsCoset,
 }
 
 impl VerifyBackend {
@@ -94,13 +112,32 @@ impl VerifyBackend {
         Self::Ab
     }
     fn batch_merkle(self) -> bool {
-        matches!(self, Self::A | Self::Ab | Self::AbTable)
+        matches!(
+            self,
+            Self::A
+                | Self::Ab
+                | Self::AbTable
+                | Self::AbUncached
+                | Self::DenseColumns
+                | Self::IndependentColumns
+                | Self::RsHorner
+                | Self::RsLookup
+                | Self::RsCoset
+        )
     }
     fn grouped(self) -> bool {
-        matches!(self, Self::B | Self::Ab | Self::AbTable)
+        matches!(self, Self::B | Self::Ab | Self::AbTable | Self::AbUncached)
     }
     pub fn uses_table(self) -> bool {
         self == Self::AbTable
+    }
+    fn rs_mode(self) -> Option<rs_verify::Mode> {
+        match self {
+            Self::Baseline | Self::RsHorner => None,
+            Self::RsLookup => Some(rs_verify::Mode::Lookup),
+            Self::RsCoset => Some(rs_verify::Mode::Coset),
+            _ => Some(rs_verify::Mode::Batched),
+        }
     }
 }
 
@@ -108,6 +145,7 @@ impl VerifyBackend {
 pub struct VerificationAudit {
     pub trees: Vec<TreeAudit>,
     pub history: Vec<HistoryMetrics>,
+    pub right_extension: Vec<crate::base_kernel::RightExtensionMetrics>,
     pub queries: Vec<Vec<(usize, E)>>,
     pub history_sum: E,
     pub final_sum: E,
@@ -152,7 +190,7 @@ impl Opening {
     pub fn to_bytes(&self) -> Vec<u8> {
         let mut bytes = Vec::new();
         for (i, r) in self.rounds.iter().enumerate() {
-            let width = (1 << r.scans.len()) * if i == 0 { 1 } else { 3 };
+            let width = (1 << r.scans.len()) * if i == 0 { 1 } else { EXT_DEGREE };
             for s in &r.scans {
                 wire::elems(&mut bytes, &scan_elements(*s));
             }
@@ -206,7 +244,7 @@ fn combine<const C: u64>(w: &[E], f: &[E]) -> E {
 
 pub fn commit<const C: u64>(
     pp: &Params<C>,
-    message: Vec<u64>,
+    message: Vec<Base>,
     opt: Options,
     m: &mut Metrics,
 ) -> Result<(Commitment, Prover)> {
@@ -218,10 +256,11 @@ pub fn commit<const C: u64>(
     }
     let kernel = Kernel::select(opt.scalar);
     let t = Instant::now();
-    let word = code::initial(pp, &message, kernel);
+    let (word, layout) = code::encode_base(pp, &message, kernel);
+    m.layout[0] = layout;
     m.encoding = t.elapsed();
     let t = Instant::now();
-    let tree = Tree::build(pp, 0, &word, opt.height, kernel);
+    let tree = Tree::build_measured(pp, 0, &word, opt.height, kernel, &mut m.tree_build[0]);
     let root = tree.root();
     m.initial_root = t.elapsed();
     let t = Instant::now();
@@ -252,7 +291,7 @@ fn geometry<const C: u64>(
     nonce: u64,
 ) -> (Vec<usize>, Vec<usize>) {
     tr.bytes(NONCE, i, &nonce.to_le_bytes());
-    let query = tr.query(i, pp.profile.queries(i), pp.profile.leaves(i));
+    let query = tr.query(i, pp.queries(i), pp.leaves(i));
     let unique = merkle::dedup(&query);
     (query, unique)
 }
@@ -308,6 +347,28 @@ pub fn open<const C: u64>(
     point: &[E],
     m: &mut Metrics,
 ) -> Result<Opening> {
+    open_with_claim_tracking(pp, prover, point, m, false)
+}
+
+pub fn open_rank_one<const C: u64>(
+    pp: &Params<C>,
+    prover: Prover,
+    point: &[E],
+    m: &mut Metrics,
+) -> Result<Opening> {
+    if !pp.config.base.is_hfc() {
+        return Err("rank-one generator-column tracking requires a high-arity foldable code");
+    }
+    open_with_claim_tracking(pp, prover, point, m, true)
+}
+
+fn open_with_claim_tracking<const C: u64>(
+    pp: &Params<C>,
+    prover: Prover,
+    point: &[E],
+    m: &mut Metrics,
+    rank_one: bool,
+) -> Result<Opening> {
     if point.len() != pp.profile.bits as usize || point.iter().any(|p| !p.canonical::<C>()) {
         return Err("bad point");
     }
@@ -322,6 +383,7 @@ pub fn open<const C: u64>(
     let mut tr = Transcript::new(pp);
     let mut z = bind(&mut tr, 0, &commitment.root, point.len());
     tr.elems(BIND_ANSWERS, 0, &commitment.binding);
+    tr.opening_config(pp);
     let t = Instant::now();
     let value = Tensor::new::<C>(point).eval::<C>(&msg);
     m.claim = t.elapsed();
@@ -337,25 +399,49 @@ pub fn open<const C: u64>(
     let t = Instant::now();
     let mut w = vec![E::ZERO; msg.len()];
     scan::add_points::<C>(&mut w, &z, &batch);
-    m.dense_weight_bytes = w.capacity() * 24;
+    m.dense_weight_bytes = w.capacity() * EXT_BYTES;
     m.weight_updates[0] = t.elapsed();
     let mut rounds = Vec::new();
+    let mut rank = ClaimColumns::default();
     for i in 0..pp.profile.rounds() {
         let mut scans = Vec::new();
         let mut alphas = Vec::new();
+        let mut lanes = pp.profile.arity(i);
+        if rank_one {
+            let start = Instant::now();
+            rank.prepare(pp, i, &word);
+            m.rank_one[i] += start.elapsed();
+        }
         for j in pp.profile.fold_range(i) {
             let fp = challenge_points(&mut tr, FOLD_POINTS, j, 4, point.len() - j - 1);
             let t = Instant::now();
-            let s = scan::scan::<C>(&msg, &w, &fp, opt.fused);
+            let mut s = scan::scan::<C>(
+                &msg,
+                &w,
+                &fp,
+                opt.fused,
+                &mut m.separated_sumcheck[j],
+                &mut m.separated_fingerprints[j],
+            );
             m.scans[j] = t.elapsed();
             m.scan_passes += if opt.fused { 1 } else { 5 };
+            #[cfg(all(test, not(feature = "m127")))]
+            let dense_scan = s;
+            #[cfg(all(test, not(feature = "m127")))]
+            let dense_mu = mu.sub::<C>(rank.sum::<C>(lanes));
+            lanes /= 2;
+            if rank_one {
+                let start = Instant::now();
+                rank.contribute::<C>(lanes, &mut s);
+                m.rank_one[i] += start.elapsed();
+            }
 
             tr.elems(FOLD_ANSWERS, j, &scan_elements(s));
             let alpha = tr.draw(FOLD_CHALLENGE, j, 1)[0];
             let batch = tr.draw(FOLD_BATCH, j, 5);
-            #[cfg(test)]
+            #[cfg(all(test, not(feature = "m127")))]
             if msg.len() <= 65536 {
-                crate::tests::check_scan::<C>(&msg, &w, &fp, s, mu, alpha);
+                crate::tests::check_scan::<C>(&msg, &w, &fp, dense_scan, dense_mu, alpha);
             }
             mu = advance::<C>(mu, s, alpha, &batch);
             let t = Instant::now();
@@ -365,11 +451,17 @@ pub fn open<const C: u64>(
             scan::fold_weights::<C>(&mut w, alpha, batch[0]);
             scan::add_points::<C>(&mut w, &fp, &batch[1..]);
             m.weight_updates[j + 1] += t.elapsed();
+            if rank_one {
+                let start = Instant::now();
+                rank.fold::<C>(lanes, alpha, batch[0]);
+                m.rank_one[i] += start.elapsed();
+            }
             #[cfg(test)]
             if msg.len() <= 32768 {
                 assert_eq!(
                     mu,
                     combine::<C>(&w, &(0..msg.len()).map(|j| msg.get(j)).collect::<Vec<_>>())
+                        .add::<C>(rank.sum::<C>(lanes))
                 );
             }
             scans.push(s);
@@ -385,14 +477,30 @@ pub fn open<const C: u64>(
             Switch::Last(y)
         } else {
             let t = Instant::now();
-            let word = code::refresh(pp, i + 1, &word, &beta);
+            let word = if opt.reencode || !pp.config.base.is_hfc() {
+                let Message::Ext(values) = &msg else {
+                    unreachable!()
+                };
+                let (word, layout) = code::reencode(pp, i + 1, values, kernel);
+                m.layout[i + 1] = layout;
+                word
+            } else {
+                code::refresh(pp, i + 1, &word, &beta)
+            };
             m.refresh[i] = t.elapsed();
-            #[cfg(test)]
-            if msg.len() <= 65536 {
+            #[cfg(all(test, not(feature = "m127")))]
+            if pp.config.base.is_hfc() && msg.len() <= 65536 {
                 crate::tests::check_refresh(pp, i + 1, &msg, &word, kernel);
             }
             let t = Instant::now();
-            let tree = Tree::build(pp, i + 1, &word, opt.height, kernel);
+            let tree = Tree::build_measured(
+                pp,
+                i + 1,
+                &word,
+                opt.height,
+                kernel,
+                &mut m.tree_build[i + 1],
+            );
             m.root[i] = t.elapsed();
             let root = tree.root();
             let t = Instant::now();
@@ -419,14 +527,23 @@ pub fn open<const C: u64>(
             mu = combine::<C>(&g, &claims);
             let t = Instant::now();
             let rows = code::expand_queries(pp, i, &q, &g[3..]);
-            let query_w = code::adjoint(pp, i, rows, kernel);
-            w.par_iter_mut()
-                .zip(query_w)
-                .for_each(|(a, b)| *a = a.mul::<C>(g[0]).add::<C>(b));
+            if rank_one {
+                let start = Instant::now();
+                rank.switch::<C>(rows, g[0]);
+                m.rank_one[i] += start.elapsed();
+                w.par_iter_mut().for_each(|a| *a = a.mul::<C>(g[0]));
+            } else {
+                let adjoint = Instant::now();
+                let query_w = code::adjoint(pp, i, rows, kernel);
+                m.adjoint[i] = adjoint.elapsed();
+                w.par_iter_mut()
+                    .zip(query_w)
+                    .for_each(|(a, b)| *a = a.mul::<C>(g[0]).add::<C>(b));
+            }
             scan::add_points::<C>(&mut w, &switch_points, &g[1..3]);
             m.query_weights[i] = t.elapsed();
             #[cfg(test)]
-            if msg.len() <= 65536 {
+            if !rank_one && msg.len() <= 65536 {
                 assert_eq!(
                     mu,
                     combine::<C>(&w, &(0..msg.len()).map(|j| msg.get(j)).collect::<Vec<_>>())
@@ -446,9 +563,11 @@ pub fn open<const C: u64>(
     }
     m.scan_peak_rss_kib = peak_rss_kib();
     debug_assert_eq!(w.len(), 256);
+    #[cfg(debug_assertions)]
     debug_assert_eq!(
         mu,
         combine::<C>(&w, &(0..msg.len()).map(|j| msg.get(j)).collect::<Vec<_>>())
+            .add::<C>(rank.sum::<C>(1))
     );
     Ok(Opening { value, rounds })
 }
@@ -462,6 +581,7 @@ struct QueryTerms {
     q: Vec<usize>,
     w: Option<Vec<E>>,
     values: Vec<E>,
+    scale: E,
 }
 
 fn scale_terms<const C: u64>(
@@ -480,9 +600,7 @@ fn scale_terms<const C: u64>(
         }
     }
     for q in qs {
-        for w in q.w.as_mut().unwrap() {
-            *w = w.mul::<C>(batch);
-        }
+        q.scale = q.scale.mul::<C>(batch);
     }
 }
 
@@ -569,7 +687,7 @@ pub fn verify_audited<const C: u64>(
     )
 }
 
-#[cfg(test)]
+#[cfg(all(test, not(feature = "m127")))]
 pub(crate) fn verify_with_kernel<const C: u64>(
     pp: &Params<C>,
     commitment: &Commitment,
@@ -634,6 +752,7 @@ fn verify_inner<const C: u64>(
     let mut root = commitment.root;
     let mut z = bind(&mut tr, 0, &root, point.len());
     tr.elems(BIND_ANSWERS, 0, &commitment.binding);
+    tr.opening_config(pp);
     z.push(point.to_vec());
     let mut statement = point.to_vec();
     statement.push(value);
@@ -653,6 +772,7 @@ fn verify_inner<const C: u64>(
         .collect();
     let mut batches = Vec::new();
     let mut betas = Vec::new();
+    let mut fold_challenges = Vec::new();
     let mut y = [E::ZERO; 256];
     stats.scalar += t.elapsed();
 
@@ -718,13 +838,15 @@ fn verify_inner<const C: u64>(
         let nonce = r.nonce()?;
         stats.decode += t.elapsed();
         let t = VerifyClock::now();
-        if !tr.pow(i).valid(nonce, pp.profile.pow) {
+        if (pp.inflation.is_some() && pp.profile.pow == 0 && nonce != 0)
+            || !tr.pow(i).valid(nonce, pp.profile.pow)
+        {
             return Err("invalid nonce");
         }
         stats.proof_of_work += t.elapsed();
         let t = VerifyClock::now();
         let (q, unique) = geometry(pp, &mut tr, i, nonce);
-        let n = pp.profile.leaves(i);
+        let n = pp.leaves(i);
         stats.query_layout += t.elapsed();
         let t = VerifyClock::now();
         let layout = batched.then(|| merkle::BatchLayout::new(n, &unique));
@@ -753,7 +875,7 @@ fn verify_inner<const C: u64>(
                 details,
             )?
         } else {
-            merkle::check_legacy::<C>(pp.profile, i, &unique, &paths, &root, details)?
+            merkle::check_legacy::<C>(pp.profile, n, i, &unique, &paths, &root, details)?
         };
         stats.merkle += t.elapsed();
         if let Some(a) = &mut stats.audit {
@@ -800,14 +922,23 @@ fn verify_inner<const C: u64>(
                 q,
                 w: Some(g[3..].to_vec()),
                 values,
+                scale: E::ONE,
             });
             root = next;
             stats.scalar += t.elapsed();
         } else {
-            batches.push(QueryTerms { q, w: None, values });
+            batches.push(QueryTerms {
+                q,
+                w: None,
+                values,
+                scale: E::ONE,
+            });
         }
         if i != 0 {
             betas.push(beta);
+            if pp.config.base == crate::BaseCode::Rs {
+                fold_challenges.push(alphas);
+            }
         }
     }
 
@@ -815,25 +946,81 @@ fn verify_inner<const C: u64>(
     r.finish()?;
     stats.decode += t.elapsed();
     let t = VerifyClock::now();
-    let base = code::encode_tail(pp, &y, kernel);
+    let hfc = pp.config.base.is_hfc();
+    if pp.config.base != crate::BaseCode::Rs
+        && matches!(
+            backend,
+            VerifyBackend::RsHorner | VerifyBackend::RsLookup | VerifyBackend::RsCoset
+        )
+    {
+        return Err("RS evaluation backend requires an RS code");
+    }
+    if !hfc
+        && matches!(
+            backend,
+            VerifyBackend::DenseColumns | VerifyBackend::IndependentColumns
+        )
+    {
+        return Err("generator-column backend requires a high-arity foldable code");
+    }
+    let base = hfc.then(|| code::encode_tail(pp, &y, kernel));
     stats.bottom_encode += t.elapsed();
     let t = VerifyClock::now();
-    let grouped = if backend.grouped() {
-        let qs: Vec<_> = batches.iter().map(|b| b.q.as_slice()).collect();
+    let qs: Vec<_> = batches.iter().map(|b| b.q.as_slice()).collect();
+    let grouped = if !hfc {
+        let rs = if pp.config.base == crate::BaseCode::Rs {
+            backend.rs_mode().map(|mode| {
+                rs_verify::Evaluator::new(pp, &y, &betas, &fold_challenges, kernel, mode)
+            })
+        } else {
+            None
+        };
+        Some(crate::base_kernel::right_extension(
+            pp,
+            &y,
+            &betas,
+            &qs,
+            &mut stats.right_extension,
+            rs.as_ref(),
+        ))
+    } else if backend == VerifyBackend::DenseColumns {
+        Some(history::dense(
+            pp,
+            base.as_ref().unwrap(),
+            &betas,
+            &qs,
+            kernel,
+        ))
+    } else if backend.grouped() {
         let detail = stats.audit.as_mut().map(|a| {
             a.history.resize_with(qs.len(), HistoryMetrics::default);
             a.history.as_mut_slice()
         });
         Some(history::grouped(
-            pp, &base, &betas, &qs, kernel, table, detail,
+            pp,
+            base.as_ref().unwrap(),
+            &betas,
+            &qs,
+            kernel,
+            table,
+            backend == VerifyBackend::Ab && pp.verifier_cache_ready.load(Ordering::Relaxed),
+            detail,
         ))
     } else {
         None
     };
-    let mut tail = grouped.is_none().then(|| Tail::new(pp, base, &betas));
+    let mut tail = grouped.is_none().then(|| {
+        let tail = Tail::new(pp, base.unwrap(), &betas);
+        if backend == VerifyBackend::IndependentColumns {
+            tail.independent()
+        } else {
+            tail
+        }
+    });
     let mut sum = E::ZERO;
     for (i, b) in batches.iter().enumerate() {
         let mut query_trace = Vec::new();
+        let mut batch_sum = E::ZERO;
         for (a, &j) in b.q.iter().enumerate() {
             let expected = if let Some(t) = &mut tail {
                 t.query(i, j)
@@ -844,10 +1031,13 @@ fn verify_inner<const C: u64>(
                 query_trace.push((j, expected));
             }
             if let Some(w) = &b.w {
-                sum = sum.add::<C>(w[a].mul::<C>(expected));
+                batch_sum = batch_sum.add::<C>(w[a].mul::<C>(expected));
             } else if expected != b.values[a] {
                 return Err("final codeword mismatch");
             }
+        }
+        if b.w.is_some() {
+            sum = sum.add::<C>(batch_sum.mul::<C>(b.scale));
         }
         if let Some(a) = &mut stats.audit {
             a.queries.push(query_trace);
@@ -855,6 +1045,10 @@ fn verify_inner<const C: u64>(
     }
     if let Some(a) = &mut stats.audit {
         a.history_sum = sum;
+        if !hfc {
+            a.right_extension
+                .extend_from_slice(&stats.right_extension[..qs.len()]);
+        }
     }
     stats.bottom_and_history += t.elapsed();
     let t = VerifyClock::now();
@@ -870,6 +1064,10 @@ fn verify_inner<const C: u64>(
     if let Some(a) = &mut stats.audit {
         a.final_sum = sum;
         a.claim = mu;
+    }
+    // Avoid allocating verifier caches for a one-shot load and verification.
+    if hfc && backend == VerifyBackend::Ab {
+        pp.verifier_cache_ready.store(true, Ordering::Relaxed);
     }
     Ok(stats)
 }

@@ -1,0 +1,35 @@
+{
+  "rows": [
+    {
+      "sample": 1,
+      "setup_ms": 620.665198,
+      "commit_ms": 856.508511,
+      "open_ms": 363.818521,
+      "verify_ms": 78.561573,
+      "commitment_bytes": 32,
+      "proof_bytes": 9735456,
+      "verified": true
+    },
+    {
+      "sample": 2,
+      "setup_ms": 620.665198,
+      "commit_ms": 781.592536,
+      "open_ms": 370.015992,
+      "verify_ms": 78.679776,
+      "commitment_bytes": 32,
+      "proof_bytes": 9735456,
+      "verified": true
+    },
+    {
+      "sample": 3,
+      "setup_ms": 620.665198,
+      "commit_ms": 796.558362,
+      "open_ms": 379.363429,
+      "verify_ms": 80.127792,
+      "commitment_bytes": 32,
+      "proof_bytes": 9735456,
+      "verified": true
+    }
+  ],
+  "process_hwm_kib": 1337084
+}

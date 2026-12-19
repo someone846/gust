@@ -1,6 +1,13 @@
-# HyperShift
+# Gust
 
-HyperFold 构造二的单点多线性 PCS。主域为 $p=2^{64}-59$，另有 Goldilocks 三次扩域。协议参数、逐消息 Fiat–Shamir 前缀和字节格式见 [PROTOCOL.md](PROTOCOL.md)，测试与实验结果见 [REPORT.md](REPORT.md)。
+Gust（原 HyperShift）使用 inflated codes 构造单点多线性多项式承诺。
+新实验入口见 [experiments/README.md](experiments/README.md)。当前 Rust 包和默认二进制名为
+`gust`，`hypershift` 二进制入口仍可回放历史实验。
+论文正文、附录、逐层参数和复现命令见 [Gust 论文实验](experiments/paper.md)。
+
+## 历史试验入口
+
+早期实现来自 HyperFold 构造二，主域为 $p=2^{64}-59$，也支持 Goldilocks 三次扩域。协议参数、逐消息 Fiat–Shamir 前缀和字节格式见 [PROTOCOL.md](PROTOCOL.md)，历史测试与实验结果见 [REPORT.md](REPORT.md)。
 
 ## 构建、测试与验证
 
@@ -87,3 +94,13 @@ taskset -c 64 target/release/hypershift verify results-verifier-repro/e2e/instan
 ```
 
 如保有更改前的二进制，回归脚本可附加 `--frozen /path/to/old/hypershift`，逐笔比较独立进程的接受或拒绝。仓库内的测试和 `baseline` 支持无需旧二进制的重放。
+
+### RS 与准阿贝尔基码对照
+
+[基码实验报告](BASE-CODE-REPORT.md)记录了 Goldilocks 下
+`K=2^24, 2^26` 的 32 线程 prover、单线程 verifier 结果。
+原始数据位于 `results-base-codes/`，可用报告中的命令重新运行。
+
+`prove --base-code rs` 和 `prove --base-code qa` 选择实验内核。
+`prove --base-code hfc --reencode` 启用 HFC 重编码对照。
+现有 HFC local unmixing 仍是默认入口。

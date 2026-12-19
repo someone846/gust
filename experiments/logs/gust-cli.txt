@@ -1,0 +1,24 @@
+Usage: gust prove [OPTIONS] --out <OUT>
+
+Options:
+      --domain <DOMAIN>              [default: p64] [possible values: p64, gold]
+      --bits <BITS>                  [default: 28]
+      --pow <POW>                    [default: 20]
+      --threads <THREADS>            [default: 8]
+      --height <HEIGHT>              [default: 10]
+      --sample <SAMPLE>              [default: 1]
+      --separated                    
+      --scalar                       
+      --base-code <BASE_CODE>        [default: hfc] [possible values: hfc, rs, qa, hfc-rs]
+      --expansion <EXPANSION>        [default: sparse] [possible values: sparse, fixed, direct-rs]
+      --reencode                     
+      --rank-one                     
+      --precompute-sparse            
+      --base-point                   
+      --query-counts <QUERY_COUNTS>  
+      --factors <FACTORS>            
+      --weights <WEIGHTS>            
+      --setup-seed <SETUP_SEED>      
+      --verify-reps <VERIFY_REPS>    [default: 30]
+      --out <OUT>                    
+  -h, --help                         Print help

@@ -1,0 +1,143 @@
+{
+  "q": 17,
+  "n": 4,
+  "k": 2,
+  "sigma": 3,
+  "w": 4,
+  "setup_failure_budget_bits": 8,
+  "certified_ensemble_distance": {
+    "direct": 6,
+    "support_split": 3,
+    "shortened_mds": 4
+  },
+  "samples": [
+    {
+      "seed": 0,
+      "exact_minimum_distance": 10
+    },
+    {
+      "seed": 1,
+      "exact_minimum_distance": 10
+    },
+    {
+      "seed": 2,
+      "exact_minimum_distance": 8
+    },
+    {
+      "seed": 3,
+      "exact_minimum_distance": 10
+    },
+    {
+      "seed": 4,
+      "exact_minimum_distance": 9
+    },
+    {
+      "seed": 5,
+      "exact_minimum_distance": 10
+    },
+    {
+      "seed": 6,
+      "exact_minimum_distance": 10
+    },
+    {
+      "seed": 7,
+      "exact_minimum_distance": 9
+    },
+    {
+      "seed": 8,
+      "exact_minimum_distance": 9
+    },
+    {
+      "seed": 9,
+      "exact_minimum_distance": 10
+    },
+    {
+      "seed": 10,
+      "exact_minimum_distance": 10
+    },
+    {
+      "seed": 11,
+      "exact_minimum_distance": 10
+    },
+    {
+      "seed": 12,
+      "exact_minimum_distance": 10
+    },
+    {
+      "seed": 13,
+      "exact_minimum_distance": 9
+    },
+    {
+      "seed": 14,
+      "exact_minimum_distance": 9
+    },
+    {
+      "seed": 15,
+      "exact_minimum_distance": 9
+    },
+    {
+      "seed": 16,
+      "exact_minimum_distance": 9
+    },
+    {
+      "seed": 17,
+      "exact_minimum_distance": 9
+    },
+    {
+      "seed": 18,
+      "exact_minimum_distance": 10
+    },
+    {
+      "seed": 19,
+      "exact_minimum_distance": 10
+    },
+    {
+      "seed": 20,
+      "exact_minimum_distance": 10
+    },
+    {
+      "seed": 21,
+      "exact_minimum_distance": 10
+    },
+    {
+      "seed": 22,
+      "exact_minimum_distance": 10
+    },
+    {
+      "seed": 23,
+      "exact_minimum_distance": 9
+    },
+    {
+      "seed": 24,
+      "exact_minimum_distance": 9
+    },
+    {
+      "seed": 25,
+      "exact_minimum_distance": 9
+    },
+    {
+      "seed": 26,
+      "exact_minimum_distance": 10
+    },
+    {
+      "seed": 27,
+      "exact_minimum_distance": 10
+    },
+    {
+      "seed": 28,
+      "exact_minimum_distance": 10
+    },
+    {
+      "seed": 29,
+      "exact_minimum_distance": 10
+    },
+    {
+      "seed": 30,
+      "exact_minimum_distance": 10
+    },
+    {
+      "seed": 31,
+      "exact_minimum_distance": 9
+    }
+  ]
+}

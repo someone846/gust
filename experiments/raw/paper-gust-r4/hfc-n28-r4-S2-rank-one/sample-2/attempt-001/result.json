@@ -1,0 +1,126 @@
+{
+  "status": "ok",
+  "generation": {
+    "status": "ok",
+    "exit_code": 0,
+    "argv": [
+      "taskset",
+      "-c",
+      "32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63",
+      "$WORKSPACE/hypershift/experiments/.build/paper-m127/release/gust",
+      "prove",
+      "--domain",
+      "m127",
+      "--base-code",
+      "hfc",
+      "--bits",
+      "28",
+      "--pow",
+      "0",
+      "--threads",
+      "32",
+      "--sample",
+      "26012002",
+      "--setup-seed",
+      "26012102",
+      "--factors",
+      "2,4,16,64,256",
+      "--weights",
+      "12,20,16,20,16",
+      "--query-counts",
+      "137,81,48,33,27",
+      "--verify-reps",
+      "10",
+      "--out",
+      "$WORKSPACE/hypershift/experiments/raw/paper-gust-r4/hfc-n28-r4-S2-rank-one/sample-2/attempt-001",
+      "--expansion",
+      "distinct-sparse",
+      "--rank-one"
+    ],
+    "elapsed_s": 52.4012264739722
+  },
+  "verification": {
+    "verify-1-wire": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "32",
+        "$WORKSPACE/hypershift/experiments/.build/paper-m127/release/gust",
+        "verify",
+        "$WORKSPACE/hypershift/experiments/raw/paper-gust-r4/hfc-n28-r4-S2-rank-one/sample-2/attempt-001/instance.bin",
+        "--threads",
+        "1",
+        "--reps",
+        "10",
+        "--samples",
+        "$WORKSPACE/hypershift/experiments/raw/paper-gust-r4/hfc-n28-r4-S2-rank-one/sample-2/attempt-001/verify-1-wire.csv"
+      ],
+      "elapsed_s": 0.11777068400988355
+    },
+    "verify-1-container": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "32",
+        "$WORKSPACE/hypershift/experiments/.build/paper-m127/release/gust",
+        "verify",
+        "$WORKSPACE/hypershift/experiments/raw/paper-gust-r4/hfc-n28-r4-S2-rank-one/sample-2/attempt-001/instance.bin",
+        "--threads",
+        "1",
+        "--reps",
+        "10",
+        "--samples",
+        "$WORKSPACE/hypershift/experiments/raw/paper-gust-r4/hfc-n28-r4-S2-rank-one/sample-2/attempt-001/verify-1-container.csv",
+        "--include-container-parse"
+      ],
+      "elapsed_s": 0.21789229003479704
+    },
+    "verify-32-wire": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63",
+        "$WORKSPACE/hypershift/experiments/.build/paper-m127/release/gust",
+        "verify",
+        "$WORKSPACE/hypershift/experiments/raw/paper-gust-r4/hfc-n28-r4-S2-rank-one/sample-2/attempt-001/instance.bin",
+        "--threads",
+        "32",
+        "--reps",
+        "10",
+        "--samples",
+        "$WORKSPACE/hypershift/experiments/raw/paper-gust-r4/hfc-n28-r4-S2-rank-one/sample-2/attempt-001/verify-32-wire.csv"
+      ],
+      "elapsed_s": 0.11771350295748562
+    },
+    "verify-32-container": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63",
+        "$WORKSPACE/hypershift/experiments/.build/paper-m127/release/gust",
+        "verify",
+        "$WORKSPACE/hypershift/experiments/raw/paper-gust-r4/hfc-n28-r4-S2-rank-one/sample-2/attempt-001/instance.bin",
+        "--threads",
+        "32",
+        "--reps",
+        "10",
+        "--samples",
+        "$WORKSPACE/hypershift/experiments/raw/paper-gust-r4/hfc-n28-r4-S2-rank-one/sample-2/attempt-001/verify-32-container.csv",
+        "--include-container-parse"
+      ],
+      "elapsed_s": 0.21784592897165567
+    }
+  },
+  "commitment_sha256": "ea483d3d3446aa26aef9f326c643fdf55ad36e25d8d0bac533fd1cd2a9670406",
+  "root_hex": "b11bd5012d8018953a0904f6a3c98eef5bc9e925d3fa00e20ea79f7b0e2edaa5",
+  "setup_seed_hex": "a70c4ed974cb0cd53b6d2e35edaa40732799d71e38e491b13e2425ccd908e246",
+  "instance_sha256": "3d2d63b2b3478c88c0c8bff96665c61a7dbc67c5e4dbc5e6766a3bed80133f11"
+}

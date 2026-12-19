@@ -1,0 +1,78 @@
+{
+  "config": {
+    "id": "qa-n24-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "qa",
+    "domain": "gold",
+    "log2_n": 24,
+    "pow": 0,
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      521,
+      521,
+      521,
+      526
+    ],
+    "modeled_interactive_bits": "105.034195740803262018262573944472132324842490",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 35790848,
+    "sparse_parity_muladds_build": 0
+  },
+  "binary_sha256": "75d125f6d51e9f9093f643cd65b0272888a072e19b529a24508ed4322dadea2a",
+  "cpus": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+  ],
+  "numa_memory_policy": "default first-touch",
+  "reencode": false,
+  "verifier_threads": [
+    1,
+    32
+  ],
+  "verify_reps": 3,
+  "timeout_s": 180,
+  "rlimit_as_gib": 24
+}

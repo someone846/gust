@@ -1,0 +1,2 @@
+repetition,verify_ms,decode_ms,fs_ms,pow_ms,query_layout_ms,merkle_ms,scalar_ms,bottom_encode_ms,history_ms,tail_inner_product_ms,right_expand_ms,right_native_ms,right_refill_ms
+0,1.577229,0.070549,0.078253,0.001809,0.005500,0.226544,0.220653,0.000030,0.688467,0.278097,0.007581,0.663047,0.007430

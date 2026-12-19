@@ -1,0 +1,82 @@
+{
+  "config": {
+    "id": "rs-n28-r2-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      217,
+      217,
+      217,
+      217,
+      219
+    ],
+    "oracle_symbols": 572661760,
+    "sparse_parity_muladds_build": 0,
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "105.204748538531840505657143799752408749918402"
+  },
+  "binary_sha256": "2c4781f4fd3e79f54a4a504b459cbf8b2f9f5472c3ef9f927c07b6ee2b882449",
+  "cpus": [
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95
+  ],
+  "numa_memory_policy": "default first-touch",
+  "reencode": false,
+  "verifier_threads": [
+    1,
+    32
+  ],
+  "verify_reps": 10,
+  "timeout_s": 720,
+  "rlimit_as_gib": 85
+}

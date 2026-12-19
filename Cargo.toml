@@ -1,8 +1,13 @@
 [package]
-name = "hypershift"
+name = "gust"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.95"
+default-run = "gust"
+
+[[bin]]
+name = "hypershift"
+path = "src/legacy_cli.rs"
 
 [dependencies]
 blake3 = "1.8.7"
@@ -11,6 +16,7 @@ clap = { version = "4.6", features = ["derive"] }
 
 [features]
 verify-profile = []
+m127 = []
 
 [profile.release]
 lto = "thin"

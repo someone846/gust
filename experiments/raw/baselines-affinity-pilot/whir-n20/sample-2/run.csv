@@ -1,0 +1,2 @@
+bits,sample,threads,max_pow,commit_bytes,proof_bytes,total_bytes,commit_ms,open_ms,serialize_ms,rss_kib
+20,26012002,32,0,56,172736,172792,47.556357,220.579132,0.196495,78076

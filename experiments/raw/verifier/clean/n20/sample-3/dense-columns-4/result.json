@@ -1,0 +1,39 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "96,97,98,99",
+    "/usr/bin/time",
+    "-f",
+    "%M",
+    "-o",
+    "$WORKSPACE/hypershift/experiments/raw/verifier/clean/n20/sample-3/dense-columns-4/rss-kib.txt",
+    "$WORKSPACE/hypershift/experiments/.build/verifier/release/gust",
+    "verify",
+    "$WORKSPACE/hypershift/experiments/raw/clean/hfc-rs-n20-S2/sample-3/attempt-001/instance.bin",
+    "--threads",
+    "4",
+    "--backend",
+    "dense-columns",
+    "--samples",
+    "$WORKSPACE/hypershift/experiments/raw/verifier/clean/n20/sample-3/dense-columns-4/timings.csv",
+    "--reps",
+    "5"
+  ],
+  "elapsed_s": 0.16792176495073363,
+  "proof_sha256": "3ac20a166a10b8105a1c3c082c6ce2bd191812b4ffac50b2d7ea6418e3e59c02",
+  "sample": 3,
+  "backend": "dense-columns",
+  "threads": 4,
+  "log2_n": 20,
+  "profile": false,
+  "cpu_affinity": [
+    96,
+    97,
+    98,
+    99
+  ],
+  "binary_sha256": "517edf8492e1a828bf12cfb71d3c730b5adcaabf7596425c3c5d687dc8951d0d"
+}

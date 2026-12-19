@@ -1,0 +1,34 @@
+Security level: 100.10 bits using list decoding
+Source field: 64.00 bits, target field: 192.00 bits
+Initial:
+  commit   size 1×16384/16 rate 2⁻1.00 samples 233 in-domain
+  sumcheck size 16384 rounds 4 pow 0.00 standard
+Round 0:
+  commit   size 1×1024/16 rate 2⁻4.00 samples 52 in-domain
+  pow      0.00 bits
+  sumcheck size 1024 rounds 4 pow 0.00 standard
+Round 1:
+  commit   size 1×64/16 rate 2⁻7.00 samples 30 in-domain
+  pow      0.00 bits
+  sumcheck size 64 rounds 4 pow 0.00 standard
+Final:
+  pow      0.00bits
+  sumcheck size 4 rounds 2 pow 0.00 standard
+------------------------------------
+Round by round soundness analysis:
+------------------------------------
+no loss -- initial vector RLC (1 vector)
+188.8 bits -- initial linear-form RLC (10 linear form)
+170.4 bits -- OOD commitment
+163.1 bits -- (x4) prox gaps: 163.1, sumcheck: 186.7, pow: 0.0, list size 2^4.3
+168.4 bits -- OOD sample
+100.1 bits -- query error: 100.1, combination: 175.8, pow: 0.0
+159.6 bits -- (x4) prox gaps: 159.6, sumcheck: 183.7, pow: 0.0, list size 2^7.3
+166.4 bits -- OOD sample
+100.3 bits -- query error: 100.3, combination: 175.0, pow: 0.0
+156.1 bits -- (x4) prox gaps: 156.1, sumcheck: 180.7, pow: 0.0, list size 2^10.3
+102.9 bits -- query error: 102.9, pow: 0.0
+191.0 bits -- (x2) combination: 191.0, pow: 0.0
+
+WHIR Commit 0.002 s, Open
+WHIR Open 0.018 s, verified 89408 B

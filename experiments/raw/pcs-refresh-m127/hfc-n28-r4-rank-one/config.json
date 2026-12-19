@@ -1,0 +1,80 @@
+{
+  "config": {
+    "id": "hfc-n28-r4",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc",
+    "domain": "m127",
+    "log2_n": 28,
+    "pow": 0,
+    "initial_rate": "1/4",
+    "factors": [
+      2,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      20,
+      16
+    ],
+    "queries": [
+      234,
+      82,
+      49,
+      34,
+      27
+    ],
+    "query_template": "hfc-rs-n28-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  "binary_sha256": "bfc98ef5d3cd5c6f7366985f2113da2295f567b250a80b395779decedd61cb6c",
+  "cpus": [
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127
+  ],
+  "numa_memory_policy": "default first-touch",
+  "reencode": false,
+  "verifier_threads": [
+    1,
+    32
+  ],
+  "verify_reps": 10,
+  "timeout_s": 720,
+  "rlimit_as_gib": 64,
+  "rank_one": true
+}

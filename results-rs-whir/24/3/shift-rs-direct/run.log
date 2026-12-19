@@ -1,0 +1,4 @@
+Gold 2^24 threads=32 height=10 sample=3 Commit
+Commit 0.274 s, Open
+Open 2.367 s, verify median 2.377 ms, 160688 B
+accepted 160688 proof bytes, median 1.449 ms, P95 1.460 ms

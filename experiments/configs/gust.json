@@ -1,0 +1,2378 @@
+[
+  {
+    "id": "rs-n14-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 14,
+    "pow": 0,
+    "factors": [
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0
+    ],
+    "queries": [
+      214,
+      214
+    ],
+    "modeled_interactive_bits": "105.032980164194052774001309873868366132031188",
+    "interactive_bound_status": "BEEP interactive oracle model",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 34816,
+    "sparse_parity_muladds_build": 0
+  },
+  {
+    "id": "rs-n14-S1",
+    "schedule": "S1",
+    "schedule_aliases": [
+      "S3"
+    ],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 14,
+    "pow": 0,
+    "factors": [
+      1,
+      2
+    ],
+    "weights": [
+      0,
+      24
+    ],
+    "queries": [
+      214,
+      123
+    ],
+    "modeled_interactive_bits": "105.198541784113240731929058569635694751965230",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 36864,
+    "sparse_parity_muladds_build": 49152
+  },
+  {
+    "id": "rs-n14-S2",
+    "schedule": "S2",
+    "schedule_aliases": [
+      "S4"
+    ],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 14,
+    "pow": 0,
+    "factors": [
+      1,
+      4
+    ],
+    "weights": [
+      0,
+      20
+    ],
+    "queries": [
+      214,
+      81
+    ],
+    "modeled_interactive_bits": "105.501289549331909607100886825422142573134960",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 40960,
+    "sparse_parity_muladds_build": 122880
+  },
+  {
+    "id": "rs-n14-S5",
+    "schedule": "S5",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 14,
+    "pow": 0,
+    "factors": [
+      1,
+      16
+    ],
+    "weights": [
+      0,
+      16
+    ],
+    "queries": [
+      214,
+      48
+    ],
+    "modeled_interactive_bits": "105.410308686797224337410539704440584225417077",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 65536,
+    "sparse_parity_muladds_build": 491520
+  },
+  {
+    "id": "rs-n16-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 16,
+    "pow": 0,
+    "factors": [
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0
+    ],
+    "queries": [
+      215,
+      214
+    ],
+    "modeled_interactive_bits": "105.239069959807550407009622399146013940775495",
+    "interactive_bound_status": "BEEP interactive oracle model",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 139264,
+    "sparse_parity_muladds_build": 0
+  },
+  {
+    "id": "rs-n16-S1",
+    "schedule": "S1",
+    "schedule_aliases": [
+      "S3"
+    ],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 16,
+    "pow": 0,
+    "factors": [
+      1,
+      2
+    ],
+    "weights": [
+      0,
+      24
+    ],
+    "queries": [
+      215,
+      123
+    ],
+    "modeled_interactive_bits": "105.431825693288111873527107937148583549135485",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 147456,
+    "sparse_parity_muladds_build": 196608
+  },
+  {
+    "id": "rs-n16-S2",
+    "schedule": "S2",
+    "schedule_aliases": [
+      "S4"
+    ],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 16,
+    "pow": 0,
+    "factors": [
+      1,
+      4
+    ],
+    "weights": [
+      0,
+      20
+    ],
+    "queries": [
+      215,
+      81
+    ],
+    "modeled_interactive_bits": "105.794939958355734953363417106979953714724817",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 163840,
+    "sparse_parity_muladds_build": 491520
+  },
+  {
+    "id": "rs-n16-S5",
+    "schedule": "S5",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 16,
+    "pow": 0,
+    "factors": [
+      1,
+      16
+    ],
+    "weights": [
+      0,
+      16
+    ],
+    "queries": [
+      215,
+      48
+    ],
+    "modeled_interactive_bits": "105.684191510932780603236831985007317442889741",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 262144,
+    "sparse_parity_muladds_build": 1966080
+  },
+  {
+    "id": "rs-n18-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 18,
+    "pow": 0,
+    "factors": [
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      216,
+      216,
+      216
+    ],
+    "modeled_interactive_bits": "105.430169569454362980358949320401438368510910",
+    "interactive_bound_status": "BEEP interactive oracle model",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 559104,
+    "sparse_parity_muladds_build": 0
+  },
+  {
+    "id": "rs-n18-S1",
+    "schedule": "S1",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 18,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      4
+    ],
+    "weights": [
+      0,
+      20,
+      20
+    ],
+    "queries": [
+      216,
+      124,
+      81
+    ],
+    "modeled_interactive_bits": "105.444941821721959739333036484622451123809971",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 598016,
+    "sparse_parity_muladds_build": 778240
+  },
+  {
+    "id": "rs-n18-S2",
+    "schedule": "S2",
+    "schedule_aliases": [
+      "S4"
+    ],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 18,
+    "pow": 0,
+    "factors": [
+      1,
+      4,
+      16
+    ],
+    "weights": [
+      0,
+      20,
+      16
+    ],
+    "queries": [
+      216,
+      80,
+      48
+    ],
+    "modeled_interactive_bits": "105.386368795488999614662223142667488672383489",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 688128,
+    "sparse_parity_muladds_build": 2457600
+  },
+  {
+    "id": "rs-n18-S3",
+    "schedule": "S3",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 18,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      8
+    ],
+    "weights": [
+      0,
+      20,
+      20
+    ],
+    "queries": [
+      216,
+      124,
+      60
+    ],
+    "modeled_interactive_bits": "105.632933782542892649528746431082835503748316",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 606208,
+    "sparse_parity_muladds_build": 942080
+  },
+  {
+    "id": "rs-n18-S5",
+    "schedule": "S5",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 18,
+    "pow": 0,
+    "factors": [
+      1,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      16,
+      16
+    ],
+    "queries": [
+      216,
+      48,
+      34
+    ],
+    "modeled_interactive_bits": "105.728331833273257232169953119580880482442062",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 1179648,
+    "sparse_parity_muladds_build": 9928704
+  },
+  {
+    "id": "rs-n20-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 20,
+    "pow": 0,
+    "factors": [
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      216,
+      216,
+      216
+    ],
+    "modeled_interactive_bits": "105.409966374805551902938634286496303511040479",
+    "interactive_bound_status": "BEEP interactive oracle model",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 2236416,
+    "sparse_parity_muladds_build": 0
+  },
+  {
+    "id": "rs-n20-S1",
+    "schedule": "S1",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 20,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      4
+    ],
+    "weights": [
+      0,
+      20,
+      20
+    ],
+    "queries": [
+      216,
+      124,
+      81
+    ],
+    "modeled_interactive_bits": "105.591779845794728566497229996627419285443328",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 2392064,
+    "sparse_parity_muladds_build": 3112960
+  },
+  {
+    "id": "rs-n20-S2",
+    "schedule": "S2",
+    "schedule_aliases": [
+      "S4"
+    ],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 20,
+    "pow": 0,
+    "factors": [
+      1,
+      4,
+      16
+    ],
+    "weights": [
+      0,
+      20,
+      16
+    ],
+    "queries": [
+      216,
+      80,
+      48
+    ],
+    "modeled_interactive_bits": "105.460839373777612568266392800665950566762274",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 2752512,
+    "sparse_parity_muladds_build": 9830400
+  },
+  {
+    "id": "rs-n20-S3",
+    "schedule": "S3",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 20,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      8
+    ],
+    "weights": [
+      0,
+      20,
+      20
+    ],
+    "queries": [
+      216,
+      124,
+      60
+    ],
+    "modeled_interactive_bits": "105.801446509007087138093307246454264470850522",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 2424832,
+    "sparse_parity_muladds_build": 3768320
+  },
+  {
+    "id": "rs-n20-S5",
+    "schedule": "S5",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 20,
+    "pow": 0,
+    "factors": [
+      1,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      16,
+      16
+    ],
+    "queries": [
+      216,
+      48,
+      34
+    ],
+    "modeled_interactive_bits": "105.779721024038525061959071554529366148346181",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 4718592,
+    "sparse_parity_muladds_build": 39714816
+  },
+  {
+    "id": "rs-n22-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 22,
+    "pow": 0,
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      217,
+      217,
+      216,
+      216
+    ],
+    "modeled_interactive_bits": "105.237914292677068327741742175112781365265766",
+    "interactive_bound_status": "BEEP interactive oracle model",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 8947712,
+    "sparse_parity_muladds_build": 0
+  },
+  {
+    "id": "rs-n22-S1",
+    "schedule": "S1",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 22,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "weights": [
+      0,
+      20,
+      20,
+      20
+    ],
+    "queries": [
+      217,
+      124,
+      80,
+      60
+    ],
+    "modeled_interactive_bits": "105.446339699627389006748437680521406141614778",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 9584640,
+    "sparse_parity_muladds_build": 12738560
+  },
+  {
+    "id": "rs-n22-S2",
+    "schedule": "S2",
+    "schedule_aliases": [
+      "S4"
+    ],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 22,
+    "pow": 0,
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      217,
+      80,
+      48,
+      34
+    ],
+    "modeled_interactive_bits": "105.457863956406472207350334705454838169601723",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 11141120,
+    "sparse_parity_muladds_build": 41385984
+  },
+  {
+    "id": "rs-n22-S3",
+    "schedule": "S3",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 22,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      8,
+      32
+    ],
+    "weights": [
+      0,
+      20,
+      20,
+      20
+    ],
+    "queries": [
+      217,
+      124,
+      59,
+      39
+    ],
+    "modeled_interactive_bits": "105.297233737718169331102452126163179067431619",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 9764864,
+    "sparse_parity_muladds_build": 16343040
+  },
+  {
+    "id": "rs-n22-S5",
+    "schedule": "S5",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 22,
+    "pow": 0,
+    "factors": [
+      1,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      16,
+      16,
+      16
+    ],
+    "queries": [
+      217,
+      48,
+      34,
+      27
+    ],
+    "modeled_interactive_bits": "106.095712784359663028712423709384135254344445",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 19398656,
+    "sparse_parity_muladds_build": 167215104
+  },
+  {
+    "id": "rs-n24-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 24,
+    "pow": 0,
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      217,
+      217,
+      217,
+      216
+    ],
+    "modeled_interactive_bits": "105.351283294286495445699882275102041219912835",
+    "interactive_bound_status": "BEEP interactive oracle model",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 35790848,
+    "sparse_parity_muladds_build": 0
+  },
+  {
+    "id": "rs-n24-S1",
+    "schedule": "S1",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 24,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "weights": [
+      0,
+      20,
+      20,
+      20
+    ],
+    "queries": [
+      217,
+      124,
+      80,
+      60
+    ],
+    "modeled_interactive_bits": "105.532813130149403020475146384649802316305777",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 38338560,
+    "sparse_parity_muladds_build": 50954240
+  },
+  {
+    "id": "rs-n24-S2",
+    "schedule": "S2",
+    "schedule_aliases": [
+      "S4"
+    ],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 24,
+    "pow": 0,
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      217,
+      80,
+      48,
+      34
+    ],
+    "modeled_interactive_bits": "105.508083591820438930823980961909086520706722",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 44564480,
+    "sparse_parity_muladds_build": 165543936
+  },
+  {
+    "id": "rs-n24-S3",
+    "schedule": "S3",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 24,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      8,
+      32
+    ],
+    "weights": [
+      0,
+      20,
+      20,
+      20
+    ],
+    "queries": [
+      217,
+      124,
+      59,
+      39
+    ],
+    "modeled_interactive_bits": "105.364100228358255333109064665537676212944585",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 39059456,
+    "sparse_parity_muladds_build": 65372160
+  },
+  {
+    "id": "rs-n24-S5",
+    "schedule": "S5",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 24,
+    "pow": 0,
+    "factors": [
+      1,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      16,
+      16,
+      16
+    ],
+    "queries": [
+      217,
+      48,
+      34,
+      27
+    ],
+    "modeled_interactive_bits": "106.142506373068462798607088429385245508120303",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 77594624,
+    "sparse_parity_muladds_build": 668860416
+  },
+  {
+    "id": "rs-n26-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 26,
+    "pow": 0,
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      217,
+      217,
+      217,
+      217,
+      217
+    ],
+    "modeled_interactive_bits": "105.176344929523420754123663861533003879988482",
+    "interactive_bound_status": "BEEP interactive oracle model",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 143165440,
+    "sparse_parity_muladds_build": 0
+  },
+  {
+    "id": "rs-n26-S1",
+    "schedule": "S1",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 26,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "weights": [
+      0,
+      20,
+      20,
+      20,
+      20
+    ],
+    "queries": [
+      217,
+      124,
+      80,
+      60,
+      48
+    ],
+    "modeled_interactive_bits": "105.538802815346792413978406172125219389763661",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 153387008,
+    "sparse_parity_muladds_build": 204431360
+  },
+  {
+    "id": "rs-n26-S2",
+    "schedule": "S2",
+    "schedule_aliases": [
+      "S4"
+    ],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 26,
+    "pow": 0,
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16,
+      16
+    ],
+    "queries": [
+      217,
+      80,
+      48,
+      34,
+      27
+    ],
+    "modeled_interactive_bits": "105.593586806880810791451000308175965894903253",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 178782208,
+    "sparse_parity_muladds_build": 670531584
+  },
+  {
+    "id": "rs-n26-S3",
+    "schedule": "S3",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 26,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      8,
+      32,
+      128
+    ],
+    "weights": [
+      0,
+      20,
+      20,
+      20,
+      16
+    ],
+    "queries": [
+      217,
+      124,
+      59,
+      39,
+      30
+    ],
+    "modeled_interactive_bits": "105.330042217672618984245727352563729415350772",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 156499968,
+    "sparse_parity_muladds_build": 265650176
+  },
+  {
+    "id": "rs-n26-S5",
+    "schedule": "S5",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 26,
+    "pow": 0,
+    "factors": [
+      1,
+      16,
+      64,
+      256,
+      1024
+    ],
+    "weights": [
+      0,
+      16,
+      16,
+      16,
+      16
+    ],
+    "queries": [
+      217,
+      48,
+      34,
+      27,
+      22
+    ],
+    "modeled_interactive_bits": "105.974715130956841520761899075612667590661137",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 312475648,
+    "sparse_parity_muladds_build": 2708963328
+  },
+  {
+    "id": "rs-n28-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 28,
+    "pow": 0,
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      217,
+      217,
+      217,
+      217,
+      217
+    ],
+    "modeled_interactive_bits": "105.164183924285255792034259675925872737253319",
+    "interactive_bound_status": "BEEP interactive oracle model",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 572661760,
+    "sparse_parity_muladds_build": 0
+  },
+  {
+    "id": "rs-n28-S1",
+    "schedule": "S1",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 28,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "weights": [
+      0,
+      20,
+      20,
+      20,
+      20
+    ],
+    "queries": [
+      217,
+      124,
+      80,
+      60,
+      48
+    ],
+    "modeled_interactive_bits": "105.565293369261632234313395535208289680410836",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 613548032,
+    "sparse_parity_muladds_build": 817725440
+  },
+  {
+    "id": "rs-n28-S2",
+    "schedule": "S2",
+    "schedule_aliases": [
+      "S4"
+    ],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 28,
+    "pow": 0,
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16,
+      16
+    ],
+    "queries": [
+      217,
+      80,
+      48,
+      34,
+      27
+    ],
+    "modeled_interactive_bits": "105.626953724746679579429748697251532965281601",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 715128832,
+    "sparse_parity_muladds_build": 2682126336
+  },
+  {
+    "id": "rs-n28-S3",
+    "schedule": "S3",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 28,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      8,
+      32,
+      128
+    ],
+    "weights": [
+      0,
+      20,
+      20,
+      20,
+      16
+    ],
+    "queries": [
+      217,
+      124,
+      59,
+      39,
+      30
+    ],
+    "modeled_interactive_bits": "105.356258169206244397768312365474913589428338",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 625999872,
+    "sparse_parity_muladds_build": 1062600704
+  },
+  {
+    "id": "rs-n28-S5",
+    "schedule": "S5",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 28,
+    "pow": 0,
+    "factors": [
+      1,
+      16,
+      64,
+      256,
+      1024
+    ],
+    "weights": [
+      0,
+      16,
+      16,
+      16,
+      16
+    ],
+    "queries": [
+      217,
+      48,
+      34,
+      27,
+      22
+    ],
+    "modeled_interactive_bits": "105.983040737321413073280973036069469216308009",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 1249902592,
+    "sparse_parity_muladds_build": 10835853312
+  },
+  {
+    "id": "hfc-rs-n14-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 14,
+    "pow": 0,
+    "factors": [
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0
+    ],
+    "queries": [
+      226,
+      214
+    ],
+    "modeled_interactive_bits": "105.214862450510173370232462434950405009285972",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 34816,
+    "sparse_parity_muladds_build": 0
+  },
+  {
+    "id": "hfc-rs-n14-S1",
+    "schedule": "S1",
+    "schedule_aliases": [
+      "S3"
+    ],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 14,
+    "pow": 0,
+    "factors": [
+      1,
+      2
+    ],
+    "weights": [
+      0,
+      24
+    ],
+    "queries": [
+      226,
+      123
+    ],
+    "modeled_interactive_bits": "105.404190790195805604563944008372793127992865",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 36864,
+    "sparse_parity_muladds_build": 49152
+  },
+  {
+    "id": "hfc-rs-n14-S2",
+    "schedule": "S2",
+    "schedule_aliases": [
+      "S4"
+    ],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 14,
+    "pow": 0,
+    "factors": [
+      1,
+      4
+    ],
+    "weights": [
+      0,
+      20
+    ],
+    "queries": [
+      226,
+      81
+    ],
+    "modeled_interactive_bits": "105.759492424276100315811229885791443216190228",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 40960,
+    "sparse_parity_muladds_build": 122880
+  },
+  {
+    "id": "hfc-rs-n14-S5",
+    "schedule": "S5",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 14,
+    "pow": 0,
+    "factors": [
+      1,
+      16
+    ],
+    "weights": [
+      0,
+      16
+    ],
+    "queries": [
+      226,
+      48
+    ],
+    "modeled_interactive_bits": "105.651333690437498570374181965567553012208845",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 65536,
+    "sparse_parity_muladds_build": 491520
+  },
+  {
+    "id": "hfc-rs-n16-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 16,
+    "pow": 0,
+    "factors": [
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0
+    ],
+    "queries": [
+      225,
+      214
+    ],
+    "modeled_interactive_bits": "105.200177862440181339443652134726775407439894",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 139264,
+    "sparse_parity_muladds_build": 0
+  },
+  {
+    "id": "hfc-rs-n16-S1",
+    "schedule": "S1",
+    "schedule_aliases": [
+      "S3"
+    ],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 16,
+    "pow": 0,
+    "factors": [
+      1,
+      2
+    ],
+    "weights": [
+      0,
+      24
+    ],
+    "queries": [
+      225,
+      123
+    ],
+    "modeled_interactive_bits": "105.387458840136900093868181591378856095218314",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 147456,
+    "sparse_parity_muladds_build": 196608
+  },
+  {
+    "id": "hfc-rs-n16-S2",
+    "schedule": "S2",
+    "schedule_aliases": [
+      "S4"
+    ],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 16,
+    "pow": 0,
+    "factors": [
+      1,
+      4
+    ],
+    "weights": [
+      0,
+      20
+    ],
+    "queries": [
+      225,
+      81
+    ],
+    "modeled_interactive_bits": "105.738122480233133757028652171683441333199384",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 163840,
+    "sparse_parity_muladds_build": 491520
+  },
+  {
+    "id": "hfc-rs-n16-S5",
+    "schedule": "S5",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 16,
+    "pow": 0,
+    "factors": [
+      1,
+      16
+    ],
+    "weights": [
+      0,
+      16
+    ],
+    "queries": [
+      225,
+      48
+    ],
+    "modeled_interactive_bits": "105.631496706372833314340827220994393602088389",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 262144,
+    "sparse_parity_muladds_build": 1966080
+  },
+  {
+    "id": "hfc-rs-n18-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 18,
+    "pow": 0,
+    "factors": [
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      229,
+      227,
+      216
+    ],
+    "modeled_interactive_bits": "105.339261668548220152122458390232988907003655",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 559104,
+    "sparse_parity_muladds_build": 0
+  },
+  {
+    "id": "hfc-rs-n18-S1",
+    "schedule": "S1",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 18,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      4
+    ],
+    "weights": [
+      0,
+      20,
+      20
+    ],
+    "queries": [
+      229,
+      128,
+      81
+    ],
+    "modeled_interactive_bits": "105.455406213945368609886570889526910868688294",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 598016,
+    "sparse_parity_muladds_build": 778240
+  },
+  {
+    "id": "hfc-rs-n18-S2",
+    "schedule": "S2",
+    "schedule_aliases": [
+      "S4"
+    ],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 18,
+    "pow": 0,
+    "factors": [
+      1,
+      4,
+      16
+    ],
+    "weights": [
+      0,
+      20,
+      16
+    ],
+    "queries": [
+      229,
+      82,
+      48
+    ],
+    "modeled_interactive_bits": "105.458757029826300544806052921982281520168825",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 688128,
+    "sparse_parity_muladds_build": 2457600
+  },
+  {
+    "id": "hfc-rs-n18-S3",
+    "schedule": "S3",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 18,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      8
+    ],
+    "weights": [
+      0,
+      20,
+      20
+    ],
+    "queries": [
+      229,
+      128,
+      60
+    ],
+    "modeled_interactive_bits": "105.644860613469915422650630928617594951761026",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 606208,
+    "sparse_parity_muladds_build": 942080
+  },
+  {
+    "id": "hfc-rs-n18-S5",
+    "schedule": "S5",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 18,
+    "pow": 0,
+    "factors": [
+      1,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      20,
+      16
+    ],
+    "queries": [
+      229,
+      48,
+      34
+    ],
+    "modeled_interactive_bits": "105.805410640005317932130553829966352507866410",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 1179648,
+    "sparse_parity_muladds_build": 11894784
+  },
+  {
+    "id": "hfc-rs-n20-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 20,
+    "pow": 0,
+    "factors": [
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      228,
+      226,
+      216
+    ],
+    "modeled_interactive_bits": "105.327995057746513074224368555954847289165060",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 2236416,
+    "sparse_parity_muladds_build": 0
+  },
+  {
+    "id": "hfc-rs-n20-S1",
+    "schedule": "S1",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 20,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      4
+    ],
+    "weights": [
+      0,
+      20,
+      20
+    ],
+    "queries": [
+      228,
+      127,
+      81
+    ],
+    "modeled_interactive_bits": "105.397907461058637508143436987898657707492732",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 2392064,
+    "sparse_parity_muladds_build": 3112960
+  },
+  {
+    "id": "hfc-rs-n20-S2",
+    "schedule": "S2",
+    "schedule_aliases": [
+      "S4"
+    ],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 20,
+    "pow": 0,
+    "factors": [
+      1,
+      4,
+      16
+    ],
+    "weights": [
+      0,
+      20,
+      16
+    ],
+    "queries": [
+      228,
+      81,
+      48
+    ],
+    "modeled_interactive_bits": "105.197573978180133248743302360815665110944656",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 2752512,
+    "sparse_parity_muladds_build": 9830400
+  },
+  {
+    "id": "hfc-rs-n20-S3",
+    "schedule": "S3",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 20,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      8
+    ],
+    "weights": [
+      0,
+      20,
+      20
+    ],
+    "queries": [
+      228,
+      127,
+      60
+    ],
+    "modeled_interactive_bits": "105.579473209660199552168648663596104771593227",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 2424832,
+    "sparse_parity_muladds_build": 3768320
+  },
+  {
+    "id": "hfc-rs-n20-S5",
+    "schedule": "S5",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 20,
+    "pow": 0,
+    "factors": [
+      1,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      16,
+      16
+    ],
+    "queries": [
+      228,
+      48,
+      34
+    ],
+    "modeled_interactive_bits": "105.307248901662828717082511583438047804896243",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 4718592,
+    "sparse_parity_muladds_build": 39714816
+  },
+  {
+    "id": "hfc-rs-n22-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 22,
+    "pow": 0,
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      232,
+      230,
+      228,
+      216
+    ],
+    "modeled_interactive_bits": "105.226985844517366534622797116897907028232705",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 8947712,
+    "sparse_parity_muladds_build": 0
+  },
+  {
+    "id": "hfc-rs-n22-S1",
+    "schedule": "S1",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 22,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "weights": [
+      0,
+      20,
+      20,
+      20
+    ],
+    "queries": [
+      232,
+      128,
+      82,
+      60
+    ],
+    "modeled_interactive_bits": "105.370038191589495374380482072633261117679347",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 9584640,
+    "sparse_parity_muladds_build": 12738560
+  },
+  {
+    "id": "hfc-rs-n22-S2",
+    "schedule": "S2",
+    "schedule_aliases": [
+      "S4"
+    ],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 22,
+    "pow": 0,
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      232,
+      82,
+      49,
+      34
+    ],
+    "modeled_interactive_bits": "105.506827415461536873628610773946503395983899",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 11141120,
+    "sparse_parity_muladds_build": 41385984
+  },
+  {
+    "id": "hfc-rs-n22-S3",
+    "schedule": "S3",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 22,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      8,
+      32
+    ],
+    "weights": [
+      0,
+      20,
+      20,
+      20
+    ],
+    "queries": [
+      232,
+      128,
+      60,
+      39
+    ],
+    "modeled_interactive_bits": "105.166685186950804947759415722611492347058334",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 9764864,
+    "sparse_parity_muladds_build": 16343040
+  },
+  {
+    "id": "hfc-rs-n22-S5",
+    "schedule": "S5",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 22,
+    "pow": 0,
+    "factors": [
+      1,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      16,
+      20,
+      16
+    ],
+    "queries": [
+      232,
+      49,
+      34,
+      27
+    ],
+    "modeled_interactive_bits": "106.242306347082263783110621708781504912843681",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 19398656,
+    "sparse_parity_muladds_build": 175472640
+  },
+  {
+    "id": "hfc-rs-n24-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 24,
+    "pow": 0,
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      231,
+      229,
+      227,
+      216
+    ],
+    "modeled_interactive_bits": "105.231825208493270115342149249773981505427517",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 35790848,
+    "sparse_parity_muladds_build": 0
+  },
+  {
+    "id": "hfc-rs-n24-S1",
+    "schedule": "S1",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 24,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "weights": [
+      0,
+      20,
+      20,
+      20
+    ],
+    "queries": [
+      231,
+      128,
+      82,
+      60
+    ],
+    "modeled_interactive_bits": "105.564698814417826018677662341492177431616691",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 38338560,
+    "sparse_parity_muladds_build": 50954240
+  },
+  {
+    "id": "hfc-rs-n24-S2",
+    "schedule": "S2",
+    "schedule_aliases": [
+      "S4"
+    ],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 24,
+    "pow": 0,
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      231,
+      82,
+      49,
+      34
+    ],
+    "modeled_interactive_bits": "105.609480740725066455938869533223743608998858",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 44564480,
+    "sparse_parity_muladds_build": 165543936
+  },
+  {
+    "id": "hfc-rs-n24-S3",
+    "schedule": "S3",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 24,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      8,
+      32
+    ],
+    "weights": [
+      0,
+      20,
+      20,
+      20
+    ],
+    "queries": [
+      231,
+      128,
+      60,
+      39
+    ],
+    "modeled_interactive_bits": "105.327018110572803099008941823279190646563917",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 39059456,
+    "sparse_parity_muladds_build": 65372160
+  },
+  {
+    "id": "hfc-rs-n24-S5",
+    "schedule": "S5",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 24,
+    "pow": 0,
+    "factors": [
+      1,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      16,
+      16,
+      16
+    ],
+    "queries": [
+      231,
+      49,
+      34,
+      27
+    ],
+    "modeled_interactive_bits": "105.784726253539881237908473443509364728998570",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 77594624,
+    "sparse_parity_muladds_build": 668860416
+  },
+  {
+    "id": "hfc-rs-n26-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 26,
+    "pow": 0,
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      235,
+      233,
+      230,
+      228,
+      217
+    ],
+    "modeled_interactive_bits": "105.152472703887339677860921328505817112500844",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 143165440,
+    "sparse_parity_muladds_build": 0
+  },
+  {
+    "id": "hfc-rs-n26-S1",
+    "schedule": "S1",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 26,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      20,
+      20
+    ],
+    "queries": [
+      235,
+      129,
+      84,
+      61,
+      48
+    ],
+    "modeled_interactive_bits": "105.455792483769077271939868743209467314644220",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 153387008,
+    "sparse_parity_muladds_build": 198139904
+  },
+  {
+    "id": "hfc-rs-n26-S2",
+    "schedule": "S2",
+    "schedule_aliases": [
+      "S4"
+    ],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 26,
+    "pow": 0,
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      20,
+      16
+    ],
+    "queries": [
+      235,
+      83,
+      49,
+      34,
+      27
+    ],
+    "modeled_interactive_bits": "106.026113967834483264613387573385229408681265",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 178782208,
+    "sparse_parity_muladds_build": 678789120
+  },
+  {
+    "id": "hfc-rs-n26-S3",
+    "schedule": "S3",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 26,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      8,
+      32,
+      128
+    ],
+    "weights": [
+      0,
+      20,
+      20,
+      20,
+      16
+    ],
+    "queries": [
+      235,
+      129,
+      61,
+      40,
+      30
+    ],
+    "modeled_interactive_bits": "105.713176677182395488155034224410893733530430",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 156499968,
+    "sparse_parity_muladds_build": 265650176
+  },
+  {
+    "id": "hfc-rs-n26-S5",
+    "schedule": "S5",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 26,
+    "pow": 0,
+    "factors": [
+      1,
+      16,
+      64,
+      256,
+      1024
+    ],
+    "weights": [
+      0,
+      16,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      235,
+      49,
+      34,
+      27,
+      22
+    ],
+    "modeled_interactive_bits": "106.008028170991260032390141190048534272114430",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 312475648,
+    "sparse_parity_muladds_build": 2841083904
+  },
+  {
+    "id": "hfc-rs-n28-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 28,
+    "pow": 0,
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      234,
+      231,
+      229,
+      227,
+      217
+    ],
+    "modeled_interactive_bits": "105.078182050169689770124739755772840856335419",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 572661760,
+    "sparse_parity_muladds_build": 0
+  },
+  {
+    "id": "hfc-rs-n28-S1",
+    "schedule": "S1",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 28,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      20,
+      20
+    ],
+    "queries": [
+      234,
+      129,
+      84,
+      60,
+      48
+    ],
+    "modeled_interactive_bits": "105.384942629516941862567552651570766626417466",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 613548032,
+    "sparse_parity_muladds_build": 792559616
+  },
+  {
+    "id": "hfc-rs-n28-S2",
+    "schedule": "S2",
+    "schedule_aliases": [
+      "S4"
+    ],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 28,
+    "pow": 0,
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      20,
+      16
+    ],
+    "queries": [
+      234,
+      82,
+      49,
+      34,
+      27
+    ],
+    "modeled_interactive_bits": "105.797048805248034500898330111552652082476343",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 715128832,
+    "sparse_parity_muladds_build": 2715156480
+  },
+  {
+    "id": "hfc-rs-n28-S3",
+    "schedule": "S3",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 28,
+    "pow": 0,
+    "factors": [
+      1,
+      2,
+      8,
+      32,
+      128
+    ],
+    "weights": [
+      0,
+      20,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      234,
+      129,
+      60,
+      40,
+      30
+    ],
+    "modeled_interactive_bits": "105.272434327434599573592141630915736324330396",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 625999872,
+    "sparse_parity_muladds_build": 1046347776
+  },
+  {
+    "id": "hfc-rs-n28-S5",
+    "schedule": "S5",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 28,
+    "pow": 0,
+    "factors": [
+      1,
+      16,
+      64,
+      256,
+      1024
+    ],
+    "weights": [
+      0,
+      16,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      234,
+      49,
+      34,
+      27,
+      22
+    ],
+    "modeled_interactive_bits": "106.090242640070224335980344761575138126047043",
+    "interactive_bound_status": "conditional BEEP model with ideal setup randomness",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 1249902592,
+    "sparse_parity_muladds_build": 11364335616
+  }
+]

@@ -1,0 +1,4 @@
+base,expansion,refresh_mode,transform_table_bytes,round,n,k,native_n,L,t,queries,leaf_bytes,path_bytes,protocol_bytes,kernel_or_local_ms,layout_ms,root_ms,root_sparse_worker_ms,root_hash_worker_ms,root_upper_ms,transpose_ms,rank_one_ms
+HfcRs,Sparse,reencode,0,0,32768,16384,32768,1,0,229,29184,45536,1128,5.264183,0.000000,1.440201,0.000000,0.000000,0.000000,0.000000,0.023092
+HfcRs,Sparse,reencode,0,1,8192,1024,2048,4,20,82,31104,15392,1048,4.389285,1.192166,4.201531,0.000000,0.000000,0.000000,0.000000,0.707314
+HfcRs,Sparse,reencode,0,2,8192,256,512,16,16,48,4608,10112,6632,0.403300,0.676634,2.610496,0.000000,0.000000,0.000000,0.000000,1.155305

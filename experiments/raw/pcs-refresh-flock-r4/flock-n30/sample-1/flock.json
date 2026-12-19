@@ -1,0 +1,111 @@
+{
+  "actual_security": [
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 2,
+      "log_msg_cols": 24,
+      "log_num_interleaved": 6,
+      "ood_error_bits": 117.44925321461676,
+      "ood_samples": 0,
+      "proximity_error_bits": 75.81051717163126,
+      "queries": 90,
+      "query_error_bits": 84.90748244702692,
+      "query_grinding_bits": 0
+    },
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 3,
+      "log_msg_cols": 21,
+      "log_num_interleaved": 3,
+      "ood_error_bits": 112.12732511972939,
+      "ood_samples": 1,
+      "proximity_error_bits": 81.84530412875986,
+      "queries": 60,
+      "query_error_bits": 85.23681828677424,
+      "query_grinding_bits": 0
+    },
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 4,
+      "log_msg_cols": 18,
+      "log_num_interleaved": 3,
+      "ood_error_bits": 111.3199701976718,
+      "ood_samples": 1,
+      "proximity_error_bits": 84.05047831804643,
+      "queries": 45,
+      "query_error_bits": 85.00359094250652,
+      "query_grinding_bits": 0
+    },
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 5,
+      "log_msg_cols": 15,
+      "log_num_interleaved": 3,
+      "ood_error_bits": 110.54236261900824,
+      "ood_samples": 1,
+      "proximity_error_bits": 86.78774504766437,
+      "queries": 36,
+      "query_error_bits": 84.43327412476854,
+      "query_grinding_bits": 0
+    },
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 6,
+      "log_msg_cols": 12,
+      "log_num_interleaved": 3,
+      "ood_error_bits": 109.80539702484204,
+      "ood_samples": 1,
+      "proximity_error_bits": 88.73526699284518,
+      "queries": 31,
+      "query_error_bits": 86.36213103406173,
+      "query_grinding_bits": 0
+    },
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 7,
+      "log_msg_cols": 9,
+      "log_num_interleaved": 3,
+      "ood_error_bits": 109.12732511972939,
+      "ood_samples": 1,
+      "proximity_error_bits": 91.04808744002642,
+      "queries": 27,
+      "query_error_bits": 86.55439754573318,
+      "query_grinding_bits": 0
+    },
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 8,
+      "log_msg_cols": 6,
+      "log_num_interleaved": 3,
+      "ood_error_bits": 108.54236261900824,
+      "ood_samples": 1,
+      "proximity_error_bits": 91.54813620349114,
+      "queries": 24,
+      "query_error_bits": 86.3870896899905,
+      "query_grinding_bits": 0
+    },
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 9,
+      "log_msg_cols": 3,
+      "log_num_interleaved": 3,
+      "ood_error_bits": 108.12732511972939,
+      "ood_samples": 1,
+      "proximity_error_bits": 92.04816152598266,
+      "queries": 22,
+      "query_error_bits": 87.15110411752606,
+      "query_grinding_bits": 0
+    }
+  ],
+  "commit_bytes": 64,
+  "commit_ms": 18494.94617,
+  "max_pow": 0,
+  "native_rbr_bits": 75.81051717163126,
+  "open_ms": 9787.14611,
+  "oracle_trees": 8,
+  "proof_bytes": 286272,
+  "row_queries": 335,
+  "setup_ms": 0.037960999999999995,
+  "terminal_input_dimension": 8,
+  "total_bytes": 286336
+}

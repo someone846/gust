@@ -1,0 +1,7 @@
+/.build/
+**/.lock
+**/__pycache__/
+/raw/**/instance.bin
+/raw/**/whir-proof.bin
+/raw/**/proof.bin
+/raw/**/commitment.bin

@@ -1,0 +1,3 @@
+base,expansion,refresh_mode,transform_table_bytes,round,n,k,native_n,L,t,queries,leaf_bytes,path_bytes,protocol_bytes,kernel_or_local_ms,layout_ms,root_ms,root_sparse_worker_ms,root_hash_worker_ms,root_upper_ms,transpose_ms
+Rs,Sparse,reencode,8192,0,2048,1024,2048,1,0,214,26112,17120,1128,0.931032,0.152084,0.971453,0.000000,0.000000,0.000000,0.125663
+Rs,Sparse,reencode,8192,1,2048,256,512,4,20,81,7488,9856,6632,3.049502,0.008320,2.065989,0.000000,0.000000,0.000000,0.000000

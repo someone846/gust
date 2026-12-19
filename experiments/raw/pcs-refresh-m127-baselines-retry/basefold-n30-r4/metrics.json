@@ -1,0 +1,15 @@
+{
+  "rows": [
+    {
+      "sample": 0,
+      "setup_ms": 301812.279821,
+      "commit_ms": 453351.835145,
+      "open_ms": 82625.813753,
+      "verify_ms": 205.333891,
+      "commitment_bytes": 32,
+      "proof_bytes": 25209248,
+      "verified": true
+    }
+  ],
+  "process_hwm_kib": 369708288
+}

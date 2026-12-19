@@ -1,0 +1,24 @@
+QAPCS full-opening benchmark config: Args { total_k_start: 24, total_k_end: 24, samples: 3, threads: 32 }
+writing CSV to ./bench_data/qapcs/qapcs_full_mersenne127_rho2_sec100_df100_th32.csv
+rayon current_num_threads = 32
+QAPCS parameters: total=2^24, row=2^16, log_rows=8, rows=256, row_len=65536, codeword_len=131072, c=2, security=100, distance_failure=100, delta=0.42924797, queries=449, proximity_reps=1, threads=32
+commit-only sample 0: total_k=24, row_log=16, rows=256, commit=174.122 ms
+commit-only sample 1: total_k=24, row_log=16, rows=256, commit=155.980 ms
+commit-only sample 2: total_k=24, row_log=16, rows=256, commit=154.376 ms
+open/verify sample 0: total_k=24, row_log=16, rows=256, queries=449, proximity_reps=1, proof=4180544 bytes, open=41.021 ms, verify=41.774 ms
+open/verify sample 1: total_k=24, row_log=16, rows=256, queries=449, proximity_reps=1, proof=4180544 bytes, open=41.676 ms, verify=41.953 ms
+open/verify sample 2: total_k=24, row_log=16, rows=256, queries=449, proximity_reps=1, proof=4180544 bytes, open=46.548 ms, verify=42.355 ms
+total_k=24, row_log=16, log_rows=8, rows=256, row_len=65536, codeword_len=131072, c=2, delta=0.42924797, queries=449, proximity_reps=1, proof=4180544 bytes, threads=32, setup=1.555 ms, trim=1.141 ms, eval_prepare=19.130 ms, commit=155.980 ms, open=43.082 ms, verify=42.027 ms
+wrote CSV results to ./bench_data/qapcs/qapcs_full_mersenne127_rho2_sec100_df100_th32.csv
+QAPCS full-opening benchmark config: Args { total_k_start: 26, total_k_end: 26, samples: 3, threads: 32 }
+writing CSV to ./bench_data/qapcs/qapcs_full_mersenne127_rho2_sec100_df100_th32.csv
+rayon current_num_threads = 32
+QAPCS parameters: total=2^26, row=2^17, log_rows=9, rows=512, row_len=131072, codeword_len=262144, c=2, security=100, distance_failure=100, delta=0.42532402, queries=454, proximity_reps=1, threads=32
+commit-only sample 0: total_k=26, row_log=17, rows=512, commit=613.230 ms
+commit-only sample 1: total_k=26, row_log=17, rows=512, commit=607.885 ms
+commit-only sample 2: total_k=26, row_log=17, rows=512, commit=547.374 ms
+open/verify sample 0: total_k=26, row_log=17, rows=512, queries=454, proximity_reps=1, proof=8175008 bytes, open=97.797 ms, verify=82.818 ms
+open/verify sample 1: total_k=26, row_log=17, rows=512, queries=454, proximity_reps=1, proof=8175008 bytes, open=121.096 ms, verify=82.747 ms
+open/verify sample 2: total_k=26, row_log=17, rows=512, queries=454, proximity_reps=1, proof=8175008 bytes, open=121.975 ms, verify=82.982 ms
+total_k=26, row_log=17, log_rows=9, rows=512, row_len=131072, codeword_len=262144, c=2, delta=0.42532402, queries=454, proximity_reps=1, proof=8175008 bytes, threads=32, setup=5.493 ms, trim=4.818 ms, eval_prepare=62.411 ms, commit=607.885 ms, open=113.623 ms, verify=82.849 ms
+wrote CSV results to ./bench_data/qapcs/qapcs_full_mersenne127_rho2_sec100_df100_th32.csv

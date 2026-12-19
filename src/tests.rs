@@ -122,13 +122,13 @@ pub fn check_refresh<const C: u64>(
             )
         })
         .collect();
-    code::leaves_batch(pp, i, word, 0, pp.profile.leaves(i), k, |j, leaf| {
+    code::leaves_batch(pp, i, word, 0, pp.leaves(i), k, |j, leaf| {
         for (a, word) in ref_words.iter().enumerate() {
             let expect = if j < word.len() {
                 word[j]
             } else {
                 let edges = pp.edges(i, j - word.len());
-                edges[..pp.profile.degree(i)]
+                edges[..pp.degree(i)]
                     .iter()
                     .fold(E::ZERO, |s, &(k, v)| s.add::<C>(word[k].scale::<C>(v)))
             };
@@ -252,6 +252,7 @@ fn end_to_end<const C: u64>(bits: u8) {
             height: 0,
             fused: false,
             scalar: true,
+            reencode: false,
         },
         &mut m2,
     )
@@ -453,7 +454,7 @@ fn reference_query_weights<const C: u64>(bits: u8) {
         let base = code::encode_tail(&pp, &y, kernel);
         for table in [None, Some(&table)] {
             assert_eq!(
-                crate::history::grouped(&pp, &base, &beta, &qs, kernel, table, None),
+                crate::history::grouped(&pp, &base, &beta, &qs, kernel, table, false, None),
                 expected
             );
         }
@@ -466,4 +467,446 @@ fn historical_rows_against_direct_encoder() {
     reference_query_weights::<P64>(16);
     reference_query_weights::<GOLD>(14);
     reference_query_weights::<GOLD>(16);
+}
+
+#[test]
+fn base_kernel_matrices_and_right_extension() {
+    use crate::{BaseCode, CodeConfig, Expansion, GOLD, base_kernel, field::pow};
+    const C: u64 = GOLD;
+    let profile = Profile { bits: 14, pow: 0 };
+    for (base, expansion) in [
+        (BaseCode::Qa, Expansion::Sparse),
+        (BaseCode::Rs, Expansion::Sparse),
+        (BaseCode::Rs, Expansion::DirectRs),
+    ] {
+        let pp = Params::<C>::setup_with_code(
+            profile,
+            SEED,
+            CodeConfig {
+                base,
+                expansion,
+                queries: [0; 6],
+            },
+        )
+        .unwrap();
+        let layer = 1;
+        let k = 256;
+        let n = pp.native(layer);
+        let y: Vec<_> = (0..k)
+            .map(|j| E([j as u64 + 1, j as u64 * 3 + 2, (j ^ 5) as u64]))
+            .collect();
+        let root = base_kernel::rs_root::<C>(n);
+        assert_eq!(pow::<C>(root, n as u64), 1);
+        assert_ne!(pow::<C>(root, (n / 2) as u64), 1);
+        // QA matrix entries are the explicit character sums of the group
+        // convolution. Construct one row at a time to include low-rate RS.
+        let parity = if let base_kernel::Plan::Qa(tables) = &pp.transform {
+            (0..k)
+                .map(|x: usize| {
+                    tables[layer].iter().enumerate().fold(0, |sum, (c, &w)| {
+                        if (c & x).count_ones() & 1 == 0 {
+                            crate::field::add::<C>(sum, w)
+                        } else {
+                            crate::field::sub::<C>(sum, w)
+                        }
+                    })
+                })
+                .collect::<Vec<_>>()
+        } else {
+            Vec::new()
+        };
+        let generator = |j: usize| {
+            if base == BaseCode::Qa {
+                (0..k)
+                    .map(|a| {
+                        if j < k {
+                            u64::from(a == j)
+                        } else {
+                            parity[(j - k) ^ a]
+                        }
+                    })
+                    .collect::<Vec<_>>()
+            } else {
+                let x = pow::<C>(root, j as u64);
+                let mut power = 1;
+                (0..k)
+                    .map(|_| {
+                        let current = power;
+                        power = crate::field::mul::<C>(current, x);
+                        current
+                    })
+                    .collect()
+            }
+        };
+        let actual = base_kernel::encode::<C, E>(&pp, layer, &y, false);
+        for (j, got) in actual.iter().enumerate() {
+            let expected = y
+                .iter()
+                .zip(generator(j))
+                .fold(E::ZERO, |sum, (&m, c)| sum.add::<C>(m.scale::<C>(c)));
+            assert_eq!(expected, *got);
+        }
+        let positions = [0, n - 1, k / 2, n / 2, n - 1, n / 2 + 1];
+        let rows: Vec<_> = positions
+            .iter()
+            .enumerate()
+            .map(|(a, &j)| (j, E([a as u64 + 2, 8, 6])))
+            .collect();
+        let mut expected_transpose = vec![E::ZERO; k];
+        for &(j, weight) in &rows {
+            let g = generator(j);
+            let expected = y
+                .iter()
+                .zip(&g)
+                .fold(E::ZERO, |sum, (&m, &c)| sum.add::<C>(m.scale::<C>(c)));
+            assert_eq!(expected, actual[j]);
+            for (out, c) in expected_transpose.iter_mut().zip(g) {
+                *out = out.add::<C>(weight.scale::<C>(c));
+            }
+        }
+        let transposed = base_kernel::transpose(&pp, layer, &rows);
+        assert_eq!(transposed, expected_transpose);
+        let lhs = rows
+            .iter()
+            .fold(E::ZERO, |s, &(j, w)| s.add::<C>(w.mul::<C>(actual[j])));
+        let rhs = y
+            .iter()
+            .zip(&transposed)
+            .fold(E::ZERO, |s, (&m, &w)| s.add::<C>(w.mul::<C>(m)));
+        assert_eq!(lhs, rhs);
+        let beta = vec![vec![E([1, 2, 3]), E([2, 3, 4]), E([4, 3, 2]), E([3, 2, 1])]];
+        let queries = [0, 23, pp.native(0) - 1, 0, 409, 1];
+        let tail_queries = [0, pp.leaves(1) - 1, pp.leaves(1) - 1, n - 1];
+        let checked = base_kernel::right_extension(
+            &pp,
+            &y,
+            &beta,
+            &[&queries, &tail_queries],
+            &mut std::array::from_fn::<_, 5, _>(|_| Default::default()),
+            None,
+        );
+        let top_k = 4 * k;
+        let top_n = pp.native(0);
+        let root = base_kernel::rs_root::<C>(top_n);
+        for (sample, j) in queries.into_iter().enumerate() {
+            let mut expected = E::ZERO;
+            for a in 0..top_k {
+                let m = y[a % k].mul::<C>(beta[0][a / k]);
+                let g = if let base_kernel::Plan::Qa(tables) = &pp.transform {
+                    if j < top_k {
+                        u64::from(j == a)
+                    } else {
+                        tables[0].iter().enumerate().fold(0, |s, (l, &c)| {
+                            if (l & ((j - top_k) ^ a)).count_ones() & 1 == 0 {
+                                crate::field::add::<C>(s, c)
+                            } else {
+                                crate::field::sub::<C>(s, c)
+                            }
+                        })
+                    }
+                } else {
+                    pow::<C>(root, (a * j) as u64)
+                };
+                expected = expected.add::<C>(m.scale::<C>(g));
+            }
+            assert_eq!(checked[0][sample], expected);
+        }
+        for (sample, j) in tail_queries.into_iter().enumerate() {
+            let expected = if j < n {
+                actual[j]
+            } else {
+                pp.edges(1, j - n)[..pp.degree(1)]
+                    .iter()
+                    .fold(E::ZERO, |s, &(i, c)| s.add::<C>(actual[i].scale::<C>(c)))
+            };
+            assert_eq!(checked[1][sample], expected);
+        }
+    }
+}
+
+#[test]
+fn base_code_end_to_end_and_legacy_refresh() {
+    use crate::{BaseCode, CodeConfig, Expansion, GOLD, read_instance, write_instance};
+    const C: u64 = GOLD;
+    let profile = Profile { bits: 14, pow: 0 };
+    let message: Vec<_> = (0..1 << profile.bits)
+        .map(|j| {
+            (j as u64).wrapping_mul(0x94625f1d2fd46c23) % (crate::field::modulus::<C>() - 1) + 1
+        })
+        .collect();
+    let point: Vec<_> = (0..profile.bits as u64)
+        .map(|i| E([i + 1, 2 * i + 3, 4 * i + 5]))
+        .collect();
+    let mut legacy = None;
+    let expected = message.iter().enumerate().fold(E::ZERO, |s, (j, &m)| {
+        s.add::<C>(direct_weight::<C>(&point, j).scale::<C>(m))
+    });
+    for (base, expansion, reencode) in [
+        (BaseCode::Hfc, Expansion::Sparse, false),
+        (BaseCode::Hfc, Expansion::Sparse, true),
+        (BaseCode::Qa, Expansion::Sparse, true),
+        (BaseCode::Qa, Expansion::Fixed, true),
+        (BaseCode::Rs, Expansion::Sparse, true),
+        (BaseCode::Rs, Expansion::DirectRs, true),
+    ] {
+        let cfg = CodeConfig {
+            base,
+            expansion,
+            queries: if base == BaseCode::Hfc {
+                [0; 6]
+            } else {
+                [64, 256, 0, 0, 0, 0]
+            },
+        };
+        let pp = Params::<C>::setup_with_code(profile, SEED, cfg).unwrap();
+        let mut metrics = Metrics::default();
+        let (comm, prover) = commit(
+            &pp,
+            message.clone(),
+            Options {
+                reencode,
+                height: 6,
+                ..Options::default()
+            },
+            &mut metrics,
+        )
+        .unwrap();
+        let proof = open(&pp, prover, &point, &mut metrics).unwrap();
+        assert_eq!(proof.value, expected);
+        let bytes = proof.to_bytes();
+        if base == BaseCode::Hfc {
+            let actual = (comm.to_bytes(), bytes.clone());
+            if reencode {
+                assert_eq!(legacy.as_ref().unwrap(), &actual);
+            } else {
+                legacy = Some(actual);
+            }
+        }
+        verify(&pp, &comm, &point, proof.value, &bytes).unwrap();
+        assert!(verify(&pp, &comm, &point, proof.value, &bytes[..bytes.len() - 1]).is_err());
+        let mut extra = bytes.clone();
+        extra.push(1);
+        assert!(verify(&pp, &comm, &point, proof.value, &extra).is_err());
+        assert!(verify(&pp, &comm, &point, proof.value.add::<C>(E::ONE), &bytes).is_err());
+        let path =
+            std::env::temp_dir().join(format!("hypershift-base-code-{}.bin", std::process::id()));
+        write_instance(&path, &pp, &comm, &point, proof.value, &bytes).unwrap();
+        let disk = std::fs::read(&path).unwrap();
+        std::fs::remove_file(&path).unwrap();
+        let instance = read_instance::<C>(&disk).unwrap();
+        assert_eq!(instance.pp.config(), cfg);
+        verify(
+            &instance.pp,
+            &instance.commitment,
+            &instance.point,
+            instance.value,
+            &instance.proof,
+        )
+        .unwrap();
+        if base != BaseCode::Hfc {
+            let other = Params::<C>::setup(profile, SEED).unwrap();
+            assert!(verify(&other, &comm, &point, proof.value, &bytes).is_err());
+        }
+    }
+}
+
+#[test]
+fn scheduled_hfcrs_openings_and_legacy_equivalence() {
+    use crate::{
+        BaseCode, CodeConfig, InflationSchedule, VerifyBackend, open_rank_one, read_instance,
+        verify_with_backend, write_instance,
+    };
+    const C: u64 = crate::GOLD;
+    let profile = Profile { bits: 14, pow: 0 };
+    let cfg = CodeConfig {
+        base: BaseCode::HfcRs,
+        queries: [40, 30, 0, 0, 0, 0],
+        ..Default::default()
+    };
+    let fixed = InflationSchedule {
+        factors: [1; 6],
+        weights: [0; 6],
+    };
+    let inflated = InflationSchedule {
+        factors: [1, 4, 1, 1, 1, 1],
+        weights: [0, 32, 0, 0, 0, 0],
+    };
+    let message: Vec<u64> = (0..1 << profile.bits).map(|i| i * i + 3 * i + 2).collect();
+    let point: Vec<E> = (0..u64::from(profile.bits))
+        .map(|i| E([i + 1, i + 5, i + 13]))
+        .collect();
+    for seed in [SEED, [0x79; 32]] {
+        let mut fixed_commitment = None;
+        let mut local_proof = None;
+        for (schedule, reencode, rank_one) in [
+            (fixed, false, false),
+            (inflated, false, false),
+            (inflated, true, false),
+            (inflated, false, true),
+            (inflated, true, true),
+        ] {
+            let mut pp =
+                Params::<C>::setup_with_schedule(profile, seed, cfg, Some(schedule)).unwrap();
+            if reencode && rank_one {
+                pp.precompute_sparse_tables();
+                assert!(pp.sparse_table_bytes() > 0);
+            }
+            let y: Vec<_> = (0..256).map(|i| E::base(i * i + 3 * i + 2)).collect();
+            let encoded = crate::code::encode_tail(&pp, &y, Kernel::select(false));
+            for (i, value) in encoded.into_iter().enumerate() {
+                let i = i as u64;
+                assert_eq!(value, E::base(i * i + 3 * i + 2));
+            }
+            let mut metrics = Metrics::default();
+            let (commitment, state) = commit(
+                &pp,
+                message.clone(),
+                Options {
+                    reencode,
+                    height: 6,
+                    ..Default::default()
+                },
+                &mut metrics,
+            )
+            .unwrap();
+            assert_eq!(
+                &commitment,
+                fixed_commitment.get_or_insert(commitment.clone())
+            );
+            let opening = if rank_one {
+                open_rank_one(&pp, state, &point, &mut metrics)
+            } else {
+                open(&pp, state, &point, &mut metrics)
+            }
+            .unwrap();
+            let bytes = opening.to_bytes();
+            if schedule == inflated {
+                if reencode || rank_one {
+                    assert_eq!(local_proof.as_ref(), Some(&bytes));
+                } else {
+                    local_proof = Some(bytes.clone());
+                }
+            }
+            verify(&pp, &commitment, &point, opening.value, &bytes).unwrap();
+            assert_eq!(pp.verifier_cache_bytes(), 0);
+            verify(&pp, &commitment, &point, opening.value, &bytes).unwrap();
+            assert!(pp.verifier_cache_bytes() > 0);
+            for backend in [
+                VerifyBackend::DenseColumns,
+                VerifyBackend::IndependentColumns,
+            ] {
+                verify_with_backend(
+                    &pp,
+                    &commitment,
+                    &point,
+                    opening.value,
+                    &bytes,
+                    backend,
+                    None,
+                )
+                .unwrap();
+            }
+            assert!(
+                verify(
+                    &pp,
+                    &commitment,
+                    &point,
+                    opening.value.add::<C>(E::ONE),
+                    &bytes
+                )
+                .is_err()
+            );
+            let mut corrupt = bytes.clone();
+            *corrupt.last_mut().unwrap() ^= 1;
+            assert!(verify(&pp, &commitment, &point, opening.value, &corrupt).is_err());
+            let path =
+                std::env::temp_dir().join(format!("gust-schedule-{}.bin", std::process::id()));
+            write_instance(&path, &pp, &commitment, &point, opening.value, &bytes).unwrap();
+            let disk = std::fs::read(&path).unwrap();
+            std::fs::remove_file(&path).unwrap();
+            let loaded = read_instance::<C>(&disk).unwrap();
+            assert_eq!(loaded.pp.inflation, Some(schedule));
+            verify(
+                &loaded.pp,
+                &loaded.commitment,
+                &loaded.point,
+                loaded.value,
+                &loaded.proof,
+            )
+            .unwrap();
+        }
+    }
+    let invalid = InflationSchedule {
+        factors: [1, 3, 1, 1, 1, 1],
+        weights: [0, 4, 0, 0, 0, 0],
+    };
+    assert!(Params::<C>::setup_with_schedule(profile, SEED, cfg, Some(invalid)).is_err());
+}
+
+#[test]
+fn rs_verifier_uses_high_bit_coefficient_layout() {
+    use crate::{BaseCode, CodeConfig, Expansion, GOLD, base_kernel, field::eq_table, rs_verify};
+    const C: u64 = GOLD;
+    let tail: Vec<_> = (0..256)
+        .map(|i| {
+            let p = crate::field::modulus::<C>();
+            E([p - 1 - i, 7 + 3 * i, p - 17 - 5 * i])
+        })
+        .collect();
+    let mut saw_sparse_points = false;
+    for (bits, expansion) in [
+        (12, Expansion::Fixed),
+        (18, Expansion::Sparse),
+        (20, Expansion::DirectRs),
+    ] {
+        let profile = Profile { bits, pow: 0 };
+        let pp = Params::<C>::setup_with_code(
+            profile,
+            SEED,
+            CodeConfig {
+                base: BaseCode::Rs,
+                expansion,
+                queries: [0; 6],
+            },
+        )
+        .unwrap();
+        let mut rng = randomness::<C>("rs verifier folding order");
+        let alphas: Vec<Vec<E>> = (1..profile.rounds())
+            .map(|i| profile.fold_range(i).map(|_| rng()).collect())
+            .collect();
+        let betas: Vec<_> = alphas.iter().map(|a| eq_table::<C>(a)).collect();
+        for layer in 0..profile.rounds() {
+            let n = pp.native(layer);
+            // One dense coset and sparse points spread over the natural domain.
+            let mut coordinates: Vec<_> = (0..36).map(|j| j * (n / 256)).collect();
+            coordinates.extend((0..89).map(|j| (17 + 253 * j) % n));
+            coordinates.push(n - 1);
+            coordinates.sort_unstable();
+            coordinates.dedup();
+            let root = base_kernel::rs_root::<C>(n);
+            let lifted = base_kernel::lift::<C>(&tail, &betas[layer..]);
+            let expected: Vec<_> = coordinates
+                .iter()
+                .map(|&j| base_kernel::horner::<C>(&lifted, crate::field::pow::<C>(root, j as u64)))
+                .collect();
+            for kernel in [Kernel::Scalar, Kernel::select(false)] {
+                for mode in [
+                    rs_verify::Mode::Lookup,
+                    rs_verify::Mode::Coset,
+                    rs_verify::Mode::Batched,
+                ] {
+                    let evaluator =
+                        rs_verify::Evaluator::new(&pp, &tail, &betas, &alphas, kernel, mode);
+                    let mut metrics = base_kernel::RightExtensionMetrics::default();
+                    assert_eq!(
+                        evaluator.evaluate(layer, n, &coordinates, &mut metrics),
+                        expected
+                    );
+                    assert!(metrics.fft_cosets > 0);
+                    saw_sparse_points |= metrics.sparse_points > 0;
+                }
+            }
+        }
+    }
+    assert!(saw_sparse_points);
 }

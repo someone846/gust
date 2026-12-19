@@ -1,0 +1,2 @@
+RESULT {"system":"Binius","k":26,"sample":0,"field":"BinaryField128b","field_bits":128,"security_bits":100,"inverse_rate":2,"hash":"Groestl256","threads":32,"commit_ms":11060.719046,"open_ms":15070.758167,"verify_ms":9.449399,"prover_ms":26131.477213,"proof_bytes":593120,"verified":true}
+RESULT {"system":"Binius","k":26,"sample":1,"field":"BinaryField128b","field_bits":128,"security_bits":100,"inverse_rate":2,"hash":"Groestl256","threads":32,"commit_ms":11266.218609,"open_ms":14458.463422,"verify_ms":9.321587,"prover_ms":25724.682031,"proof_bytes":593120,"verified":true}

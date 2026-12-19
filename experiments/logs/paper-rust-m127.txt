@@ -1,0 +1,10 @@
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running unittests src/lib.rs (experiments/.build/paper-m127/release/deps/gust-f9daebb9406d9417)
+
+running 3 tests
+test field::m127::tests::multiplication_matches_double_and_add ... ok
+test merkle_batch::tests::independent_messages ... ok
+test field::m127::tests::hfc_quarter_rate_opening_round_trips ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+

@@ -1,12 +1,18 @@
+#[cfg_attr(feature = "m127", allow(dead_code))]
 mod benchmark_inputs;
 
 use clap::{Parser, Subcommand, ValueEnum};
-use hypershift::{
-    BottomTable, E, GOLD, Metrics, Options, P64, Params, Profile, Verification, VerificationAudit,
-    VerifyBackend, commit, field::modulus, open, params::SEED, peak_rss_kib, read_instance, verify,
-    write_instance,
+use gust::{
+    BaseCode, BottomTable, CodeConfig, E, Expansion, InflationSchedule, Metrics, Options, Params,
+    Profile, Verification, VerificationAudit, VerifyBackend, commit,
+    field::{BASE_BYTES, Base, EXT_BYTES, modulus},
+    open, open_rank_one,
+    params::SEED,
+    peak_rss_kib, read_instance, verify, write_instance,
 };
-use hypershift::{verify_audited, verify_with_backend};
+#[cfg(not(feature = "m127"))]
+use gust::{GOLD, P64};
+use gust::{verify_audited, verify_with_backend};
 use rayon::{ThreadPoolBuilder, prelude::*};
 use std::{
     error::Error,
@@ -18,14 +24,22 @@ use std::{
 
 #[derive(Clone, Copy, ValueEnum, Debug)]
 enum Domain {
+    #[cfg(not(feature = "m127"))]
     P64,
+    #[cfg(not(feature = "m127"))]
     Gold,
+    #[cfg(feature = "m127")]
+    M127,
 }
 impl Domain {
     fn name(self) -> &'static str {
         match self {
+            #[cfg(not(feature = "m127"))]
             Self::P64 => "p64",
+            #[cfg(not(feature = "m127"))]
             Self::Gold => "gold",
+            #[cfg(feature = "m127")]
+            Self::M127 => "m127",
         }
     }
 }
@@ -38,7 +52,9 @@ struct Cli {
 #[derive(Subcommand)]
 enum Command {
     Prove {
-        #[arg(long, value_enum, default_value = "p64")]
+        #[arg(long, value_enum)]
+        #[cfg_attr(not(feature = "m127"), arg(default_value = "p64"))]
+        #[cfg_attr(feature = "m127", arg(default_value = "m127"))]
         domain: Domain,
         #[arg(long, default_value_t = 28)]
         bits: u8,
@@ -54,6 +70,26 @@ enum Command {
         separated: bool,
         #[arg(long)]
         scalar: bool,
+        #[arg(long, value_enum, default_value = "hfc")]
+        base_code: BaseCode,
+        #[arg(long, value_enum, default_value = "sparse")]
+        expansion: Expansion,
+        #[arg(long)]
+        reencode: bool,
+        #[arg(long)]
+        rank_one: bool,
+        #[arg(long)]
+        precompute_sparse: bool,
+        #[arg(long)]
+        base_point: bool,
+        #[arg(long, value_delimiter = ',')]
+        query_counts: Vec<u16>,
+        #[arg(long, value_delimiter = ',', requires = "weights")]
+        factors: Vec<u16>,
+        #[arg(long, value_delimiter = ',', requires = "factors")]
+        weights: Vec<u8>,
+        #[arg(long)]
+        setup_seed: Option<u64>,
         #[arg(long, default_value_t = 30)]
         verify_reps: usize,
         #[arg(long)]
@@ -63,21 +99,28 @@ enum Command {
         file: PathBuf,
         #[arg(long)]
         samples: Option<PathBuf>,
+        #[arg(long, default_value_t = 30)]
+        reps: usize,
         #[arg(long, value_enum)]
         backend: Option<VerifyBackend>,
         #[arg(long)]
         audit: Option<PathBuf>,
+        #[arg(long)]
+        threads: Option<usize>,
+        #[arg(long, requires = "samples")]
+        include_container_parse: bool,
     },
 }
 
 fn ms(x: Duration) -> f64 {
     x.as_secs_f64() * 1e3
 }
-fn checked<T>(r: hypershift::Result<T>) -> std::io::Result<T> {
+fn checked<T>(r: gust::Result<T>) -> std::io::Result<T> {
     r.map_err(std::io::Error::other)
 }
 
-fn sample_data<const C: u64>(bits: u8, seed: u64) -> (Vec<u64>, Vec<E>) {
+#[cfg(not(feature = "m127"))]
+fn sample_data<const C: u64>(bits: u8, seed: u64) -> (Vec<Base>, Vec<E>) {
     let point = benchmark_inputs::point(bits, seed, modulus::<C>())
         .into_iter()
         .map(E)
@@ -85,6 +128,27 @@ fn sample_data<const C: u64>(bits: u8, seed: u64) -> (Vec<u64>, Vec<E>) {
     let data = (0..1usize << bits)
         .into_par_iter()
         .map(|j| benchmark_inputs::message(j, seed, modulus::<C>()))
+        .collect();
+    (data, point)
+}
+
+#[cfg(feature = "m127")]
+fn sample_data<const C: u64>(bits: u8, seed: u64) -> (Vec<Base>, Vec<E>) {
+    use gust::field::{Xof, extension};
+    let mut h = blake3::Hasher::new();
+    h.update(b"Gust/M127 benchmark point/v1")
+        .update(&seed.to_le_bytes())
+        .update(&[bits]);
+    let mut reader = Xof::new(h.finalize_xof());
+    let point = (0..bits).map(|_| extension::<C>(&mut reader)).collect();
+    let data = (0..1usize << bits)
+        .into_par_iter()
+        .map(|j| {
+            let lo = benchmark_inputs::message(j, seed, u64::MAX) as Base;
+            let hi = benchmark_inputs::message(j, seed ^ 0x83a6_4b95_13fe_bccd, u64::MAX) as Base;
+            let value = ((hi << 64) | lo) & modulus::<C>();
+            if value == modulus::<C>() { 0 } else { value }
+        })
         .collect();
     (data, point)
 }
@@ -101,6 +165,20 @@ fn verify_row(j: usize, t: Duration, s: &Verification) -> String {
         ms(s.bottom_encode),
         ms(s.bottom_and_history),
         ms(s.tail_inner_product),
+        s.right_extension
+            .iter()
+            .map(|m| ms(m.expand_and_dedup))
+            .sum(),
+        s.right_extension
+            .iter()
+            .map(|m| ms(m.native_evaluate))
+            .sum(),
+        s.right_extension.iter().map(|m| ms(m.refill)).sum(),
+        s.right_extension
+            .iter()
+            .map(|m| ms(m.terminal_evaluate))
+            .sum(),
+        s.right_extension.iter().map(|m| ms(m.fold_factors)).sum(),
     ];
     format!("{j},{}\n", values.map(|v| format!("{v:.6}")).join(","))
 }
@@ -110,7 +188,7 @@ fn timed_verifications(
     mut run: impl FnMut() -> std::io::Result<Verification>,
 ) -> std::io::Result<(String, f64, f64)> {
     let mut csv = String::from(
-        "repetition,verify_ms,decode_ms,fs_ms,pow_ms,query_layout_ms,merkle_ms,scalar_ms,bottom_encode_ms,history_ms,tail_inner_product_ms\n",
+        "repetition,verify_ms,decode_ms,fs_ms,pow_ms,query_layout_ms,merkle_ms,scalar_ms,bottom_encode_ms,history_ms,tail_inner_product_ms,right_expand_ms,right_native_ms,right_refill_ms,rs_terminal_ms,rs_factors_ms\n",
     );
     for _ in 0..5 {
         run()?;
@@ -139,6 +217,13 @@ fn prove<const C: u64>(
     sample: u64,
     separated: bool,
     scalar: bool,
+    config: CodeConfig,
+    schedule: Option<InflationSchedule>,
+    seed: [u8; 32],
+    reencode: bool,
+    rank_one: bool,
+    precompute_sparse: bool,
+    base_point: bool,
     verify_reps: usize,
     out: &Path,
 ) -> Result<(), Box<dyn Error>> {
@@ -149,10 +234,35 @@ fn prove<const C: u64>(
     let pool = ThreadPoolBuilder::new().num_threads(threads).build()?;
     let profile = Profile { bits, pow };
     let t = Instant::now();
-    let pp = checked(Params::<C>::setup(profile, SEED))?;
+    let mut pp = checked(Params::<C>::setup_with_schedule(
+        profile, seed, config, schedule,
+    ))?;
+    let base_setup = t.elapsed();
+    let parity_setup = if precompute_sparse {
+        let start = Instant::now();
+        pool.install(|| pp.precompute_sparse_tables());
+        start.elapsed()
+    } else {
+        Duration::ZERO
+    };
     let setup = t.elapsed();
+    let setup_hwm = peak_rss_kib();
     // Warm code and worker threads on a complete small transcript.
-    let small = checked(Params::<C>::setup(Profile { bits: 12, pow: 0 }, SEED))?;
+    let warmup_schedule = schedule.filter(|_| config.expansion == Expansion::DistinctSparse).map(
+        |schedule| InflationSchedule {
+            factors: [schedule.factors[0], 1, 1, 1, 1, 1],
+            weights: [schedule.weights[0], 0, 0, 0, 0, 0],
+        },
+    );
+    let small = checked(Params::<C>::setup_with_schedule(
+        Profile { bits: 12, pow: 0 },
+        SEED,
+        CodeConfig {
+            queries: [0; 6],
+            ..config
+        },
+        warmup_schedule,
+    ))?;
     pool.install(|| -> std::io::Result<()> {
         let (v, z) = sample_data::<C>(12, 0);
         let mut m = Metrics::default();
@@ -160,13 +270,19 @@ fn prove<const C: u64>(
             height,
             fused: !separated,
             scalar,
+            reencode: false,
         };
         let (c, p) = checked(commit(&small, v, opt, &mut m))?;
         let proof = checked(open(&small, p, &z, &mut m))?;
         checked(verify(&small, &c, &z, proof.value, &proof.to_bytes()))?;
         Ok(())
     })?;
-    let (message, point) = pool.install(|| sample_data::<C>(bits, sample));
+    let (message, mut point) = pool.install(|| sample_data::<C>(bits, sample));
+    if base_point {
+        for coordinate in &mut point {
+            *coordinate = E::base(coordinate.0[0]);
+        }
+    }
 
     eprintln!("{domain:?} 2^{bits} threads={threads} height={height} sample={sample} Commit");
     let mut m = Metrics::default();
@@ -179,6 +295,7 @@ fn prove<const C: u64>(
                 height,
                 fused: !separated,
                 scalar,
+                reencode,
             },
             &mut m,
         )
@@ -186,7 +303,13 @@ fn prove<const C: u64>(
     let commit_time = t.elapsed();
     eprintln!("Commit {:.3} s, Open", commit_time.as_secs_f64());
     let t = Instant::now();
-    let proof = checked(pool.install(|| open(&pp, p, &point, &mut m)))?;
+    let proof = checked(pool.install(|| {
+        if rank_one {
+            open_rank_one(&pp, p, &point, &mut m)
+        } else {
+            open(&pp, p, &point, &mut m)
+        }
+    }))?;
     let open_time = t.elapsed();
     let t = Instant::now();
     let bytes = proof.to_bytes();
@@ -237,17 +360,39 @@ fn prove<const C: u64>(
         m.scan_peak_rss_kib
     )?;
     fs::write(out.join("run.csv"), row)?;
+    fs::write(
+        out.join("setup.csv"),
+        format!(
+            "public_parameter_descriptor_bytes,public_parameter_materialized_bytes,setup_phase_hwm_kib,sparse_table_bytes,base_setup_ms,sparse_table_setup_ms\n{},{},{},{},{:.6},{:.6}\n",
+            pp.parameter_descriptor_bytes(),
+            pp.materialized_bytes(),
+            setup_hwm,
+            pp.sparse_table_bytes(),
+            ms(base_setup),
+            ms(parity_setup),
+        ),
+    )?;
+    fs::write(
+        out.join("statement.csv"),
+        format!(
+            "point_kind,value0,value1,value2\n{},{},{},{}\n",
+            if base_point { "base" } else { "extension" },
+            proof.value.0[0],
+            proof.value.0[1],
+            proof.value.0.get(2).copied().unwrap_or_default()
+        ),
+    )?;
     let mut paths = String::from(
         "round,leaves,subtree_height,upper_edges,queries,unique,hit_subtrees,recomputed_leaves,recomputed_hashes,auth_nodes,upper_bytes,native_bytes,opening_ms,binding_ms,next_refresh_ms,next_root_ms,pow_ms,attempts\n",
     );
     for (i, p) in m.paths.iter().enumerate() {
-        let n = profile.leaves(i);
+        let n = pp.leaves(i);
         writeln!(
             paths,
             "{i},{n},{},{},{},{},{},{},{},{},{},{},{:.6},{:.6},{:.6},{:.6},{:.6},{}",
             p.height,
             n.ilog2() - p.height as u32,
-            profile.queries(i),
+            pp.queries(i),
             p.unique,
             p.hit,
             p.rebuilt_leaves,
@@ -265,12 +410,12 @@ fn prove<const C: u64>(
     }
     fs::write(out.join("merkle.csv"), paths)?;
     let mut rounds = String::from(
-        "binary_round,scan_ms,message_fold_ms,initial_weights_ms,fold_and_fingerprint_weights_ms,switch_query_weights_ms\n",
+        "binary_round,scan_ms,message_fold_ms,initial_weights_ms,fold_and_fingerprint_weights_ms,switch_query_weights_ms,separate_sumcheck_ms,separate_fingerprints_ms\n",
     );
     for j in 0..bits as usize - 8 {
         writeln!(
             rounds,
-            "{j},{:.6},{:.6},{:.6},{:.6},{:.6}",
+            "{j},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6}",
             ms(m.scans[j]),
             ms(m.folds[j]),
             if j == 0 { ms(m.weight_updates[0]) } else { 0.0 },
@@ -280,10 +425,60 @@ fn prove<const C: u64>(
                     1.0
                 } else {
                     0.0
-                }
+                },
+            ms(m.separated_sumcheck[j]),
+            ms(m.separated_fingerprints[j]),
         )?;
     }
     fs::write(out.join("fold.csv"), rounds)?;
+    let refresh_mode = if !config.base.is_hfc() || reencode {
+        "reencode"
+    } else {
+        "local"
+    };
+    let mut layers = String::from(
+        "base,expansion,refresh_mode,transform_table_bytes,round,n,k,native_n,L,t,queries,leaf_bytes,path_bytes,protocol_bytes,kernel_or_local_ms,layout_ms,root_ms,root_sparse_worker_ms,root_hash_worker_ms,root_upper_ms,transpose_ms,rank_one_ms\n",
+    );
+    for (i, paths) in m.paths.iter().enumerate() {
+        let root = if i == 0 {
+            m.initial_root
+        } else {
+            m.root[i - 1]
+        };
+        let encoding = if i == 0 { m.encoding } else { m.refresh[i - 1] };
+        let other_bytes = 10 * EXT_BYTES * profile.fold_range(i).len()
+            + 8
+            + if i == 0 { commitment_bytes } else { 0 }
+            + if i + 1 == profile.rounds() {
+                256 * EXT_BYTES
+            } else {
+                32 + 2 * EXT_BYTES
+            };
+        writeln!(
+            layers,
+            "{:?},{:?},{refresh_mode},{},{i},{},{},{},{},{},{},{},{},{other_bytes},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6}",
+            config.base,
+            config.expansion,
+            pp.transform_table_bytes(),
+            pp.leaves(i),
+            profile.native(i) / 2,
+            pp.native(i),
+            pp.factor(i),
+            pp.degree(i),
+            pp.queries(i),
+            paths.unique * profile.leaf_words(i) * BASE_BYTES,
+            paths.auth_nodes * 32,
+            ms(encoding - m.layout[i]),
+            ms(m.layout[i]),
+            ms(root),
+            ms(m.tree_build[i].sparse),
+            ms(m.tree_build[i].hash),
+            ms(m.tree_build[i].upper),
+            ms(*m.adjoint.get(i).unwrap_or(&Duration::ZERO)),
+            ms(m.rank_one[i])
+        )?;
+    }
+    fs::write(out.join("layers.csv"), layers)?;
     eprintln!(
         "Open {:.3} s, verify median {:.3} ms, {} B",
         open_time.as_secs_f64(),
@@ -358,6 +553,30 @@ fn write_audit(path: &Path, audit: VerificationAudit) -> std::io::Result<()> {
         .unwrap();
     }
     fs::write(path.with_extension("history.csv"), h)?;
+    if !audit.right_extension.is_empty() {
+        let mut rows = String::from(
+            "layer,native_requests,unique_native,terminal_cosets,fft_cosets,sparse_points,shared_factor_cosets,expand_ms,terminal_ms,factors_ms,native_ms,refill_ms\n",
+        );
+        for (stage, m) in audit.right_extension.iter().enumerate() {
+            writeln!(
+                rows,
+                "{stage},{},{},{},{},{},{},{:.6},{:.6},{:.6},{:.6},{:.6}",
+                m.native_requests,
+                m.unique_native,
+                m.terminal_cosets,
+                m.fft_cosets,
+                m.sparse_points,
+                m.shared_factor_cosets,
+                ms(m.expand_and_dedup),
+                ms(m.terminal_evaluate),
+                ms(m.fold_factors),
+                ms(m.native_evaluate),
+                ms(m.refill)
+            )
+            .unwrap();
+        }
+        fs::write(path.with_extension("right-extension.csv"), rows)?;
+    }
     let elem = |e: E| e.0.map(|x| format!("{x:016x}")).join("/");
     let mut q = String::from("tree,sample,index,value\n");
     for (tree, queries) in audit.queries.iter().enumerate() {
@@ -380,10 +599,15 @@ fn write_audit(path: &Path, audit: VerificationAudit) -> std::io::Result<()> {
 fn disk_verify<const C: u64>(
     bytes: &[u8],
     samples: Option<&Path>,
+    reps: usize,
     backend: Option<VerifyBackend>,
     audit: Option<&Path>,
     disk_read: Duration,
+    include_container_parse: bool,
 ) -> Result<(), Box<dyn Error>> {
+    if reps == 0 {
+        return Err("verify repetitions must be positive".into());
+    }
     let start = Instant::now();
     let i = checked(read_instance::<C>(bytes))?;
     let envelope = start.elapsed();
@@ -392,6 +616,19 @@ fn disk_verify<const C: u64>(
     let table = backend.uses_table().then(|| BottomTable::new(&i.pp));
     let table_setup = start.elapsed();
     let run = || {
+        if include_container_parse {
+            let decoded = checked(read_instance::<C>(bytes))?;
+            let table = backend.uses_table().then(|| BottomTable::new(&decoded.pp));
+            return checked(verify_with_backend(
+                &decoded.pp,
+                &decoded.commitment,
+                &decoded.point,
+                decoded.value,
+                &decoded.proof,
+                backend,
+                table.as_ref(),
+            ));
+        }
         checked(verify_with_backend(
             &i.pp,
             &i.commitment,
@@ -406,12 +643,12 @@ fn disk_verify<const C: u64>(
     run()?;
     let first = t.elapsed();
     if let Some(path) = samples {
-        let (csv, median, p95) = timed_verifications(30, run)?;
+        let (csv, median, p95) = timed_verifications(reps, run)?;
         fs::write(path, csv)?;
         fs::write(
             path.with_extension("meta.csv"),
             format!(
-                "proof_bytes,disk_read_ms,envelope_ms,table_setup_ms,table_bytes,first_verify_ms\n{},{:.6},{:.6},{:.6},{},{:.6}\n",
+                "proof_bytes,disk_read_ms,envelope_ms,table_setup_ms,table_bytes,first_verify_ms,verifier_cache_bytes\n{},{:.6},{:.6},{:.6},{},{:.6},{}\n",
                 i.proof.len(),
                 ms(disk_read),
                 ms(envelope),
@@ -421,7 +658,8 @@ fn disk_verify<const C: u64>(
                     0.0
                 },
                 table.as_ref().map_or(0, BottomTable::bytes),
-                ms(first)
+                ms(first),
+                i.pp.verifier_cache_bytes(),
             ),
         )?;
         println!(
@@ -457,31 +695,64 @@ fn main() -> Result<(), Box<dyn Error>> {
         Command::Verify {
             file,
             samples,
+            reps,
             backend,
             audit,
+            threads,
+            include_container_parse,
         } => {
             let t = Instant::now();
             let bytes = fs::read(file)?;
             let disk_read = t.elapsed();
-            match bytes
-                .get(8..16)
-                .map(|p| u64::from_le_bytes(p.try_into().unwrap()))
-            {
-                Some(p) if p == modulus::<P64>() => disk_verify::<P64>(
-                    &bytes,
-                    samples.as_deref(),
-                    backend,
-                    audit.as_deref(),
-                    disk_read,
-                ),
-                Some(p) if p == modulus::<GOLD>() => disk_verify::<GOLD>(
-                    &bytes,
-                    samples.as_deref(),
-                    backend,
-                    audit.as_deref(),
-                    disk_read,
-                ),
-                _ => Err("invalid instance field".into()),
+            let verify = || -> Result<(), Box<dyn Error + Send + Sync>> {
+                let result = match bytes
+                    .get(8..8 + BASE_BYTES)
+                    .map(|p| Base::from_le_bytes(p.try_into().unwrap()))
+                {
+                    #[cfg(not(feature = "m127"))]
+                    Some(p) if p == modulus::<P64>() => disk_verify::<P64>(
+                        &bytes,
+                        samples.as_deref(),
+                        reps,
+                        backend,
+                        audit.as_deref(),
+                        disk_read,
+                        include_container_parse,
+                    ),
+                    #[cfg(not(feature = "m127"))]
+                    Some(p) if p == modulus::<GOLD>() => disk_verify::<GOLD>(
+                        &bytes,
+                        samples.as_deref(),
+                        reps,
+                        backend,
+                        audit.as_deref(),
+                        disk_read,
+                        include_container_parse,
+                    ),
+                    #[cfg(feature = "m127")]
+                    Some(p) if p == modulus::<{ gust::field::M127 }>() => {
+                        disk_verify::<{ gust::field::M127 }>(
+                            &bytes,
+                            samples.as_deref(),
+                            reps,
+                            backend,
+                            audit.as_deref(),
+                            disk_read,
+                            include_container_parse,
+                        )
+                    }
+                    _ => Err("invalid instance field".into()),
+                };
+                result.map_err(|error| std::io::Error::other(error.to_string()).into())
+            };
+            if let Some(threads) = threads {
+                if threads == 0 {
+                    return Err("positive verifier thread count required".into());
+                }
+                let pool = ThreadPoolBuilder::new().num_threads(threads).build()?;
+                pool.install(verify).map_err(|e| e as Box<dyn Error>)
+            } else {
+                verify().map_err(|e| e as Box<dyn Error>)
             }
         }
         Command::Prove {
@@ -493,33 +764,112 @@ fn main() -> Result<(), Box<dyn Error>> {
             sample,
             separated,
             scalar,
+            base_code,
+            expansion,
+            reencode,
+            rank_one,
+            precompute_sparse,
+            base_point,
+            query_counts,
+            factors,
+            weights,
+            setup_seed,
             verify_reps,
             out,
-        } => match domain {
-            Domain::P64 => prove::<P64>(
-                domain,
-                bits,
-                pow,
-                threads,
-                height,
-                sample,
-                separated,
-                scalar,
-                verify_reps,
-                &out,
-            ),
-            Domain::Gold => prove::<GOLD>(
-                domain,
-                bits,
-                pow,
-                threads,
-                height,
-                sample,
-                separated,
-                scalar,
-                verify_reps,
-                &out,
-            ),
-        },
+        } => {
+            let mut queries = [0; 6];
+            if query_counts.len() > queries.len() || query_counts.contains(&0) {
+                return Err("expected up to six positive query counts".into());
+            }
+            queries[..query_counts.len()].copy_from_slice(&query_counts);
+            let config = CodeConfig {
+                base: base_code,
+                expansion,
+                queries,
+            };
+            let profile = Profile { bits, pow };
+            let schedule = if factors.is_empty() && weights.is_empty() {
+                None
+            } else {
+                if !(12..=30).contains(&bits)
+                    || factors.len() != profile.rounds()
+                    || weights.len() != profile.rounds()
+                {
+                    return Err("a factor and weight are required for each oracle".into());
+                }
+                let mut schedule = InflationSchedule {
+                    factors: [1; 6],
+                    weights: [0; 6],
+                };
+                schedule.factors[..factors.len()].copy_from_slice(&factors);
+                schedule.weights[..weights.len()].copy_from_slice(&weights);
+                Some(schedule)
+            };
+            let seed = setup_seed.map_or(SEED, |seed| {
+                blake3::derive_key("Gust benchmark setup seeds, v1", &seed.to_le_bytes())
+            });
+            match domain {
+                #[cfg(not(feature = "m127"))]
+                Domain::P64 => prove::<P64>(
+                    domain,
+                    bits,
+                    pow,
+                    threads,
+                    height,
+                    sample,
+                    separated,
+                    scalar,
+                    config,
+                    schedule,
+                    seed,
+                    reencode,
+                    rank_one,
+                    precompute_sparse,
+                    base_point,
+                    verify_reps,
+                    &out,
+                ),
+                #[cfg(not(feature = "m127"))]
+                Domain::Gold => prove::<GOLD>(
+                    domain,
+                    bits,
+                    pow,
+                    threads,
+                    height,
+                    sample,
+                    separated,
+                    scalar,
+                    config,
+                    schedule,
+                    seed,
+                    reencode,
+                    rank_one,
+                    precompute_sparse,
+                    base_point,
+                    verify_reps,
+                    &out,
+                ),
+                #[cfg(feature = "m127")]
+                Domain::M127 => prove::<{ gust::field::M127 }>(
+                    domain,
+                    bits,
+                    pow,
+                    threads,
+                    height,
+                    sample,
+                    separated,
+                    scalar,
+                    config,
+                    schedule,
+                    seed,
+                    reencode,
+                    rank_one,
+                    precompute_sparse,
+                    base_point,
+                    verify_reps,
+                    &out,
+                ),
+            }
+        }
     }
 }

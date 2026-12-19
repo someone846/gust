@@ -1,0 +1,13 @@
+sample,method,order_seed,prover_cpus,verify_cpu
+1,shift-hfc,961,32-63,32
+1,whir,961,32-63,32
+1,shift-rs,961,32-63,32
+1,shift-rs-direct,961,32-63,32
+2,shift-rs,961,32-63,32
+2,whir,961,32-63,32
+2,shift-rs-direct,961,32-63,32
+2,shift-hfc,961,32-63,32
+3,shift-rs-direct,961,32-63,32
+3,shift-rs,961,32-63,32
+3,whir,961,32-63,32
+3,shift-hfc,961,32-63,32

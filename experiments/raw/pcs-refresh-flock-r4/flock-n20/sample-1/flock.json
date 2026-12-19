@@ -1,0 +1,63 @@
+{
+  "actual_security": [
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 2,
+      "log_msg_cols": 14,
+      "log_num_interleaved": 6,
+      "ood_error_bits": 118.03421571533791,
+      "ood_samples": 0,
+      "proximity_error_bits": 85.81051717138297,
+      "queries": 90,
+      "query_error_bits": 84.90748244702692,
+      "query_grinding_bits": 0
+    },
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 3,
+      "log_msg_cols": 11,
+      "log_num_interleaved": 3,
+      "ood_error_bits": 112.90493269839295,
+      "ood_samples": 1,
+      "proximity_error_bits": 91.84530412673485,
+      "queries": 60,
+      "query_error_bits": 85.23681828677424,
+      "query_grinding_bits": 0
+    },
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 4,
+      "log_msg_cols": 8,
+      "log_num_interleaved": 3,
+      "ood_error_bits": 112.25285600181326,
+      "ood_samples": 1,
+      "proximity_error_bits": 94.0504783076207,
+      "queries": 45,
+      "query_error_bits": 85.00359094250652,
+      "query_grinding_bits": 0
+    },
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 5,
+      "log_msg_cols": 5,
+      "log_num_interleaved": 3,
+      "ood_error_bits": 111.71228762045055,
+      "ood_samples": 1,
+      "proximity_error_bits": 96.78774497556643,
+      "queries": 36,
+      "query_error_bits": 84.43327412476854,
+      "query_grinding_bits": 0
+    }
+  ],
+  "commit_bytes": 64,
+  "commit_ms": 17.365094000000003,
+  "max_pow": 0,
+  "native_rbr_bits": 84.43327412476854,
+  "open_ms": 13.850068,
+  "oracle_trees": 4,
+  "proof_bytes": 165344,
+  "row_queries": 231,
+  "setup_ms": 0.039551,
+  "terminal_input_dimension": 32,
+  "total_bytes": 165408
+}

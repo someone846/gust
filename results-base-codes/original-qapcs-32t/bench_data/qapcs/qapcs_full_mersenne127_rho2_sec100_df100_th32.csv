@@ -1,0 +1,3 @@
+field,protocol,total_k,row_log,log_rows,num_rows,row_len,codeword_len,inverse_rate,security_bits,distance_failure_bits,delta,queries,proximity_reps,proof_bytes,proof_kb,threads,setup_ms,trim_ms,eval_prepare_ms,commit_ms,open_ms,verify_ms
+mersenne127,qapcs_full_opening,24,16,8,256,65536,131072,2,100,100,0.42924797,449,1,4180544,4082.56,32,1.555,1.141,19.130,155.980,43.082,42.027
+mersenne127,qapcs_full_opening,26,17,9,512,131072,262144,2,100,100,0.42532402,454,1,8175008,7983.41,32,5.493,4.818,62.411,607.885,113.623,82.849

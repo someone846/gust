@@ -71,3 +71,31 @@ PoW 用 tag 7 的单次 BLAKE3 摘要，检查最高位开头的 `pow` 个零比
 - Opening 按宏轮顺序串联。每轮先写 4 组折叠回答，每组正好 10 个扩域元素，然后写新根和两个绑定回答，或最后一轮的 256 个扩域元素。随即写 nonce。
 - 每个 nonce 后是该树的规范 Merkle multiproof。唯一叶使用升序，只写叶数据。然后从叶到根逐层遍历，层内按已知节点的下标升序写缺少的兄弟摘要。一对兄弟都已知时无需摘要。左右顺序由位置确定。没有索引、计数、对齐填充或可选字段。Verifier 独立计算布局，最后拒绝任意尾随字节。
 - 磁盘容器从 `HSIFT001`（8 B）开始，随后为基域模数 u64、`bits:u8`、`pow:u8`、32 B seed、80 B 承诺、开放点、声称值、剩余的 opening proof。容器元数据和声明长度单独计。
+
+## Gust scheduled container
+
+The Rust package and default executable are now Gust. The existing `HSIFT001`
+and `HSIFT002` envelopes and their transcript byte strings remain readable.
+
+`GUST0003` has the same modulus, size, PoW and seed fields, followed by the
+12-byte code configuration and a 15-byte inflation schedule. The schedule
+stores five little-endian 16-bit factors followed by five byte weights. The
+first factor is one, a factor of one has zero weight, and an inactive stage
+encodes the pair `(1, 0)`. The first oracle uses fixed geometry. The transcript
+initialization for this envelope absorbs the domain string
+`Gust/commit-config/v1` and the base-code identifier. Both the full code
+configuration and the schedule are then absorbed in frame tag 29 after the
+first two binding responses and before the opening statement. The PoW-zero
+configuration requires nonce zero. This ordering fixes the entire initial
+commitment across opening schedules in matched experiments.
+
+The `hfc-rs` identifier uses a systematic degree-255 RS bottom on points
+`0..511` and the high-arity Cauchy construction of the original code above it.
+The optional rank-one prover uses the native value at coordinate
+`j / t` and the lane factors `d[a] H[a,j%t]` to evaluate the same generator
+column in the child basis. Within a macro-fold, the two halves of the lane
+factors contribute to the BEEP quadratic and are folded with the same
+challenge as the oracle lanes. The grouped verifier uses the same column
+identity. Precomputing the sparse tables changes their in-memory representation.
+The scheduled envelope still stores the public seed and regenerates the same
+columns when decoded.

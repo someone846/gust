@@ -1,0 +1,1146 @@
+[
+  {
+    "id": "rs-n20-r2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 20,
+    "pow": 0,
+    "initial_rate": "1/2",
+    "factors": [
+      1,
+      4,
+      16
+    ],
+    "weights": [
+      0,
+      20,
+      16
+    ],
+    "queries": [
+      216,
+      80,
+      48
+    ],
+    "query_template": "rs-n20-S2",
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "105.460839373777612568266392800665950566762274"
+  },
+  {
+    "id": "rs-n22-r2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 22,
+    "pow": 0,
+    "initial_rate": "1/2",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      217,
+      80,
+      48,
+      34
+    ],
+    "query_template": "rs-n22-S2",
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "105.457863956406472207350334705454838169601723"
+  },
+  {
+    "id": "rs-n24-r2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 24,
+    "pow": 0,
+    "initial_rate": "1/2",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      217,
+      80,
+      48,
+      34
+    ],
+    "query_template": "rs-n24-S2",
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "105.508083591820438930823980961909086520706722"
+  },
+  {
+    "id": "rs-n26-r2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 26,
+    "pow": 0,
+    "initial_rate": "1/2",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16,
+      16
+    ],
+    "queries": [
+      217,
+      80,
+      48,
+      34,
+      27
+    ],
+    "query_template": "rs-n26-S2",
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "105.593586806880810791451000308175965894903253"
+  },
+  {
+    "id": "rs-n28-r2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 28,
+    "pow": 0,
+    "initial_rate": "1/2",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16,
+      16
+    ],
+    "queries": [
+      217,
+      80,
+      48,
+      34,
+      27
+    ],
+    "query_template": "rs-n28-S2",
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "105.626953724746679579429748697251532965281601"
+  },
+  {
+    "id": "rs-n30-r2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 30,
+    "pow": 0,
+    "initial_rate": "1/2",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256,
+      1024
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16,
+      16,
+      16
+    ],
+    "queries": [
+      217,
+      80,
+      48,
+      34,
+      27,
+      27
+    ],
+    "query_template": "rs-n28-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "rs-n20-r4",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 20,
+    "pow": 0,
+    "initial_rate": "1/4",
+    "factors": [
+      2,
+      4,
+      16
+    ],
+    "weights": [
+      12,
+      20,
+      16
+    ],
+    "queries": [
+      216,
+      80,
+      48
+    ],
+    "query_template": "rs-n20-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "rs-n22-r4",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 22,
+    "pow": 0,
+    "initial_rate": "1/4",
+    "factors": [
+      2,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      217,
+      80,
+      48,
+      34
+    ],
+    "query_template": "rs-n22-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "rs-n24-r4",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 24,
+    "pow": 0,
+    "initial_rate": "1/4",
+    "factors": [
+      2,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      217,
+      80,
+      48,
+      34
+    ],
+    "query_template": "rs-n24-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "rs-n26-r4",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 26,
+    "pow": 0,
+    "initial_rate": "1/4",
+    "factors": [
+      2,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      16,
+      16
+    ],
+    "queries": [
+      217,
+      80,
+      48,
+      34,
+      27
+    ],
+    "query_template": "rs-n26-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "rs-n28-r4",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 28,
+    "pow": 0,
+    "initial_rate": "1/4",
+    "factors": [
+      2,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      16,
+      16
+    ],
+    "queries": [
+      217,
+      80,
+      48,
+      34,
+      27
+    ],
+    "query_template": "rs-n28-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "rs-n30-r4",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 30,
+    "pow": 0,
+    "initial_rate": "1/4",
+    "factors": [
+      2,
+      4,
+      16,
+      64,
+      256,
+      1024
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      16,
+      16,
+      16
+    ],
+    "queries": [
+      217,
+      80,
+      48,
+      34,
+      27,
+      27
+    ],
+    "query_template": "rs-n28-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "hfc-rs-n20-r2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 20,
+    "pow": 0,
+    "initial_rate": "1/2",
+    "factors": [
+      1,
+      4,
+      16
+    ],
+    "weights": [
+      0,
+      20,
+      16
+    ],
+    "queries": [
+      228,
+      81,
+      48
+    ],
+    "query_template": "hfc-rs-n20-S2",
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "105.197573978180133248743302360815665110944656"
+  },
+  {
+    "id": "hfc-rs-n22-r2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 22,
+    "pow": 0,
+    "initial_rate": "1/2",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      232,
+      82,
+      49,
+      34
+    ],
+    "query_template": "hfc-rs-n22-S2",
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "105.506827415461536873628610773946503395983899"
+  },
+  {
+    "id": "hfc-rs-n24-r2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 24,
+    "pow": 0,
+    "initial_rate": "1/2",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      231,
+      82,
+      49,
+      34
+    ],
+    "query_template": "hfc-rs-n24-S2",
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "105.609480740725066455938869533223743608998858"
+  },
+  {
+    "id": "hfc-rs-n26-r2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 26,
+    "pow": 0,
+    "initial_rate": "1/2",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      20,
+      16
+    ],
+    "queries": [
+      235,
+      83,
+      49,
+      34,
+      27
+    ],
+    "query_template": "hfc-rs-n26-S2",
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "106.026113967834483264613387573385229408681265"
+  },
+  {
+    "id": "hfc-rs-n28-r2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 28,
+    "pow": 0,
+    "initial_rate": "1/2",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      20,
+      16
+    ],
+    "queries": [
+      234,
+      82,
+      49,
+      34,
+      27
+    ],
+    "query_template": "hfc-rs-n28-S2",
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "105.797048805248034500898330111552652082476343"
+  },
+  {
+    "id": "hfc-rs-n30-r2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 30,
+    "pow": 0,
+    "initial_rate": "1/2",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256,
+      1024
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      234,
+      82,
+      49,
+      34,
+      27,
+      27
+    ],
+    "query_template": "hfc-rs-n28-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "hfc-rs-n20-r4",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 20,
+    "pow": 0,
+    "initial_rate": "1/4",
+    "factors": [
+      2,
+      4,
+      16
+    ],
+    "weights": [
+      12,
+      20,
+      16
+    ],
+    "queries": [
+      228,
+      81,
+      48
+    ],
+    "query_template": "hfc-rs-n20-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "hfc-rs-n22-r4",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 22,
+    "pow": 0,
+    "initial_rate": "1/4",
+    "factors": [
+      2,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      232,
+      82,
+      49,
+      34
+    ],
+    "query_template": "hfc-rs-n22-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "hfc-rs-n24-r4",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 24,
+    "pow": 0,
+    "initial_rate": "1/4",
+    "factors": [
+      2,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      231,
+      82,
+      49,
+      34
+    ],
+    "query_template": "hfc-rs-n24-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "hfc-rs-n26-r4",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 26,
+    "pow": 0,
+    "initial_rate": "1/4",
+    "factors": [
+      2,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      20,
+      16
+    ],
+    "queries": [
+      235,
+      83,
+      49,
+      34,
+      27
+    ],
+    "query_template": "hfc-rs-n26-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "hfc-rs-n28-r4",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 28,
+    "pow": 0,
+    "initial_rate": "1/4",
+    "factors": [
+      2,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      20,
+      16
+    ],
+    "queries": [
+      234,
+      82,
+      49,
+      34,
+      27
+    ],
+    "query_template": "hfc-rs-n28-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "hfc-rs-n30-r4",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc-rs",
+    "domain": "gold",
+    "log2_n": 30,
+    "pow": 0,
+    "initial_rate": "1/4",
+    "factors": [
+      2,
+      4,
+      16,
+      64,
+      256,
+      1024
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      234,
+      82,
+      49,
+      34,
+      27,
+      27
+    ],
+    "query_template": "hfc-rs-n28-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "hfc-n20-r2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc",
+    "domain": "m127",
+    "log2_n": 20,
+    "pow": 0,
+    "initial_rate": "1/2",
+    "factors": [
+      1,
+      4,
+      16
+    ],
+    "weights": [
+      0,
+      20,
+      16
+    ],
+    "queries": [
+      228,
+      81,
+      48
+    ],
+    "query_template": "hfc-rs-n20-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "hfc-n22-r2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc",
+    "domain": "m127",
+    "log2_n": 22,
+    "pow": 0,
+    "initial_rate": "1/2",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      232,
+      82,
+      49,
+      34
+    ],
+    "query_template": "hfc-rs-n22-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "hfc-n24-r2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc",
+    "domain": "m127",
+    "log2_n": 24,
+    "pow": 0,
+    "initial_rate": "1/2",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      231,
+      82,
+      49,
+      34
+    ],
+    "query_template": "hfc-rs-n24-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "hfc-n26-r2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc",
+    "domain": "m127",
+    "log2_n": 26,
+    "pow": 0,
+    "initial_rate": "1/2",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      20,
+      16
+    ],
+    "queries": [
+      235,
+      83,
+      49,
+      34,
+      27
+    ],
+    "query_template": "hfc-rs-n26-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "hfc-n28-r2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc",
+    "domain": "m127",
+    "log2_n": 28,
+    "pow": 0,
+    "initial_rate": "1/2",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      20,
+      16
+    ],
+    "queries": [
+      234,
+      82,
+      49,
+      34,
+      27
+    ],
+    "query_template": "hfc-rs-n28-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "hfc-n30-r2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc",
+    "domain": "m127",
+    "log2_n": 30,
+    "pow": 0,
+    "initial_rate": "1/2",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256,
+      1024
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      234,
+      82,
+      49,
+      34,
+      27,
+      27
+    ],
+    "query_template": "hfc-rs-n28-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "hfc-n20-r4",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc",
+    "domain": "m127",
+    "log2_n": 20,
+    "pow": 0,
+    "initial_rate": "1/4",
+    "factors": [
+      2,
+      4,
+      16
+    ],
+    "weights": [
+      12,
+      20,
+      16
+    ],
+    "queries": [
+      228,
+      81,
+      48
+    ],
+    "query_template": "hfc-rs-n20-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "hfc-n22-r4",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc",
+    "domain": "m127",
+    "log2_n": 22,
+    "pow": 0,
+    "initial_rate": "1/4",
+    "factors": [
+      2,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      232,
+      82,
+      49,
+      34
+    ],
+    "query_template": "hfc-rs-n22-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "hfc-n24-r4",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc",
+    "domain": "m127",
+    "log2_n": 24,
+    "pow": 0,
+    "initial_rate": "1/4",
+    "factors": [
+      2,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      231,
+      82,
+      49,
+      34
+    ],
+    "query_template": "hfc-rs-n24-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "hfc-n26-r4",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc",
+    "domain": "m127",
+    "log2_n": 26,
+    "pow": 0,
+    "initial_rate": "1/4",
+    "factors": [
+      2,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      20,
+      16
+    ],
+    "queries": [
+      235,
+      83,
+      49,
+      34,
+      27
+    ],
+    "query_template": "hfc-rs-n26-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "hfc-n28-r4",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc",
+    "domain": "m127",
+    "log2_n": 28,
+    "pow": 0,
+    "initial_rate": "1/4",
+    "factors": [
+      2,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      20,
+      16
+    ],
+    "queries": [
+      234,
+      82,
+      49,
+      34,
+      27
+    ],
+    "query_template": "hfc-rs-n28-S2",
+    "meets_100_bits_in_stated_model": false
+  },
+  {
+    "id": "hfc-n30-r4",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "base": "hfc",
+    "domain": "m127",
+    "log2_n": 30,
+    "pow": 0,
+    "initial_rate": "1/4",
+    "factors": [
+      2,
+      4,
+      16,
+      64,
+      256,
+      1024
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      234,
+      82,
+      49,
+      34,
+      27,
+      27
+    ],
+    "query_template": "hfc-rs-n28-S2",
+    "meets_100_bits_in_stated_model": false
+  }
+]

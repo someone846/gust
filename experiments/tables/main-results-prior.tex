@@ -1,0 +1,31 @@
+% Native verification boundaries and security scopes differ; see main_results_prior.csv.
+{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}llrrrr@{}}
+\hline
+Field & Scheme & $\log_2 N$ & Prove (ms) & Verify (ms) & Total (KiB) \\
+\hline
+$F_{2^{128}}$ & FRI-Binius & 20 & 367.21 & 5.84 & 326.50 \\
+$F_{2^{128}}$ & Flock Ligerito & 20 & 21.34 & 2.57 & 454.18 \\
+$F_{2^{128}}$ & FRI-Binius & 24 & 6061.23 & 8.24 & 492.81 \\
+$F_{2^{128}}$ & Flock Ligerito & 24 & 239.59 & 2.20 & 597.13 \\
+$F_{2^{128}}$ & FRI-Binius & 28 & 111875.68 & 11.16 & 691.91 \\
+$F_{2^{128}}$ & Flock Ligerito & 28 & 3743.93 & 36.81 & 747.62 \\
+Goldilocks & Gust[HFCRS] & 20 & 106.67 & 1.16 & 173.32 \\
+Goldilocks & Gust[RS] & 20 & 100.93 & 4.47 & 169.57 \\
+Goldilocks & HyperFold[RS] & 20 & 95.81 & 15.17 & 1166.53 \\
+Goldilocks & WHIR & 20 & 264.87 & 3.39 & 169.27 \\
+Goldilocks & Gust[HFCRS] & 24 & 946.44 & 1.98 & 245.72 \\
+Goldilocks & Gust[RS] & 24 & 1011.85 & 6.93 & 236.69 \\
+Goldilocks & HyperFold[RS] & 24 & 899.34 & 31.19 & 2569.46 \\
+Goldilocks & WHIR & 24 & 3060.51 & 3.46 & 222.77 \\
+Goldilocks & Gust[HFCRS] & 28 & 14518.27 & 2.89 & 318.12 \\
+Goldilocks & Gust[RS] & 28 & 18615.53 & 8.82 & 303.96 \\
+Goldilocks & HyperFold[RS] & 28 & 14451.71 & 59.45 & 5012.91 \\
+Goldilocks & WHIR & 28 & 49304.13 & 2.60 & 278.34 \\
+M127 & BaseFold & 20 & 178.75 & 38.26 & 6624.41 \\
+M127 & HyperFold[QA] & 20 & 103.73 & 11.72 & 991.89 \\
+M127 & BaseFold & 24 & 3468.64 & 54.16 & 10920.41 \\
+M127 & HyperFold[QA] & 24 & 1219.31 & 20.64 & 1875.65 \\
+M127 & BaseFold & 28 & 56981.24 & 86.61 & 17036.59 \\
+M127 & HyperFold[QA] & 28 & 19687.82 & 33.41 & 3198.33 \\
+\hline
+\end{tabular}}

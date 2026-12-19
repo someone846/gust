@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "36",
+    "/usr/bin/time",
+    "-f",
+    "%M",
+    "-o",
+    "experiments/raw/paper-single/hyperfold-rs-n24/attempt-001/rss.kib",
+    "$WORKSPACE/hypershift/experiments/.build/paper-hyperfold/release/gust-compare-hyperfold",
+    "rs-goldilocks",
+    "24",
+    "3"
+  ],
+  "elapsed_s": 92.16455225402024,
+  "rss_kib": 3212584,
+  "samples": [
+    {
+      "sample": 1,
+      "threads": 1,
+      "queries": 723,
+      "setup_ms": 2499.924382,
+      "commit_ms": 8825.079304,
+      "open_ms": 10215.274172,
+      "verify_ms": 30.305142,
+      "commitment_bytes": 88,
+      "proof_bytes": 2631040,
+      "verified": true
+    },
+    {
+      "sample": 2,
+      "threads": 1,
+      "queries": 723,
+      "setup_ms": 2481.368421,
+      "commit_ms": 8818.052369,
+      "open_ms": 10257.327966,
+      "verify_ms": 30.954539,
+      "commitment_bytes": 88,
+      "proof_bytes": 2631040,
+      "verified": true
+    },
+    {
+      "sample": 3,
+      "threads": 1,
+      "queries": 723,
+      "setup_ms": 2513.061438,
+      "commit_ms": 8840.555288,
+      "open_ms": 10264.906784,
+      "verify_ms": 30.300843,
+      "commitment_bytes": 88,
+      "proof_bytes": 2631040,
+      "verified": true
+    }
+  ]
+}

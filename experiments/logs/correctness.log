@@ -1,0 +1,34 @@
+   Compiling gust v0.1.0 ($WORKSPACE/hypershift)
+    Finished `release` profile [optimized] target(s) in 21.23s
+     Running unittests src/lib.rs (target/release/deps/gust-369b4c6e190aa7aa)
+
+running 8 tests
+test merkle_batch::tests::independent_messages ... ok
+test tests::field_and_simd ... ok
+test tests::grouped_openings_with_duplicates ... ok
+test tests::base_kernel_matrices_and_right_extension ... ok
+test tests::historical_rows_against_direct_encoder ... ok
+test tests::base_code_end_to_end_and_legacy_refresh ... ok
+test tests::scheduled_hfcrs_openings_and_legacy_equivalence ... ok
+test tests::complete_reference_and_tampering ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.98s
+
+     Running unittests src/main.rs (target/release/deps/gust-e989fa924a2474f7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/legacy_cli.rs (target/release/deps/hypershift-bc4bdc0c3028cb2e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests gust
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,87 @@
+{
+  "actual_security": [
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 1,
+      "log_msg_cols": 20,
+      "log_num_interleaved": 6,
+      "ood_error_bits": null,
+      "ood_samples": 0,
+      "proximity_error_bits": 109.00001375867768,
+      "queries": 290,
+      "query_error_bits": 120.35927879490882,
+      "query_grinding_bits": 0
+    },
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 2,
+      "log_msg_cols": 17,
+      "log_num_interleaved": 3,
+      "ood_error_bits": null,
+      "ood_samples": 0,
+      "proximity_error_bits": 110.41505951322611,
+      "queries": 177,
+      "query_error_bits": 120.01561007281192,
+      "query_grinding_bits": 0
+    },
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 3,
+      "log_msg_cols": 14,
+      "log_num_interleaved": 3,
+      "ood_error_bits": null,
+      "ood_samples": 0,
+      "proximity_error_bits": 112.19270617870535,
+      "queries": 145,
+      "query_error_bits": 120.3511470231432,
+      "query_grinding_bits": 0
+    },
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 4,
+      "log_msg_cols": 11,
+      "log_num_interleaved": 3,
+      "ood_error_bits": null,
+      "ood_samples": 0,
+      "proximity_error_bits": 114.09331605519951,
+      "queries": 132,
+      "query_error_bits": 120.41990160123156,
+      "query_grinding_bits": 0
+    },
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 5,
+      "log_msg_cols": 8,
+      "log_num_interleaved": 3,
+      "ood_error_bits": null,
+      "ood_samples": 0,
+      "proximity_error_bits": 116.04656624133962,
+      "queries": 126,
+      "query_error_bits": 120.27312030617153,
+      "query_grinding_bits": 0
+    },
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 6,
+      "log_msg_cols": 5,
+      "log_num_interleaved": 3,
+      "ood_error_bits": null,
+      "ood_samples": 0,
+      "proximity_error_bits": 118.02565370183449,
+      "queries": 124,
+      "query_error_bits": 120.70292574858672,
+      "query_grinding_bits": 0
+    }
+  ],
+  "commit_bytes": 64,
+  "commit_ms": 536.273601,
+  "max_pow": 0,
+  "native_rbr_bits": 109.00001375867768,
+  "open_ms": 327.137218,
+  "oracle_trees": 6,
+  "proof_bytes": 674040,
+  "row_queries": 994,
+  "setup_ms": 0.029581,
+  "terminal_input_dimension": 32,
+  "total_bytes": 674104
+}

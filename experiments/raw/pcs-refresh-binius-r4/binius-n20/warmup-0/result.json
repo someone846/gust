@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127",
+    "/usr/bin/time",
+    "-f",
+    "%M",
+    "-o",
+    "experiments/raw/pcs-refresh-binius-r4/binius-n20/warmup-0/rss-kib.txt",
+    "$WORKSPACE/binius/target/release/examples/pcs_compare",
+    "20",
+    "1",
+    "32",
+    "4"
+  ],
+  "elapsed_s": 0.6677442339714617,
+  "binary_sha256": "954d565cb3898ca3336c3b138ea5c5fd69c332ab41e8ded5bc6e943d86720504",
+  "scope": "native FRI query-security target 100, no full PCS or ROM certificate evaluated",
+  "rlimit_as_gib": 115,
+  "numa_memory_policy": "default first-touch"
+}

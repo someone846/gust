@@ -1,0 +1,12 @@
+QAPCS full-opening benchmark config: Args { total_k_start: 24, total_k_end: 24, samples: 3, threads: 8 }
+writing CSV to ./bench_data/qapcs/qapcs_full_mersenne127_rho2_sec100_df100_th8.csv
+rayon current_num_threads = 8
+QAPCS parameters: total=2^24, row=2^16, log_rows=8, rows=256, row_len=65536, codeword_len=131072, c=2, security=100, distance_failure=100, delta=0.42924797, queries=449, proximity_reps=1, threads=8
+commit-only sample 0: total_k=24, row_log=16, rows=256, commit=483.318 ms
+commit-only sample 1: total_k=24, row_log=16, rows=256, commit=500.041 ms
+commit-only sample 2: total_k=24, row_log=16, rows=256, commit=471.930 ms
+open/verify sample 0: total_k=24, row_log=16, rows=256, queries=449, proximity_reps=1, proof=4180544 bytes, open=68.016 ms, verify=40.124 ms
+open/verify sample 1: total_k=24, row_log=16, rows=256, queries=449, proximity_reps=1, proof=4180544 bytes, open=62.327 ms, verify=37.790 ms
+open/verify sample 2: total_k=24, row_log=16, rows=256, queries=449, proximity_reps=1, proof=4180544 bytes, open=61.196 ms, verify=37.791 ms
+total_k=24, row_log=16, log_rows=8, rows=256, row_len=65536, codeword_len=131072, c=2, delta=0.42924797, queries=449, proximity_reps=1, proof=4180544 bytes, threads=8, setup=2.109 ms, trim=2.112 ms, eval_prepare=40.088 ms, commit=483.318 ms, open=63.846 ms, verify=38.568 ms
+wrote CSV results to ./bench_data/qapcs/qapcs_full_mersenne127_rho2_sec100_df100_th8.csv

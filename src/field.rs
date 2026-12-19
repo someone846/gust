@@ -1,11 +1,28 @@
 use blake3::OutputReader;
 
+#[cfg(feature = "m127")]
+#[path = "field_m127.rs"]
+mod m127;
+#[cfg(feature = "m127")]
+pub use m127::{M127, add, modulus, mul, sub};
+#[cfg(feature = "m127")]
+pub type Base = u128;
+#[cfg(not(feature = "m127"))]
+pub type Base = u64;
+#[cfg(feature = "m127")]
+pub const EXT_DEGREE: usize = 2;
+#[cfg(not(feature = "m127"))]
+pub const EXT_DEGREE: usize = 3;
+pub const BASE_BYTES: usize = size_of::<Base>();
+pub const EXT_BYTES: usize = EXT_DEGREE * BASE_BYTES;
 pub const P64: u64 = 59;
 pub const GOLD: u64 = 0xffff_ffff;
+#[cfg(not(feature = "m127"))]
 pub const fn modulus<const C: u64>() -> u64 {
     0u64.wrapping_sub(C)
 }
 
+#[cfg(not(feature = "m127"))]
 #[inline]
 pub fn add<const C: u64>(a: u64, b: u64) -> u64 {
     let (s, carry) = a.overflowing_add(b);
@@ -16,12 +33,14 @@ pub fn add<const C: u64>(a: u64, b: u64) -> u64 {
     }
 }
 
+#[cfg(not(feature = "m127"))]
 #[inline]
 pub fn sub<const C: u64>(a: u64, b: u64) -> u64 {
     let (s, borrow) = a.overflowing_sub(b);
     if borrow { s.wrapping_sub(C) } else { s }
 }
 
+#[cfg(not(feature = "m127"))]
 #[inline]
 pub fn mul<const C: u64>(a: u64, b: u64) -> u64 {
     let prod = a as u128 * b as u128;
@@ -46,7 +65,7 @@ pub fn mul<const C: u64>(a: u64, b: u64) -> u64 {
     }
 }
 
-pub fn pow<const C: u64>(mut x: u64, mut e: u64) -> u64 {
+pub fn pow<const C: u64>(mut x: Base, mut e: Base) -> Base {
     let mut a = 1;
     while e != 0 {
         if e & 1 != 0 {
@@ -60,13 +79,15 @@ pub fn pow<const C: u64>(mut x: u64, mut e: u64) -> u64 {
 
 #[repr(transparent)]
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct E(pub [u64; 3]);
+pub struct E(pub [Base; EXT_DEGREE]);
 
 impl E {
-    pub const ZERO: Self = Self([0; 3]);
-    pub const ONE: Self = Self([1, 0, 0]);
-    pub const fn base(x: u64) -> Self {
-        Self([x, 0, 0])
+    pub const ZERO: Self = Self([0; EXT_DEGREE]);
+    pub const ONE: Self = Self::base(1);
+    pub const fn base(x: Base) -> Self {
+        let mut out = [0; EXT_DEGREE];
+        out[0] = x;
+        Self(out)
     }
     #[inline]
     pub fn add<const C: u64>(self, b: Self) -> Self {
@@ -77,9 +98,10 @@ impl E {
         Self(std::array::from_fn(|i| sub::<C>(self.0[i], b.0[i])))
     }
     #[inline]
-    pub fn scale<const C: u64>(self, b: u64) -> Self {
+    pub fn scale<const C: u64>(self, b: Base) -> Self {
         Self(self.0.map(|a| mul::<C>(a, b)))
     }
+    #[cfg(not(feature = "m127"))]
     #[inline]
     pub fn mul<const C: u64>(self, b: Self) -> Self {
         let [a0, a1, a2] = self.0;
@@ -106,7 +128,17 @@ impl E {
             ])
         }
     }
-    pub fn pow<const C: u64>(mut self, mut n: u64) -> Self {
+    #[cfg(feature = "m127")]
+    #[inline]
+    pub fn mul<const C: u64>(self, b: Self) -> Self {
+        let [a0, a1] = self.0;
+        let [b0, b1] = b.0;
+        let p0 = mul::<C>(a0, b0);
+        let p1 = mul::<C>(a1, b1);
+        let cross = mul::<C>(add::<C>(a0, a1), add::<C>(b0, b1));
+        Self([sub::<C>(p0, p1), sub::<C>(sub::<C>(cross, p0), p1)])
+    }
+    pub fn pow<const C: u64>(mut self, mut n: Base) -> Self {
         let mut acc = Self::ONE;
         while n != 0 {
             if n & 1 == 1 {
@@ -151,9 +183,12 @@ impl Xof {
     }
 }
 
-pub fn sample<const C: u64>(reader: &mut Xof, nonzero: bool) -> u64 {
+pub fn sample<const C: u64>(reader: &mut Xof, nonzero: bool) -> Base {
     loop {
+        #[cfg(not(feature = "m127"))]
         let u = reader.word();
+        #[cfg(feature = "m127")]
+        let u = (((reader.word() as Base) << 64) | reader.word() as Base) & modulus::<C>();
         if u < modulus::<C>() && (!nonzero || u != 0) {
             return u;
         }
@@ -167,11 +202,17 @@ pub fn extension<const C: u64>(reader: &mut Xof) -> E {
 // A reducible cubic has a root. Check X^(p^3) = X mod f and gcd(X^p-X,f)=1.
 // Given the first check, a cubic is either irreducible or split into three
 // distinct linear factors. Checking X^p != X excludes the latter.
+#[cfg(not(feature = "m127"))]
 pub fn irreducible<const C: u64>() -> bool {
     let x = E([0, 1, 0]);
     let p = modulus::<C>();
     let xp = x.pow::<C>(p);
     xp != x && xp.pow::<C>(p).pow::<C>(p) == x
+}
+
+#[cfg(feature = "m127")]
+pub fn irreducible<const C: u64>() -> bool {
+    modulus::<C>() % 4 == 3
 }
 
 pub fn eq_table<const C: u64>(point: &[E]) -> Vec<E> {

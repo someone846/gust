@@ -1,0 +1,1 @@
+RESULT {"setup_ms":1011.777122,"commit_ms":16153.476745,"open_ms":565.189493,"verify_ms":379.259088,"commitment_bytes":32,"proof_bytes":9625984,"row_log":17,"qa_queries":2070,"projections":1,"verified":true}

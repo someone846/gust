@@ -1,0 +1,39 @@
+[
+  {
+    "system": "Binius",
+    "k": 22,
+    "sample": 0,
+    "field": "BinaryField128b",
+    "field_bits": 128,
+    "security_bits": 100,
+    "inverse_rate": 2,
+    "hash": "Groestl256",
+    "threads": 32,
+    "commit_ms": 783.235989,
+    "open_ms": 983.945303,
+    "verify_ms": 6.861908,
+    "prover_ms": 1767.181292,
+    "proof_bytes": 405216,
+    "verified": true
+  },
+  {
+    "system": "Binius",
+    "k": 22,
+    "sample": 1,
+    "field": "BinaryField128b",
+    "field_bits": 128,
+    "security_bits": 100,
+    "inverse_rate": 2,
+    "hash": "Groestl256",
+    "threads": 32,
+    "commit_ms": 725.34593,
+    "open_ms": 930.576391,
+    "verify_ms": 6.737056,
+    "prover_ms": 1655.922321,
+    "proof_bytes": 405216,
+    "verified": true,
+    "verify_32_ms": 6.737056,
+    "commit_bytes": 32,
+    "total_bytes": 405248
+  }
+]

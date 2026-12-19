@@ -1,0 +1,81 @@
+{
+  "config": {
+    "id": "rs-n28-S0",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "base": "rs",
+    "domain": "gold",
+    "log2_n": 28,
+    "pow": 0,
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      217,
+      217,
+      217,
+      217,
+      217
+    ],
+    "modeled_interactive_bits": "105.164183924285255792034259675925872737253319",
+    "interactive_bound_status": "BEEP interactive oracle model",
+    "meets_100_bits_in_stated_model": true,
+    "oracle_symbols": 572661760,
+    "sparse_parity_muladds_build": 0
+  },
+  "binary_sha256": "75d125f6d51e9f9093f643cd65b0272888a072e19b529a24508ed4322dadea2a",
+  "cpus": [
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95
+  ],
+  "numa_memory_policy": "default first-touch",
+  "reencode": false,
+  "verifier_threads": [
+    1,
+    32
+  ],
+  "verify_reps": 10,
+  "timeout_s": 180,
+  "rlimit_as_gib": 24
+}

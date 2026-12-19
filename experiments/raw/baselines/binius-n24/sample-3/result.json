@@ -1,0 +1,21 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95",
+    "/usr/bin/time",
+    "-f",
+    "%M",
+    "-o",
+    "$WORKSPACE/hypershift/experiments/raw/baselines/binius-n24/sample-3/rss-kib.txt",
+    "$WORKSPACE/binius/target/release/examples/pcs_compare",
+    "24",
+    "2",
+    "32"
+  ],
+  "elapsed_s": 13.696070735983085,
+  "binary_sha256": "2597228ac40ff86334b94fb991d220aa82d9fed2f011370396ffd010c10c3083",
+  "scope": "native FRI query-security target 100, no full PCS or ROM certificate evaluated"
+}

@@ -1,0 +1,4 @@
+round,leaves,subtree_height,upper_edges,queries,unique,hit_subtrees,recomputed_leaves,recomputed_hashes,auth_nodes,upper_bytes,native_bytes,opening_ms,binding_ms,next_refresh_ms,next_root_ms,pow_ms,attempts
+0,131072,10,7,216,216,104,106496,212888,1810,8192,16777216,3.586777,1.206586,3.050016,4.410775,0.000590,1
+1,32768,10,5,80,80,28,28672,57316,640,2048,3145728,4.296703,0.322027,0.330408,3.792972,0.000670,1
+2,8192,10,3,48,48,8,8192,16376,320,512,196608,1.516973,0.139363,0.000000,0.000000,0.000560,1

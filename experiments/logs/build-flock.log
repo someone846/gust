@@ -1,0 +1,8 @@
+error: no matching package named `toml_write` found
+location searched: crates.io index
+required by package `toml_edit v0.22.27`
+    ... which satisfies dependency `toml_edit = "^0.22.27"` (locked to 0.22.27) of package `toml v0.8.23`
+    ... which satisfies dependency `toml = "^0.8"` (locked to 0.8.23) of package `flock-core v0.1.0 ($WORKSPACE/hypershift/experiments/.build/flock/crates/flock-core)`
+    ... which satisfies path dependency `flock-core` (locked to 0.1.0) of package `flock-prover v0.1.0 ($WORKSPACE/hypershift/experiments/.build/flock/crates/flock-prover)`
+    ... which satisfies path dependency `flock-prover` (locked to 0.1.0) of package `flock-benchmark-harness v0.1.0 ($WORKSPACE/hypershift/experiments/.build/flock/benchmark-tools/harness)`
+As a reminder, you're using offline mode (--offline) which can sometimes cause surprising resolution failures, if this error is too confusing you may wish to retry without `--offline`.

@@ -1,11 +1,13 @@
+use crate::pcs::VerifyClock;
 use crate::{
     E,
-    field::{eq_table, sub},
+    field::{BASE_BYTES, Base, EXT_BYTES, eq_table, sub},
 };
 use rayon::prelude::*;
+use std::time::Duration;
 
 pub enum Message {
-    Base(Vec<u64>),
+    Base(Vec<Base>),
     Ext(Vec<E>),
 }
 
@@ -24,8 +26,8 @@ impl Message {
     }
     pub fn bytes(&self) -> usize {
         match self {
-            Self::Base(v) => v.capacity() * 8,
-            Self::Ext(v) => v.capacity() * 24,
+            Self::Base(v) => v.capacity() * BASE_BYTES,
+            Self::Ext(v) => v.capacity() * EXT_BYTES,
         }
     }
     pub fn fold<const C: u64>(&self, alpha: E) -> Self {
@@ -142,8 +144,17 @@ impl Scan {
     }
 }
 
-pub fn scan<const C: u64>(msg: &Message, w: &[E], z: &[Vec<E>], fused: bool) -> Scan {
+pub fn scan<const C: u64>(
+    msg: &Message,
+    w: &[E],
+    z: &[Vec<E>],
+    fused: bool,
+    sumcheck: &mut Duration,
+    fingerprints: &mut Duration,
+) -> Scan {
+    let start = VerifyClock::now();
     let ts: Vec<_> = z.iter().map(|p| Tensor::new::<C>(p)).collect();
+    let point_setup = start.elapsed();
     let cols = ts[0].lo.len();
     let n = w.len() / 2;
     let rows = n / cols;
@@ -194,7 +205,13 @@ pub fn scan<const C: u64>(msg: &Message, w: &[E], z: &[Vec<E>], fused: bool) -> 
     if fused {
         run(0, 4, true)
     } else {
-        (0..4).fold(run(0, 0, true), |s, i| s.add::<C>(run(i, i + 1, false)))
+        let start = VerifyClock::now();
+        let s = run(0, 0, true);
+        *sumcheck = start.elapsed();
+        let start = VerifyClock::now();
+        let s = (0..4).fold(s, |s, i| s.add::<C>(run(i, i + 1, false)));
+        *fingerprints = point_setup + start.elapsed();
+        s
     }
 }
 

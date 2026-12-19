@@ -1,0 +1,19 @@
+{
+  "source_commit": "de2eacefd3d39c38ad9f478aa09602e99240a944",
+  "driver_or_ledger_sha256": "fbab8dce9598a1d4ed0bbf0f88b4a3abc34eef0b347534919ccae433243cc573",
+  "source_commit_scope": "source reference",
+  "binary_sha256": "efb2f551a474aed20d3796714e8ccf04f52d6a1ac538d644864f4937e2647c65",
+  "scheme": "hyperfold-qa",
+  "bits": 24,
+  "cpus": [
+    37
+  ],
+  "profile": [
+    "qa-m127",
+    "476"
+  ],
+  "samples": 3,
+  "warmups": 1,
+  "memory_gib": 24,
+  "timeout_s": 1200
+}

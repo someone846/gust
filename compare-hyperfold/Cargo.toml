@@ -1,0 +1,15 @@
+[package]
+name = "gust-compare-hyperfold"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+hyperfold-pcs = { path = "../../hyperfold-latest" }
+p3-field = { path = "../../plonkish_basefold/plonkish/vendor/Plonky3/field" }
+p3-goldilocks = { path = "../../plonkish_basefold/plonkish/vendor/Plonky3/goldilocks" }
+rayon = "1.12"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

@@ -1,0 +1,75 @@
+{
+  "actual_security": [
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 2,
+      "log_msg_cols": 16,
+      "log_num_interleaved": 6,
+      "ood_error_bits": 117.89671219158798,
+      "ood_samples": 0,
+      "proximity_error_bits": 83.81051717156936,
+      "queries": 90,
+      "query_error_bits": 84.90748244702692,
+      "query_grinding_bits": 0
+    },
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 3,
+      "log_msg_cols": 13,
+      "log_num_interleaved": 3,
+      "ood_error_bits": 112.71228762045055,
+      "ood_samples": 1,
+      "proximity_error_bits": 89.8453041282551,
+      "queries": 60,
+      "query_error_bits": 85.23681828677424,
+      "query_grinding_bits": 0
+    },
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 4,
+      "log_msg_cols": 10,
+      "log_num_interleaved": 3,
+      "ood_error_bits": 112.01184790230946,
+      "ood_samples": 1,
+      "proximity_error_bits": 92.05047831544765,
+      "queries": 45,
+      "query_error_bits": 85.00359094250652,
+      "query_grinding_bits": 0
+    },
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 5,
+      "log_msg_cols": 7,
+      "log_num_interleaved": 3,
+      "ood_error_bits": 111.39035952556318,
+      "ood_samples": 1,
+      "proximity_error_bits": 94.78774502969273,
+      "queries": 36,
+      "query_error_bits": 84.43327412476854,
+      "query_grinding_bits": 0
+    },
+    {
+      "fold_grinding_bits": 0,
+      "log_inv_rate": 6,
+      "log_msg_cols": 4,
+      "log_num_interleaved": 3,
+      "ood_error_bits": 110.90493269839295,
+      "ood_samples": 1,
+      "proximity_error_bits": 96.73526691263771,
+      "queries": 31,
+      "query_error_bits": 86.36213103406173,
+      "query_grinding_bits": 0
+    }
+  ],
+  "commit_bytes": 64,
+  "commit_ms": 67.497584,
+  "max_pow": 0,
+  "native_rbr_bits": 83.81051717156936,
+  "open_ms": 32.799449,
+  "oracle_trees": 5,
+  "proof_bytes": 188064,
+  "row_queries": 262,
+  "setup_ms": 0.038161,
+  "terminal_input_dimension": 16,
+  "total_bytes": 188128
+}

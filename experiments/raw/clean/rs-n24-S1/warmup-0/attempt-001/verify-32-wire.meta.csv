@@ -1,0 +1,2 @@
+proof_bytes,disk_read_ms,envelope_ms,table_setup_ms,table_bytes,first_verify_ms
+295216,0.245676,9.270518,0.000000,0,8.696645

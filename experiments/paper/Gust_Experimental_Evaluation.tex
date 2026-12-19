@@ -1,0 +1,71 @@
+\section{Experimental Evaluation}
+\label{sec:gust-experiments}
+
+\subsection{Experimental Setup}
+
+We benchmark Release builds on an AMD EPYC 9754 using 32 pinned physical cores and
+the system's first-touch NUMA policy. The Goldilocks experiments use cubic
+challenges and the $M_{127}=2^{127}-1$ Gust, HyperFold and BaseFold experiments
+use quadratic challenges. Brakedown and Quasar D3 use native $M_{127}$
+challenges. We report the respective native proof verification boundaries.
+Gust verification includes opening-proof decoding with preloaded public parameters,
+and HyperFold times its decoded proof. Commit and Open exclude setup and input
+generation. Proof size includes the serialized commitment. We report medians
+of three fresh samples after a warm-up for the core sizes and use published
+means for HyperFold. The artifact records repetitions at the largest size,
+native randomness, CPU affinity, timing details and raw observations.
+
+Gust uses zero proof of work and targets a two-adaptive-opening interactive
+error of at most $2^{-100}$ including setup failure under the ideal sampling
+model for its seed-derived public parameters. Each baseline retains its native
+security model and parameters. The artifact gives interactive error accounting
+and the scope of the manuscript's Fiat--Shamir analysis.
+
+\subsection{Comparison with Existing PCS}
+
+Figure~\ref{fig:gust-gold-scaling} compares Gust with WHIR, BaseFold and
+HyperFold over Goldilocks. BaseFold[RS] uses an RS terminal code and random
+explicit upper folds. Gust[HFCRS] uses local HFC mixing above a systematic RS
+bottom. Both Gust configurations use the optimized verifier.
+At $N=2^{28}$, Gust[HFCRS] opens in 10.38 s, compared with 43.86 s for WHIR. This is a 4.2$\times$ reduction in opening time. WHIR sends 278 KiB, compared with 316 KiB for Gust[HFCRS].
+
+Figure~\ref{fig:gust-m127-scaling} compares the $M_{127}$ configurations.
+BaseFold[QA] uses a Walsh QA bottom. The measured Brakedown implementation
+uses an RS bottom, and Quasar D3 is the implementation with the strict-radius
+query ledger. Gust[HFC] uses Cauchy mixing with a systematic dense bottom
+over $M_{127}$.
+At $N=2^{28}$, Gust[HFC] verifies in 4.68 ms and sends 365 KiB. HyperFold[QA] sends 8.8$\times$ as many bytes. Quasar D3 completes Commit and Open in 8.62 s, compared with 46.47 s for Gust[HFC].
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{experiments/figures/paper-goldilocks-r2.pdf}
+\caption{Goldilocks PCS scaling at starting rate $1/2$. BaseFold[RS] uses an
+RS terminal code. Curves connect consecutive measured sizes.}
+\label{fig:gust-gold-scaling}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{experiments/figures/paper-m127-r2.pdf}
+\caption{$M_{127}$ PCS scaling at starting rate $1/2$. The available
+BaseFold[QA] and Quasar D3 measurements cover fewer sizes.}
+\label{fig:gust-m127-scaling}
+\end{figure*}
+
+\subsection{Effect of Rate Shifting}
+
+Table~\ref{tab:gust-rate-shifting} pairs fixed-rate S0 with progressive S2.
+Each pair shares the code chain, polynomial, evaluation point, commitment,
+fold geometry, implementation and two-opening error target. We recalculate
+proximity parameters and query counts for each schedule.
+At $N=2^{28}$, S2 lowers the column-query count by 63\% and proof size by 52--54\% across the three base codes. Opening time changes by 10--31\% as the prover builds the appended symbols.
+
+Table~\ref{tab:gust-generic-qa} repeats the experiment with a Goldilocks
+non-foldable QA family using the generic encoding and transpose paths.
+At $N=2^{24}$, S2 reduces the serialized size by 58\%. Generic generator evaluation remains a substantial verifier cost.
+
+Stage parameters, full measurements and replay commands are available in
+the \href{https://github.com/someone846/gust/tree/experiments/pcs-paper/experiments}{Gust experimental artifact}.
+
+\input{experiments/tables/paper-rate-shifting.tex}
+\input{experiments/tables/paper-generic-qa.tex}

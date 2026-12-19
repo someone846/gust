@@ -1,0 +1,4 @@
+layer,native_requests,unique_native,terminal_cosets,fft_cosets,sparse_points,shared_factor_cosets,expand_ms,terminal_ms,factors_ms,native_ms,refill_ms
+0,216,216,0,0,216,0,0.000000,0.000000,0.000000,0.000000,0.000000
+1,216,213,0,0,213,0,0.000000,0.000000,0.000000,0.000000,0.000000
+2,216,175,0,0,175,0,0.000000,0.000000,0.000000,0.000000,0.000000

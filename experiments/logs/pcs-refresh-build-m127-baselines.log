@@ -1,0 +1,71 @@
+warning: unreachable `pub` item
+ --> $WORKSPACE/results/shepherding/revision/era/src/commit/mod.rs:1:1
+  |
+1 | pub mod codes;
+  | ---^^^^^^^^^^
+  | |
+  | help: consider restricting its visibility: `pub(crate)`
+  |
+  = help: or consider exporting it for use by other crates
+  = note: requested on the command line with `-W unreachable-pub`
+
+warning: unreachable `pub` item
+ --> $WORKSPACE/results/shepherding/revision/era/src/commit/mod.rs:2:1
+  |
+2 | pub mod merkle;
+  | ---^^^^^^^^^^^
+  | |
+  | help: consider restricting its visibility: `pub(crate)`
+  |
+  = help: or consider exporting it for use by other crates
+
+warning: unreachable `pub` item
+  --> $WORKSPACE/results/shepherding/revision/era/src/commit/merkle.rs:31:1
+   |
+31 | pub fn blake3_merkle_root(leaves: &[[u8; 32]]) -> [u8; 32] {
+   | ---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   | |
+   | help: consider restricting its visibility: `pub(crate)`
+   |
+   = help: or consider exporting it for use by other crates
+
+warning: `era-codes` (lib) generated 3 warnings (run `cargo fix --lib -p era-codes` to apply 3 suggestions)
+warning: the feature `stdarch_x86_avx512` has been stable since 1.89.0 and no longer requires an attribute to enable
+ --> $WORKSPACE/results/shepherding/revision/plonkish/plonkish_backend/src/lib.rs:3:12
+  |
+3 | #![feature(stdarch_x86_avx512)]
+  |            ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+warning: field `0` is never read
+  --> $WORKSPACE/results/shepherding/revision/plonkish/plonkish_backend/src/frontend/halo2/circuit.rs:54:32
+   |
+54 |     pub struct VanillaPlonk<F>(usize, Vec<[Assigned<F>; 8]>);
+   |                ------------    ^^^^^
+   |                |
+   |                field in this struct
+   |
+   = note: `VanillaPlonk` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+54 -     pub struct VanillaPlonk<F>(usize, Vec<[Assigned<F>; 8]>);
+54 +     pub struct VanillaPlonk<F>((), Vec<[Assigned<F>; 8]>);
+   |
+
+warning: unused return value of `std::array::<impl [T; N]>::map` that must be used
+  --> $WORKSPACE/results/shepherding/revision/plonkish/plonkish_backend/src/frontend/halo2/circuit.rs:27:13
+   |
+27 |             [w_l, w_r, w_o].map(|column| meta.enable_equality(column));
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+   |
+27 |             let _ = [w_l, w_r, w_o].map(|column| meta.enable_equality(column));
+   |             +++++++
+
+warning: `plonkish_backend` (lib) generated 3 warnings
+   Compiling gust-m127-baselines v0.1.0 ($WORKSPACE/hypershift/experiments/.build/pcs-refresh-m127-baselines)
+    Finished `release` profile [optimized] target(s) in 2.95s

@@ -1,0 +1,102 @@
+   Compiling binius_maybe_rayon v0.2.0 ($WORKSPACE/binius/crates/maybe_rayon)
+   Compiling binius_utils v0.2.0 ($WORKSPACE/binius/crates/utils)
+warning: use of deprecated trait `generic_array::ArrayLength`: please upgrade to generic-array 1.x
+  --> crates/utils/src/serialization.rs:57:21
+   |
+57 | use generic_array::{ArrayLength, GenericArray};
+   |                     ^^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated struct `generic_array::GenericArray`: please upgrade to generic-array 1.x
+  --> crates/utils/src/serialization.rs:57:34
+   |
+57 | use generic_array::{ArrayLength, GenericArray};
+   |                                  ^^^^^^^^^^^^
+
+warning: use of deprecated trait `generic_array::ArrayLength`: please upgrade to generic-array 1.x
+   --> crates/utils/src/serialization.rs:392:9
+    |
+392 | impl<N: ArrayLength<u8>> SerializeBytes for GenericArray<u8, N> {
+    |         ^^^^^^^^^^^
+
+warning: use of deprecated struct `generic_array::GenericArray`: please upgrade to generic-array 1.x
+   --> crates/utils/src/serialization.rs:392:45
+    |
+392 | impl<N: ArrayLength<u8>> SerializeBytes for GenericArray<u8, N> {
+    |                                             ^^^^^^^^^^^^
+
+warning: use of deprecated trait `generic_array::ArrayLength`: please upgrade to generic-array 1.x
+   --> crates/utils/src/serialization.rs:404:9
+    |
+404 | impl<N: ArrayLength<u8>> DeserializeBytes for GenericArray<u8, N> {
+    |         ^^^^^^^^^^^
+
+warning: use of deprecated struct `generic_array::GenericArray`: please upgrade to generic-array 1.x
+   --> crates/utils/src/serialization.rs:404:47
+    |
+404 | impl<N: ArrayLength<u8>> DeserializeBytes for GenericArray<u8, N> {
+    |                                               ^^^^^^^^^^^^
+
+   Compiling binius_field v0.2.0 ($WORKSPACE/binius/crates/field)
+warning: `binius_utils` (lib) generated 6 warnings
+   Compiling binius_math v0.2.0 ($WORKSPACE/binius/crates/math)
+   Compiling binius_ntt v0.2.0 ($WORKSPACE/binius/crates/ntt)
+   Compiling binius_hal v0.2.0 ($WORKSPACE/binius/crates/hal)
+   Compiling binius_compute v0.2.0 ($WORKSPACE/binius/crates/compute)
+   Compiling binius_hash v0.2.0 ($WORKSPACE/binius/crates/hash)
+warning: use of deprecated associated function `digest::generic_array::GenericArray::<T, N>::from_slice`: please upgrade to generic-array 1.x
+  --> crates/hash/src/groestl/compression.rs:34:26
+   |
+34 |         *<Output<Groestl256>>::from_slice(&state_bytes[32..])
+   |                                ^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated method `digest::generic_array::GenericArray::<T, N>::as_slice`: please upgrade to generic-array 1.x
+  --> crates/hash/src/serialization.rs:34:34
+   |
+34 |         self.digest.update(&self.block.as_slice()[..self.index]);
+   |                                        ^^^^^^^^
+
+warning: use of deprecated method `digest::generic_array::GenericArray::<T, N>::as_mut_slice`: please upgrade to generic-array 1.x
+  --> crates/hash/src/sha2.rs:28:9
+   |
+28 |         block.as_mut_slice()[..32].copy_from_slice(input[0].as_slice());
+   |               ^^^^^^^^^^^^
+
+warning: use of deprecated method `digest::generic_array::GenericArray::<T, N>::as_slice`: please upgrade to generic-array 1.x
+  --> crates/hash/src/sha2.rs:28:55
+   |
+28 |         block.as_mut_slice()[..32].copy_from_slice(input[0].as_slice());
+   |                                                             ^^^^^^^^
+
+warning: use of deprecated method `digest::generic_array::GenericArray::<T, N>::as_mut_slice`: please upgrade to generic-array 1.x
+  --> crates/hash/src/sha2.rs:29:9
+   |
+29 |         block.as_mut_slice()[32..].copy_from_slice(input[1].as_slice());
+   |               ^^^^^^^^^^^^
+
+warning: use of deprecated method `digest::generic_array::GenericArray::<T, N>::as_slice`: please upgrade to generic-array 1.x
+  --> crates/hash/src/sha2.rs:29:55
+   |
+29 |         block.as_mut_slice()[32..].copy_from_slice(input[1].as_slice());
+   |                                                             ^^^^^^^^
+
+warning: use of deprecated method `digest::generic_array::GenericArray::<T, N>::as_slice`: please upgrade to generic-array 1.x
+  --> crates/hash/src/vision/compression.rs:15:27
+   |
+15 |             .chain_update(input[0].as_slice())
+   |                                    ^^^^^^^^
+
+warning: use of deprecated method `digest::generic_array::GenericArray::<T, N>::as_slice`: please upgrade to generic-array 1.x
+  --> crates/hash/src/vision/compression.rs:16:27
+   |
+16 |             .chain_update(input[1].as_slice())
+   |                                    ^^^^^^^^
+
+   Compiling binius_fast_compute v0.2.0 ($WORKSPACE/binius/crates/fast_compute)
+warning: `binius_hash` (lib) generated 8 warnings
+   Compiling binius_core v0.2.0 ($WORKSPACE/binius/crates/core)
+   Compiling binius_compute_test_utils v0.2.0 ($WORKSPACE/binius/crates/compute_test_utils)
+    Finished `release` profile [optimized] target(s) in 20.56s

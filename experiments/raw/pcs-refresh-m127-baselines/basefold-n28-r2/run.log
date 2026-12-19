@@ -1,0 +1,3 @@
+VERIFIER QUERY PHASE
+CHALLENGES LENGTH 712
+RESULT {"sample":0,"setup_ms":37541.771032,"commit_ms":77592.563144,"open_ms":19158.503542,"verify_ms":153.109389,"commitment_bytes":32,"proof_bytes":19163680,"verified":true}
