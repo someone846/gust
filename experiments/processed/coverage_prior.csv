@@ -1,0 +1,18 @@
+experiment,requested_profile,status,scope_or_blocker
+0,Gust manuscript Sections 4-6,partial,Available checkout is the HyperFold manuscript. Rust was checked against the available implementation and BEEP.
+1,Goldilocks Gust RS and HFCRS,measured,Five main sizes with native arity and conditional setup scope where applicable.
+1,WHIR HyperFold RS HyperFold QA BaseFold FRI-Binius,measured,Fresh baseline samples and native security definitions. Individual run failures appear in failure_log.csv.
+1,Flock Ligerito,measured,Fresh F128 MLE evaluation runs from a pinned Flock checkout with zero PoW and native UDR scope.
+1,Gust BaseFold and HFCQA over M127,blocked,M127 is available in baseline checkouts but has no Gust arithmetic and PCS integration.
+1,Gust AddRS over binary F2^128,blocked,No Gust binary field arithmetic or additive encoder integration.
+2,Fixed vs progressive RS and HFCRS,measured,Shared initial commitment and input. All requested sizes.
+2,BaseFold HFCQA and AddRS rate-shift ablations,blocked,Required Gust backends are absent.
+3,Schedule search for RS and HFCRS,measured,S2 and S4 have the same prefix at the implementation's maximum depth.
+3,Schedule search for absent Gust backends,blocked,No matching Gust implementations in the requested fields.
+4,Finite-length analysis across three fields,analytical,Independent proofs use MDS Reed-Solomon. No final Gust Section 4 text was available to check theorem identity.
+5,Four prover variants in Gust HFCRS,measured,Same proof bytes on all paired paths. Both local decomposition and rank-one tracking are implemented.
+5,Four prover variants in other requested families,blocked,Flat RS path lacks the HFC local representation and the remaining requested backends are absent.
+6,Folding-width sweep,partial,Measured native profiles use arity 16 with final arity 4 when two bits remain. No alternate widths at fixed N.
+7,HFC-RS dense independent and batched verifier,measured,Same proof with separate clean and profiled runs. Detailed phase boundaries available only where instrumented.
+8,On-demand and precomputed sparse setup,measured,Same persisted seed descriptor and matching proof bytes. Precomputed entries are resident during proving.
+9,Goldilocks generic non-foldable QA,measured,Independent systematic Walsh ensemble certified in the ideal setup model and exercised with generic encoding and transpose.

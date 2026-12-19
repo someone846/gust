@@ -106,7 +106,7 @@ def sampled_instance(args, config, cpus, key, out):
         "setup_seed_hex": wire[seed_start:seed_start + 32].hex(), "instance_sha256": sha256(wire).hexdigest(),
     })
     for count in args.verifier_threads:
-        for parse in (False, True):
+        for parse in ((False,) if args.wire_only else (False, True)):
             name = f"verify-{count}-" + ("container" if parse else "wire")
             command = [
                 args.binary, "verify", out / "instance.bin", "--threads", count,
@@ -187,6 +187,8 @@ def main():
     p.add_argument("--precompute-sparse", action="store_true")
     p.add_argument("--retry-failed", action="store_true")
     p.add_argument("--no-warmup", action="store_true")
+    p.add_argument("--wire-only", action="store_true",
+                   help="verify the opening proof wire with fixed public parameters")
     p.add_argument("--allow-unmodeled", action="store_true",
                    help="run performance profiles that lack a matched interactive bound")
     args = p.parse_args()
@@ -216,9 +218,11 @@ def main():
         identity["precompute_sparse"] = True
     if args.no_warmup:
         identity["external_warmup"] = False
+    if args.wire_only:
+        identity["wire_only"] = True
     for config in selected:
-        if args.rank_one and config["base"] not in ("hfc", "hfc-rs"):
-            p.error("rank-one tracking requires a high-arity foldable code")
+        if args.rank_one and config["base"] not in ("hfc", "hfc-rs", "basefold-qa"):
+            p.error("rank-one tracking requires local generator-column mixing")
         if not config["meets_100_bits_in_stated_model"] and not args.allow_unmodeled:
             print(f"{config['id']} skipped: insufficient modeled interactive bound", flush=True)
             continue

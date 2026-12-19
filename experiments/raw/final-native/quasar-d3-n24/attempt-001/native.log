@@ -1,0 +1,15 @@
+D3 setup_seed=0032aad2dba139c372696ee4e615684158295606686700587c67368e36ac2d0c
+Quasar indexing E commitments 22.687402ms, blocks 1
+D3 setup_ms=66.970228, QA queries=454, RFC queries=538, claims=10, folds=16
+degree 16, QA encode 131.359933ms
+degree 16, QA column Merkle 33.260814ms
+D3 warmup verified, opening_bytes=3154576
+degree 16, QA encode 97.911315ms
+degree 16, QA column Merkle 42.153903ms
+D3 0 verified, opening_bytes=3154576
+degree 16, QA encode 102.023926ms
+degree 16, QA column Merkle 42.471822ms
+D3 1 verified, opening_bytes=3154576
+degree 16, QA encode 98.93137ms
+degree 16, QA column Merkle 42.725308ms
+D3 2 verified, opening_bytes=3154576

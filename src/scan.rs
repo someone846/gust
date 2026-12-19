@@ -117,6 +117,95 @@ pub fn fold_weights<const C: u64>(w: &mut Vec<E>, alpha: E, scale: E) {
     w.shrink_to_fit();
 }
 
+// Cache the contraction over the low bits of the three initial equality
+// claims. The first group of binary folds only changes the high bits.
+pub(crate) struct InitialClaims<'a> {
+    points: &'a [Vec<E>],
+    scales: [E; 3],
+    high_bits: usize,
+    folded: usize,
+    rows: Vec<[E; 3]>,
+}
+
+impl<'a> InitialClaims<'a> {
+    pub fn new<const C: u64>(message: &[Base], points: &'a [Vec<E>], scales: &[E]) -> Self {
+        let high_bits = points[0].len().div_ceil(2);
+        let weights: [Vec<E>; 3] = std::array::from_fn(|i| eq_table::<C>(&points[i][high_bits..]));
+        let rows = message
+            .par_chunks_exact(weights[0].len())
+            .map(|row| {
+                let mut sums = [E::ZERO; 3];
+                for (j, &value) in row.iter().enumerate() {
+                    for i in 0..3 {
+                        sums[i] = sums[i].add::<C>(weights[i][j].scale::<C>(value));
+                    }
+                }
+                sums
+            })
+            .collect();
+        Self {
+            points,
+            scales: scales.try_into().unwrap(),
+            high_bits,
+            folded: 0,
+            rows,
+        }
+    }
+
+    pub fn contribute<const C: u64>(&self, scan: &mut Scan) {
+        let half = self.rows.len() / 2;
+        for i in 0..3 {
+            let point = self.points[i][self.folded];
+            let weights = eq_table::<C>(&self.points[i][self.folded + 1..self.high_bits]);
+            let mut low = E::ZERO;
+            let mut high = E::ZERO;
+            for (j, w) in weights.into_iter().enumerate() {
+                low = low.add::<C>(self.rows[j][i].mul::<C>(w));
+                high = high.add::<C>(self.rows[j + half][i].mul::<C>(w));
+            }
+            let one_minus = E::ONE.sub::<C>(point);
+            let low_weight = self.scales[i].mul::<C>(one_minus);
+            let delta_weight = self.scales[i].mul::<C>(point.sub::<C>(one_minus));
+            scan.h0 = scan.h0.add::<C>(low.mul::<C>(low_weight));
+            scan.h2 = scan.h2.add::<C>(high.sub::<C>(low).mul::<C>(delta_weight));
+        }
+    }
+
+    pub fn fold<const C: u64>(&mut self, alpha: E, scale: E) {
+        let half = self.rows.len() / 2;
+        let (lo, hi) = self.rows.split_at_mut(half);
+        for (low, high) in lo.iter_mut().zip(hi.iter()) {
+            for i in 0..3 {
+                low[i] = low[i].at::<C>(high[i], alpha);
+            }
+        }
+        self.rows.truncate(half);
+        for i in 0..3 {
+            let point = self.points[i][self.folded];
+            let factor = E::ONE.sub::<C>(point).at::<C>(point, alpha);
+            self.scales[i] = self.scales[i].mul::<C>(factor).mul::<C>(scale);
+        }
+        self.folded += 1;
+    }
+
+    pub fn materialize<const C: u64>(self, weights: &mut [E]) {
+        let points: Vec<_> = self
+            .points
+            .iter()
+            .map(|z| z[self.folded..].to_vec())
+            .collect();
+        add_points::<C>(weights, &points, &self.scales);
+    }
+
+    #[cfg(test)]
+    pub fn value<const C: u64>(&self, msg: &Message) -> E {
+        (0..3).fold(E::ZERO, |sum, i| {
+            let value = Tensor::new::<C>(&self.points[i][self.folded..]).eval::<C>(msg);
+            sum.add::<C>(value.mul::<C>(self.scales[i]))
+        })
+    }
+}
+
 #[derive(Clone, Copy)]
 pub struct Scan {
     pub a: [E; 4],
@@ -156,9 +245,10 @@ pub fn scan<const C: u64>(
     let ts: Vec<_> = z.iter().map(|p| Tensor::new::<C>(p)).collect();
     let point_setup = start.elapsed();
     let cols = ts[0].lo.len();
-    let n = w.len() / 2;
+    let n = msg.len() / 2;
     let rows = n / cols;
     let run = |fp_from: usize, fp_to: usize, polynomial: bool| {
+        let polynomial = polynomial && !w.is_empty();
         (0..rows)
             .into_par_iter()
             .map(|r| {

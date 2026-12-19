@@ -3,7 +3,7 @@
 Gust（原 HyperShift）使用 inflated codes 构造单点多线性多项式承诺。
 新实验入口见 [experiments/README.md](experiments/README.md)。当前 Rust 包和默认二进制名为
 `gust`，`hypershift` 二进制入口仍可回放历史实验。
-论文正文、附录、逐层参数和复现命令见 [Gust 论文实验](experiments/paper.md)。
+最终论文正文、附录、逐层参数和复现命令见 [Gust 论文实验](experiments/README.md)。
 
 ## 历史试验入口
 

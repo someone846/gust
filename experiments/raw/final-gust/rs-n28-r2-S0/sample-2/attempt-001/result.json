@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "generation": {
+    "status": "ok",
+    "exit_code": 0,
+    "argv": [
+      "taskset",
+      "-c",
+      "64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95",
+      "$WORKSPACE/hypershift/experiments/.build/final-gold/release/gust",
+      "prove",
+      "--domain",
+      "gold",
+      "--base-code",
+      "rs",
+      "--bits",
+      "28",
+      "--pow",
+      "0",
+      "--threads",
+      "32",
+      "--sample",
+      "26012002",
+      "--setup-seed",
+      "26012102",
+      "--factors",
+      "1,1,1,1,1",
+      "--weights",
+      "0,0,0,0,0",
+      "--query-counts",
+      "207,207,207,207,209",
+      "--verify-reps",
+      "3",
+      "--out",
+      "experiments/raw/final-gust/rs-n28-r2-S0/sample-2/attempt-001",
+      "--expansion",
+      "distinct-sparse"
+    ],
+    "elapsed_s": 17.95583471201826
+  },
+  "verification": {
+    "verify-1-wire": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "64",
+        "$WORKSPACE/hypershift/experiments/.build/final-gold/release/gust",
+        "verify",
+        "experiments/raw/final-gust/rs-n28-r2-S0/sample-2/attempt-001/instance.bin",
+        "--threads",
+        "1",
+        "--reps",
+        "3",
+        "--samples",
+        "experiments/raw/final-gust/rs-n28-r2-S0/sample-2/attempt-001/verify-1-wire.csv"
+      ],
+      "elapsed_s": 0.03583485702984035
+    },
+    "verify-32-wire": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95",
+        "$WORKSPACE/hypershift/experiments/.build/final-gold/release/gust",
+        "verify",
+        "experiments/raw/final-gust/rs-n28-r2-S0/sample-2/attempt-001/instance.bin",
+        "--threads",
+        "32",
+        "--reps",
+        "3",
+        "--samples",
+        "experiments/raw/final-gust/rs-n28-r2-S0/sample-2/attempt-001/verify-32-wire.csv"
+      ],
+      "elapsed_s": 0.035235072020441294
+    }
+  },
+  "commitment_sha256": "a5fc22b0465f62b787a36659fa7c43e235888b1ac4f70060a9fdf4a73123c106",
+  "root_hex": "1c2bbbfef1a6dfe5071f5aa4cf97b0827771488a9607de729de604310551b7a7",
+  "setup_seed_hex": "a70c4ed974cb0cd53b6d2e35edaa40732799d71e38e491b13e2425ccd908e246",
+  "instance_sha256": "5b2f5387290ada9ad4cd8696095154afb3fc1d7481334dc12b1bb6ba598973c8"
+}

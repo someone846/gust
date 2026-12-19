@@ -1,0 +1,26 @@
+{
+  "native_rbr_bits": 110.40994273191068,
+  "zero_pow": true,
+  "queries": [
+    257,
+    58,
+    33,
+    23,
+    18,
+    14
+  ],
+  "ood": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "terminal_variables": 2,
+  "rounds": 5,
+  "driver_sha256": "efa0baddd35b49dc9acb043cb79b7e3e6be248e6f2385bb293af19eab135f430",
+  "calibration_target": 110,
+  "union_terms_upper": 140,
+  "per_term_bits_lower": 109
+}

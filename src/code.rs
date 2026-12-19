@@ -228,6 +228,9 @@ pub fn fold_leaf<const C: u64>(row: &[Base], beta: &[E]) -> E {
 
 pub fn refresh<const C: u64>(pp: &Params<C>, layer: usize, old: &Word, beta: &[E]) -> Word {
     let arity = pp.profile.arity(layer);
+    if let base_kernel::Plan::BasefoldQa(plan) = &pp.transform {
+        return plan.refresh::<C>(old, beta, arity, pp.native(layer));
+    }
     let width = EXT_DEGREE * arity;
     let old_width = pp.profile.leaf_words(layer - 1);
     let hinv = pp.inverse_mixing(arity);

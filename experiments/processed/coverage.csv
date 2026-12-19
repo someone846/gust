@@ -1,18 +1,90 @@
-experiment,requested_profile,status,scope_or_blocker
-0,Gust manuscript Sections 4-6,partial,Available checkout is the HyperFold manuscript. Rust was checked against the available implementation and BEEP.
-1,Goldilocks Gust RS and HFCRS,measured,Five main sizes with native arity and conditional setup scope where applicable.
-1,WHIR HyperFold RS HyperFold QA BaseFold FRI-Binius,measured,Fresh baseline samples and native security definitions. Individual run failures appear in failure_log.csv.
-1,Flock Ligerito,measured,Fresh F128 MLE evaluation runs from a pinned Flock checkout with zero PoW and native UDR scope.
-1,Gust BaseFold and HFCQA over M127,blocked,M127 is available in baseline checkouts but has no Gust arithmetic and PCS integration.
-1,Gust AddRS over binary F2^128,blocked,No Gust binary field arithmetic or additive encoder integration.
-2,Fixed vs progressive RS and HFCRS,measured,Shared initial commitment and input. All requested sizes.
-2,BaseFold HFCQA and AddRS rate-shift ablations,blocked,Required Gust backends are absent.
-3,Schedule search for RS and HFCRS,measured,S2 and S4 have the same prefix at the implementation's maximum depth.
-3,Schedule search for absent Gust backends,blocked,No matching Gust implementations in the requested fields.
-4,Finite-length analysis across three fields,analytical,Independent proofs use MDS Reed-Solomon. No final Gust Section 4 text was available to check theorem identity.
-5,Four prover variants in Gust HFCRS,measured,Same proof bytes on all paired paths. Both local decomposition and rank-one tracking are implemented.
-5,Four prover variants in other requested families,blocked,Flat RS path lacks the HFC local representation and the remaining requested backends are absent.
-6,Folding-width sweep,partial,Measured native profiles use arity 16 with final arity 4 when two bits remain. No alternate widths at fixed N.
-7,HFC-RS dense independent and batched verifier,measured,Same proof with separate clean and profiled runs. Detailed phase boundaries available only where instrumented.
-8,On-demand and precomputed sparse setup,measured,Same persisted seed descriptor and matching proof bytes. Precomputed entries are resident during proving.
-9,Goldilocks generic non-foldable QA,measured,Independent systematic Walsh ensemble certified in the ideal setup model and exercised with generic encoding and transpose.
+scheme,field,initial_rate,log2_n,schedule,mode,status,data_origin,samples,equal_security_comparable,verify_boundary,reason,source,experiment
+Gust[RS],Goldilocks,1/2,20,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/rs-n20-r2-S2,performance
+Gust[HFCRS],Goldilocks,1/2,20,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/hfc-rs-n20-r2-S2-rank-one,performance
+WHIR,Goldilocks,1/2,20,,,verified,fresh measurement,3,True,native transcript wire includes commitment parsing,,raw/final-native/whir-n20-r2/attempt-001,performance
+BaseFold[RS],Goldilocks,1/2,20,,,verified,fresh measurement,3,False,native transcript wire includes commitment parsing,,raw/final-native/basefold-rs-n20/attempt-001,performance
+HyperFold[RS],Goldilocks,1/2,20,,,verified,fresh measurement,3,True,strict postcard opening decode plus verification; decoded-object also recorded,,raw/final-native/hyperfold-rs-n20-r2/attempt-001,performance
+Gust[RS],Goldilocks,1/2,24,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/rs-n24-r2-S2,performance
+Gust[HFCRS],Goldilocks,1/2,24,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/hfc-rs-n24-r2-S2-rank-one,performance
+WHIR,Goldilocks,1/2,24,,,verified,fresh measurement,3,True,native transcript wire includes commitment parsing,,raw/final-native/whir-n24-r2/attempt-001,performance
+BaseFold[RS],Goldilocks,1/2,24,,,verified,fresh measurement,3,False,native transcript wire includes commitment parsing,,raw/final-native/basefold-rs-n24/attempt-001,performance
+HyperFold[RS],Goldilocks,1/2,24,,,verified,fresh measurement,3,True,strict postcard opening decode plus verification; decoded-object also recorded,,raw/final-native/hyperfold-rs-n24-r2/attempt-001,performance
+Gust[RS],Goldilocks,1/2,26,S2,,unavailable,,0,True,,,raw/final-gust/rs-n26-r2-S2,performance
+Gust[HFCRS],Goldilocks,1/2,26,S2,,unavailable,,0,True,,,raw/final-gust/hfc-rs-n26-r2-S2-rank-one,performance
+WHIR,Goldilocks,1/2,26,,,unavailable,,0,True,,,raw/final-native/whir-n26-r2,performance
+BaseFold[RS],Goldilocks,1/2,26,,,verified,fresh measurement,3,False,native transcript wire includes commitment parsing,,raw/final-native/basefold-rs-n26/attempt-001,performance
+HyperFold[RS],Goldilocks,1/2,26,,,unavailable,,0,True,,,raw/final-native/hyperfold-rs-n26-r2,performance
+Gust[RS],Goldilocks,1/2,28,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/rs-n28-r2-S2,performance
+Gust[HFCRS],Goldilocks,1/2,28,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/hfc-rs-n28-r2-S2-rank-one,performance
+WHIR,Goldilocks,1/2,28,,,verified,fresh measurement,3,True,native transcript wire includes commitment parsing,,raw/final-native/whir-n28-r2/attempt-001,performance
+BaseFold[RS],Goldilocks,1/2,28,,,verified,fresh measurement,3,False,native transcript wire includes commitment parsing,,raw/final-native/basefold-rs-n28/attempt-001,performance
+HyperFold[RS],Goldilocks,1/2,28,,,verified,fresh measurement,3,True,strict postcard opening decode plus verification; decoded-object also recorded,,raw/final-native/hyperfold-rs-n28-r2/attempt-001,performance
+Gust[HFC],M127,1/2,20,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/hfc-n20-r2-S2-rank-one,performance
+Gust[BaseFold],M127,1/2,20,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/basefold-qa-n20-r2-S2-rank-one,performance
+BaseFold[QA],M127,1/2,20,,,verified,fresh measurement,3,False,native transcript wire includes commitment parsing,,raw/final-native/basefold-qa-n20/attempt-001,performance
+HyperFold[QA],M127,1/2,20,,,verified,fresh measurement,3,True,strict postcard opening decode plus verification; decoded-object also recorded,,raw/final-native/hyperfold-qa-n20-r2/attempt-001,performance
+Brakedown,M127,1/2,20,,,verified,fresh measurement,3,True,opening transcript with fixed commitment,,raw/final-native/brakedown-n20/attempt-001,performance
+Quasar,M127,1/2,20,,,verified,fresh measurement,3,True,opening transcript with fixed commitment and metadata,,raw/final-native/quasar-d3-n20/attempt-001,performance
+Gust[HFC],M127,1/2,24,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/hfc-n24-r2-S2-rank-one,performance
+Gust[BaseFold],M127,1/2,24,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/basefold-qa-n24-r2-S2-rank-one,performance
+BaseFold[QA],M127,1/2,24,,,verified,fresh measurement,3,False,native transcript wire includes commitment parsing,,raw/final-native/basefold-qa-n24/attempt-001,performance
+HyperFold[QA],M127,1/2,24,,,verified,fresh measurement,3,True,strict postcard opening decode plus verification; decoded-object also recorded,,raw/final-native/hyperfold-qa-n24-r2/attempt-001,performance
+Brakedown,M127,1/2,24,,,verified,fresh measurement,3,True,opening transcript with fixed commitment,,raw/final-native/brakedown-n24/attempt-001,performance
+Quasar,M127,1/2,24,,,verified,fresh measurement,3,True,opening transcript with fixed commitment and metadata,,raw/final-native/quasar-d3-n24/attempt-001,performance
+Gust[HFC],M127,1/2,26,S2,,unavailable,,0,True,,,raw/final-gust/hfc-n26-r2-S2-rank-one,performance
+Gust[BaseFold],M127,1/2,26,S2,,unavailable,,0,True,,,raw/final-gust/basefold-qa-n26-r2-S2-rank-one,performance
+BaseFold[QA],M127,1/2,26,,,verified,fresh measurement,3,False,native transcript wire includes commitment parsing,,raw/final-native/basefold-qa-n26/attempt-001,performance
+HyperFold[QA],M127,1/2,26,,,unavailable,,0,True,,,raw/final-native/hyperfold-qa-n26-r2,performance
+Brakedown,M127,1/2,26,,,verified,fresh measurement,3,True,opening transcript with fixed commitment,,raw/final-native/brakedown-n26/attempt-001,performance
+Quasar,M127,1/2,26,,,verified,fresh measurement,3,True,opening transcript with fixed commitment and metadata,,raw/final-native/quasar-d3-n26/attempt-001,performance
+Gust[HFC],M127,1/2,28,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/hfc-n28-r2-S2-rank-one,performance
+Gust[BaseFold],M127,1/2,28,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/basefold-qa-n28-r2-S2-rank-one,performance
+BaseFold[QA],M127,1/2,28,,,verified,fresh measurement,3,False,native transcript wire includes commitment parsing,,raw/final-native/basefold-qa-n28/attempt-001,performance
+HyperFold[QA],M127,1/2,28,,,unavailable,,0,True,,,raw/final-native/hyperfold-qa-n28-r2,performance
+Brakedown,M127,1/2,28,,,verified,fresh measurement,3,True,opening transcript with fixed commitment,,raw/final-native/brakedown-n28/attempt-001,performance
+Quasar,M127,1/2,28,,,verified,fresh measurement,3,True,opening transcript with fixed commitment and metadata,,raw/final-native/quasar-d3-n28/attempt-001,performance
+Gust[RS],Goldilocks,1/4,28,S2,,unavailable,,0,True,,,raw/final-gust/rs-n28-r4-S2,performance
+Gust[HFCRS],Goldilocks,1/4,28,S2,,unavailable,,0,True,,,raw/final-gust/hfc-rs-n28-r4-S2-rank-one,performance
+WHIR,Goldilocks,1/4,28,,,unavailable,,0,True,,,raw/final-native/whir-n28-r4,performance
+BaseFold[RS],Goldilocks,1/4,28,,,verified,fresh measurement,3,False,native transcript wire includes commitment parsing,,raw/final-native/basefold-rs-n28-r4/attempt-001,performance
+HyperFold[RS],Goldilocks,1/4,28,,,unavailable,,0,True,,,raw/final-native/hyperfold-rs-n28-r4,performance
+Gust[HFC],M127,1/4,28,S2,,unavailable,,0,True,,,raw/final-gust/hfc-n28-r4-S2-rank-one,performance
+Gust[BaseFold],M127,1/4,28,S2,,unavailable,,0,True,,,raw/final-gust/basefold-qa-n28-r4-S2-rank-one,performance
+BaseFold[QA],M127,1/4,28,,,unsupported,,0,False,,Native setup requires log_rate=1 and uses a systematic length-2k QA bottom.,raw/final-native/basefold-qa-n28-r4,performance
+HyperFold[QA],M127,1/4,28,,,unavailable,,0,True,,,raw/final-native/hyperfold-qa-n28-r4,performance
+Brakedown,M127,1/4,28,,,unsupported,,0,False,,Audited code and native driver's shape certificate require length 2k.,raw/final-native/brakedown-n28-r4,performance
+Quasar,M127,1/4,28,,,unsupported,,0,False,,"Native QA and RFC shapes both use expansion 2, with the certificate tied to that shape.",raw/final-native/quasar-d3-n28-r4,performance
+Gust[RS],Goldilocks,1/2,20,S0,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/rs-n20-r2-S0,rate shifting
+Gust[RS],Goldilocks,1/2,20,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/rs-n20-r2-S2,rate shifting
+Gust[RS],Goldilocks,1/2,24,S0,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/rs-n24-r2-S0,rate shifting
+Gust[RS],Goldilocks,1/2,24,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/rs-n24-r2-S2,rate shifting
+Gust[RS],Goldilocks,1/2,28,S0,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/rs-n28-r2-S0,rate shifting
+Gust[RS],Goldilocks,1/2,28,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/rs-n28-r2-S2,rate shifting
+Gust[HFCRS],Goldilocks,1/2,20,S0,,unavailable,,0,True,,,raw/final-gust/hfc-rs-n20-r2-S0-rank-one,rate shifting
+Gust[HFCRS],Goldilocks,1/2,20,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/hfc-rs-n20-r2-S2-rank-one,rate shifting
+Gust[HFCRS],Goldilocks,1/2,24,S0,,unavailable,,0,True,,,raw/final-gust/hfc-rs-n24-r2-S0-rank-one,rate shifting
+Gust[HFCRS],Goldilocks,1/2,24,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/hfc-rs-n24-r2-S2-rank-one,rate shifting
+Gust[HFCRS],Goldilocks,1/2,28,S0,,unavailable,,0,True,,,raw/final-gust/hfc-rs-n28-r2-S0-rank-one,rate shifting
+Gust[HFCRS],Goldilocks,1/2,28,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/hfc-rs-n28-r2-S2-rank-one,rate shifting
+Gust[HFC],M127,1/2,20,S0,,unavailable,,0,True,,,raw/final-gust/hfc-n20-r2-S0-rank-one,rate shifting
+Gust[HFC],M127,1/2,20,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/hfc-n20-r2-S2-rank-one,rate shifting
+Gust[HFC],M127,1/2,24,S0,,unavailable,,0,True,,,raw/final-gust/hfc-n24-r2-S0-rank-one,rate shifting
+Gust[HFC],M127,1/2,24,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/hfc-n24-r2-S2-rank-one,rate shifting
+Gust[HFC],M127,1/2,28,S0,,unavailable,,0,True,,,raw/final-gust/hfc-n28-r2-S0-rank-one,rate shifting
+Gust[HFC],M127,1/2,28,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/hfc-n28-r2-S2-rank-one,rate shifting
+Gust[BaseFold],M127,1/2,20,S0,,unavailable,,0,True,,,raw/final-gust/basefold-qa-n20-r2-S0-rank-one,rate shifting
+Gust[BaseFold],M127,1/2,20,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/basefold-qa-n20-r2-S2-rank-one,rate shifting
+Gust[BaseFold],M127,1/2,24,S0,,unavailable,,0,True,,,raw/final-gust/basefold-qa-n24-r2-S0-rank-one,rate shifting
+Gust[BaseFold],M127,1/2,24,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/basefold-qa-n24-r2-S2-rank-one,rate shifting
+Gust[BaseFold],M127,1/2,28,S0,,unavailable,,0,True,,,raw/final-gust/basefold-qa-n28-r2-S0-rank-one,rate shifting
+Gust[BaseFold],M127,1/2,28,S2,,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/basefold-qa-n28-r2-S2-rank-one,rate shifting
+Gust[QA],Goldilocks,1/2,20,S0,,verified,validated prior measurement,3,True,opening wire with fixed public parameters,,raw/paper-gust/qa-n20-r2-S0,nonfoldable
+Gust[QA],Goldilocks,1/2,20,S2,,verified,validated prior measurement,3,True,opening wire with fixed public parameters,,raw/paper-gust/qa-n20-r2-S2,nonfoldable
+Gust[QA],Goldilocks,1/2,24,S0,,verified,validated prior measurement,3,True,opening wire with fixed public parameters,,raw/paper-gust/qa-n24-r2-S0,nonfoldable
+Gust[QA],Goldilocks,1/2,24,S2,,verified,validated prior measurement,3,True,opening wire with fixed public parameters,,raw/paper-gust/qa-n24-r2-S2,nonfoldable
+Gust[QA],Goldilocks,1/2,28,S0,,verified,validated prior measurement,3,True,opening wire with fixed public parameters,,raw/paper-gust/qa-n28-r2-S0,nonfoldable
+Gust[QA],Goldilocks,1/2,28,S2,,verified,validated prior measurement,3,True,opening wire with fixed public parameters,,raw/paper-gust/qa-n28-r2-S2,nonfoldable
+Gust[BaseFold],M127,1/2,24,S2,Full re-encoding + dense claims,unavailable,fresh measurement,0,True,opening wire with fixed public parameters,,raw/final-gust/basefold-qa-n24-r2-S2-reencode,opening optimization
+Gust[BaseFold],M127,1/2,24,S2,Local decomposition + separable claims,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/basefold-qa-n24-r2-S2-rank-one,opening optimization
+Gust[BaseFold],M127,1/2,28,S2,Full re-encoding + dense claims,unavailable,fresh measurement,0,True,opening wire with fixed public parameters,,raw/final-gust/basefold-qa-n28-r2-S2-reencode,opening optimization
+Gust[BaseFold],M127,1/2,28,S2,Local decomposition + separable claims,verified,fresh measurement,3,True,opening wire with fixed public parameters,,raw/final-gust/basefold-qa-n28-r2-S2-rank-one,opening optimization

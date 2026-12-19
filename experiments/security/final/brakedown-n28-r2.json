@@ -1,0 +1,279 @@
+{
+  "target_bits": 100,
+  "row_log": 19,
+  "rows": 512,
+  "log_rows": 9,
+  "code_distance": "0.1",
+  "column_queries": 2070,
+  "proximity_tests": 1,
+  "column_miss": "0.966666666666666666666666666666666666673768611702884653693977783245717734303521164257244387",
+  "field_error": "6.16297582203915472977912941627176742399465567896382580640250969991108884182305297882711210E-33",
+  "distance_error": "9.86076131526264756764660706603482787091508043886278755962848663330078125E-32",
+  "statistical_error": "7.71405999199012345670622018327313658647378323289461725958693956981036622761832953406735662E-31",
+  "levels": [
+    [
+      524288,
+      157287,
+      24,
+      314574,
+      209714,
+      48
+    ],
+    [
+      157287,
+      47187,
+      24,
+      94374,
+      62913,
+      48
+    ],
+    [
+      47187,
+      14157,
+      24,
+      28314,
+      18873,
+      48
+    ],
+    [
+      14157,
+      4248,
+      24,
+      8496,
+      5661,
+      48
+    ],
+    [
+      4248,
+      1275,
+      24,
+      2550,
+      1698,
+      48
+    ],
+    [
+      1275,
+      383,
+      24,
+      766,
+      509,
+      48
+    ],
+    [
+      383,
+      115,
+      24,
+      230,
+      153,
+      48
+    ],
+    [
+      115,
+      35,
+      24,
+      70,
+      45,
+      45
+    ],
+    [
+      35,
+      11,
+      11,
+      22,
+      13,
+      13
+    ]
+  ],
+  "distance_certificate": {
+    "log_n": 28,
+    "target_bits": 100,
+    "row_log": 19,
+    "event_bits": 109,
+    "base_rs_message": 11,
+    "base_rs_distance": 12,
+    "levels": [
+      {
+        "n": 524288,
+        "child": 157287,
+        "a_degree": 24,
+        "b_degree": 48,
+        "a": {
+          "passes": true,
+          "weights": 104857,
+          "worst_weight": 21,
+          "graph_log2_bound_per_weight": -6371.925653259055,
+          "required_log2_bound_per_weight": -126.000001
+        },
+        "b": {
+          "passes": true,
+          "weights": 73400,
+          "worst_weight": 104857,
+          "graph_log2_bound_per_weight": -615535.9851942926,
+          "required_log2_bound_per_weight": -126.000001
+        }
+      },
+      {
+        "n": 157287,
+        "child": 47187,
+        "a_degree": 24,
+        "b_degree": 48,
+        "a": {
+          "passes": true,
+          "weights": 31457,
+          "worst_weight": 21,
+          "graph_log2_bound_per_weight": -5574.5547240201495,
+          "required_log2_bound_per_weight": -124.000001
+        },
+        "b": {
+          "passes": true,
+          "weights": 22020,
+          "worst_weight": 31457,
+          "graph_log2_bound_per_weight": -184714.07878904912,
+          "required_log2_bound_per_weight": -124.000001
+        }
+      },
+      {
+        "n": 47187,
+        "child": 14157,
+        "a_degree": 24,
+        "b_degree": 48,
+        "a": {
+          "passes": true,
+          "weights": 9437,
+          "worst_weight": 21,
+          "graph_log2_bound_per_weight": -4776.9414180161675,
+          "required_log2_bound_per_weight": -123.000001
+        },
+        "b": {
+          "passes": true,
+          "weights": 6606,
+          "worst_weight": 9437,
+          "graph_log2_bound_per_weight": -55461.02613028969,
+          "required_log2_bound_per_weight": -122.000001
+        }
+      },
+      {
+        "n": 14157,
+        "child": 4248,
+        "a_degree": 24,
+        "b_degree": 48,
+        "a": {
+          "passes": true,
+          "weights": 2831,
+          "worst_weight": 22,
+          "graph_log2_bound_per_weight": -4179.321099374719,
+          "required_log2_bound_per_weight": -121.000001
+        },
+        "b": {
+          "passes": true,
+          "weights": 1982,
+          "worst_weight": 2831,
+          "graph_log2_bound_per_weight": -16706.551354741136,
+          "required_log2_bound_per_weight": -120.000001
+        }
+      },
+      {
+        "n": 4248,
+        "child": 1275,
+        "a_degree": 24,
+        "b_degree": 48,
+        "a": {
+          "passes": true,
+          "weights": 849,
+          "worst_weight": 22,
+          "graph_log2_bound_per_weight": -3337.867316172182,
+          "required_log2_bound_per_weight": -119.000001
+        },
+        "b": {
+          "passes": true,
+          "weights": 594,
+          "worst_weight": 849,
+          "graph_log2_bound_per_weight": -5083.04353553407,
+          "required_log2_bound_per_weight": -119.000001
+        }
+      },
+      {
+        "n": 1275,
+        "child": 383,
+        "a_degree": 24,
+        "b_degree": 48,
+        "a": {
+          "passes": true,
+          "weights": 255,
+          "worst_weight": 255,
+          "graph_log2_bound_per_weight": -2191.848779181735,
+          "required_log2_bound_per_weight": -117.000001
+        },
+        "b": {
+          "passes": true,
+          "weights": 179,
+          "worst_weight": 255,
+          "graph_log2_bound_per_weight": -1605.5729529250873,
+          "required_log2_bound_per_weight": -117.000001
+        }
+      },
+      {
+        "n": 383,
+        "child": 115,
+        "a_degree": 24,
+        "b_degree": 48,
+        "a": {
+          "passes": true,
+          "weights": 76,
+          "worst_weight": 76,
+          "graph_log2_bound_per_weight": -762.3951435682199,
+          "required_log2_bound_per_weight": -116.000001
+        },
+        "b": {
+          "passes": true,
+          "weights": 53,
+          "worst_weight": 76,
+          "graph_log2_bound_per_weight": -606.6338999880516,
+          "required_log2_bound_per_weight": -115.000001
+        }
+      },
+      {
+        "n": 115,
+        "child": 35,
+        "a_degree": 24,
+        "b_degree": 45,
+        "a": {
+          "passes": true,
+          "weights": 23,
+          "worst_weight": 23,
+          "graph_log2_bound_per_weight": -550.4078987694159,
+          "required_log2_bound_per_weight": -114.000001
+        },
+        "b": {
+          "passes": true,
+          "weights": 16,
+          "worst_weight": 8,
+          "graph_log2_bound_per_weight": null,
+          "required_log2_bound_per_weight": -113.000001
+        }
+      },
+      {
+        "n": 35,
+        "child": 11,
+        "a_degree": 11,
+        "b_degree": 13,
+        "a": {
+          "passes": true,
+          "weights": 7,
+          "worst_weight": 1,
+          "graph_log2_bound_per_weight": null,
+          "required_log2_bound_per_weight": -112.000001
+        },
+        "b": {
+          "passes": true,
+          "weights": 5,
+          "worst_weight": 3,
+          "graph_log2_bound_per_weight": null,
+          "required_log2_bound_per_weight": -112.000001
+        }
+      }
+    ],
+    "passed": true
+  },
+  "certificate_sha256": "2e7d605d6d2f18daa07fa0b2494fce1521fc57c1e2a7aa8cb5d4cfa0d400132e"
+}

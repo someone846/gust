@@ -43,6 +43,16 @@ The reports record the maximum individual challenge error, single-opening error,
 
 [Archive provenance](raw/paper-archives/provenance.json) · [Native raw runs](raw/paper-native) · [Gust raw runs](raw/paper-gust) · [CPU and compiler record](configs/paper-environment.json)
 
+The generic Goldilocks Gust[QA] matrix is configured to pair S0 and S2 at each
+even \(\log_2 N\) from 20 through 30, at starting rate \(1/2\). S2 uses distinct-column
+inflation with weight 32 at each inflated layer. The supplemental runs use
+three timed verification calls per proof at each recorded timing boundary.
+The \(2^{30}\) plan uses two measured proofs and the CLI's small warm-up.
+It uses separate 32-core NUMA nodes, with S0 pinned to CPUs 32–63 and S2
+pinned to CPUs 96–127.
+The paper table shows \(2^{20}\) and \(2^{24}\).
+[Full QA CSV](processed/paper_generic_qa.csv) · [QA results](processed/paper_results.md#generic-non-foldable-qa)
+
 At \(2^{30}\), the BaseFold[RS] and BaseFold[QA] processes failed allocations
 under both the 300 GiB and isolated 430 GiB address-space limits. Both
 isolated attempts reached approximately 416 GiB peak RSS before the failed
@@ -58,7 +68,11 @@ python3 experiments/scripts/paper_parameters.py
 cargo build --offline --locked --release --bin gust --target-dir experiments/.build/paper-gold
 cargo build --offline --locked --release --features m127 --bin gust --target-dir experiments/.build/paper-m127
 
-python3 experiments/scripts/run_paper_gust.py --base rs hfc-rs qa --cpus 64-95
+python3 experiments/scripts/run_paper_gust.py --base rs hfc-rs --cpus 64-95
+python3 experiments/scripts/run_paper_gust.py --base qa --bits 20 24 --cpus 64-95
+python3 experiments/scripts/run_paper_gust.py --base qa --bits 22 26 28 --cpus 64-95 --verify-reps 3
+python3 experiments/scripts/run_paper_gust.py --base qa --bits 30 --schedules S0 --cpus 32-63 --verify-reps 3
+python3 experiments/scripts/run_paper_gust.py --base qa --bits 30 --schedules S2 --cpus 96-127 --verify-reps 3
 python3 experiments/scripts/run_paper_gust.py --base hfc --cpus 96-127
 python3 experiments/scripts/run_paper_gust.py --base hfc rs hfc-rs --rate 1/4 \
   --bits 20 22 24 26 28 --cpus 32-63
@@ -115,3 +129,6 @@ python3 experiments/scripts/paper_results.py
 python3 experiments/scripts/generate_paper.py
 python3 experiments/scripts/validate_paper.py
 ```
+
+To validate the QA results through \(2^{28}\), pass
+`--qa-bits 20 22 24 26 28` to the validation script.

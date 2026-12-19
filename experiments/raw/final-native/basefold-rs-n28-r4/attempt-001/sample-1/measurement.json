@@ -1,0 +1,17 @@
+{
+  "threads": 32,
+  "queries": 535,
+  "setup_ms": 19863.583031000002,
+  "commit_ms": 20719.468995,
+  "open_ms": 17869.651787,
+  "verify_ms": 49.860185,
+  "verify_1_ms": 49.445224,
+  "commitment_bytes": 32,
+  "proof_bytes": 3795296,
+  "verified": true,
+  "rate_denominator": 4,
+  "setup_seed": 2025,
+  "input_seed": 26012001,
+  "rss_kib": 261084340,
+  "sample": 1
+}

@@ -6,7 +6,7 @@ import json
 from math import isqrt, prod
 
 from distance import Bound, D, FIELDS, ROUNDING_SLACK, choose_upper, first_true, lg, queries_for
-from parameters import GOLD, OPEN_QUERY_BITS, ROOT, STAGE_SETUP_BITS, folds_for, hfc_step, native_chain, write_json
+from parameters import GOLD, OPEN_QUERY_BITS, ROOT, STAGE_SETUP_BITS, folds_for, hfc_step, native_chain, qa_distance, write_json
 
 SIZES = (20, 22, 24, 26, 28, 30)
 BASES = ("rs", "hfc-rs", "hfc")
@@ -44,6 +44,18 @@ def johnson(length, distance):
 
 @lru_cache(maxsize=None)
 def native(bits, base):
+    if base == "basefold-qa":
+        q = FIELDS["M127"]
+        dimensions = [bits - sum(folds_for(bits)[:i+1]) for i in range(len(folds_for(bits)))]
+        # A Gust stage accounts for at most four binary-level events.
+        level_bits = STAGE_SETUP_BITS + 2
+        # Conditioning the 64 Walsh eigenvalues to be nonzero costs less than a factor two.
+        d, _ = qa_distance(64, q, level_bits + 1)
+        distances = {6: d}
+        for logk in range(7, dimensions[0] + 1):
+            d, _ = hfc_step(2**logk, d, 2, q, level_bits)
+            distances[logk] = d
+        return [(distances[logk], -STAGE_SETUP_BITS) for logk in dimensions]
     if base != "hfc":
         return native_chain(bits, base)
     q = FIELDS["M127"]
@@ -60,11 +72,26 @@ def native(bits, base):
     return chain[::-1]
 
 
-def account(base, bits, factors, weights):
+def opening_errors(stages, *, include_queries=True):
+    yield stages[0]["claim_batch_error"]
+    for stage in stages:
+        if stage["stage"]:
+            yield stage["ood_error"]
+            yield stage["claim_batch_error"]
+        if include_queries:
+            yield stage["query_error"]
+        for fold in stage["beep"]:
+            yield fold["ood_error"]
+            yield fold["fold_error"]
+            yield fold["batch_error"]
+
+
+def account(base, bits, factors, weights, *, single_target=None):
     folds = folds_for(bits)
     root_extension = factors[0] != 1
-    q = FIELDS["M127"] if base == "hfc" else GOLD
-    extension_degree = 2 if base == "hfc" else 3
+    m127 = base in ("hfc", "basefold-qa")
+    q = FIELDS["M127"] if m127 else GOLD
+    extension_degree = 2 if m127 else 3
     field = D(q**extension_degree)
     target = D(OPEN_QUERY_BITS) + lg(len(folds))
     stages = []
@@ -101,14 +128,22 @@ def account(base, bits, factors, weights):
     eps_setup = sum((D(2)**p for s in stages for p in
                     (s["base_setup_log2_increment"], s["inflation_setup_log2"]) if p is not None), D(0))
     eps_commit = stages[0]["ood_error"]
-    opening = [stages[0]["claim_batch_error"]]
-    for s in stages:
-        if s["stage"]:
-            opening.extend((s["ood_error"], s["claim_batch_error"]))
-        opening.append(s["query_error"])
-        opening.extend(fold[key] for fold in s["beep"] for key in ("ood_error", "fold_error", "batch_error"))
+    if single_target is not None:
+        non_query = sum(opening_errors(stages, include_queries=False))
+        available = D(2)**-single_target - eps_setup - eps_commit - non_query
+        if available <= 0:
+            raise ValueError(f"{base} N=2^{bits}: non-query terms exceed the target")
+        target = -lg(available / (2 * len(stages)))
+        for stage in stages:
+            stage["query_count"] = queries_for(stage["inflated_length"], stage["johnson_radius"], target)
+            if not 1 <= stage["query_count"] <= 8192:
+                raise ValueError(f"{base} N=2^{bits}: query count outside the executable's range")
+            stage["query_error"] = (1 - stage["proximity"]) ** stage["query_count"]
+    opening = list(opening_errors(stages))
     eps_open = sum(opening)
     two_open = eps_setup + eps_commit + 2*eps_open
+    single_open = eps_setup + eps_commit + eps_open
+    audited_error = two_open if single_target is None else single_open
     return {
         "base_field_order": q, "challenge_field_order": q**extension_degree,
         "terminal_dimension": 2**dim, "construction_scope": (
@@ -117,10 +152,10 @@ def account(base, bits, factors, weights):
         "setup_model": ("deterministic RS" if base == "rs" and not any(weights) else
                         "ideal independent draws for seed-derived public code parameters"),
         "epsilon_setup": eps_setup, "epsilon_commit": eps_commit, "epsilon_open": eps_open,
-        "epsilon_single_open": eps_setup + eps_commit + eps_open,
+        "epsilon_single_open": single_open,
         "epsilon_two_open": two_open, "maximum_challenge_error": max(eps_commit, *opening),
-        "modeled_interactive_bits": -lg(two_open),
-        "meets_100_bits_in_stated_model": two_open <= D(2)**-100,
+        "modeled_interactive_bits": -lg(audited_error),
+        "meets_100_bits_in_stated_model": audited_error <= D(2)**-100,
         "fiat_shamir_rom_security_bits": None, "stages": stages,
     }
 
@@ -132,7 +167,7 @@ def main():
     previous = {(x["base"], x["log2_n"], x["initial_rate"]): x
                 for x in json.loads((ROOT / "configs/pcs-refresh.json").read_text())}
     for base in (*BASES, "qa"):
-        for bits in (20, 24) if base == "qa" else SIZES:
+        for bits in SIZES:
             rounds = len(folds_for(bits))
             trials = [("S2", "1/2")]
             if base != "qa":
@@ -143,7 +178,7 @@ def main():
                 if schedule == "S0":
                     factors, weights = (1,)*rounds, (0,)*rounds
                 elif base == "qa":
-                    factors, weights = SCHEDULE[:rounds], (0, 32, 32, 32)[:rounds]
+                    factors, weights = SCHEDULE[:rounds], (0,) + (32,) * (rounds - 1)
                 else:
                     original = previous[base, bits, rate]
                     factors, weights = original["factors"], original["weights"]

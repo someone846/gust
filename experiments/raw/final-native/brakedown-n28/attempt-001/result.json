@@ -1,0 +1,145 @@
+{
+  "status": "ok",
+  "runs": [
+    {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95",
+        "/usr/bin/time",
+        "-f",
+        "%M",
+        "-o",
+        "experiments/raw/final-native/brakedown-n28/attempt-001/rss-0.kib",
+        "$WORKSPACE/results/shepherding/revision/plonkish/target/release/examples/pcs_compare",
+        "brakedown-calibrated",
+        "28",
+        "1",
+        "32",
+        "19",
+        "2070",
+        "1",
+        "0.1"
+      ],
+      "elapsed_s": 37.27156635699794
+    },
+    {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95",
+        "/usr/bin/time",
+        "-f",
+        "%M",
+        "-o",
+        "experiments/raw/final-native/brakedown-n28/attempt-001/rss-1.kib",
+        "$WORKSPACE/results/shepherding/revision/plonkish/target/release/examples/pcs_compare",
+        "brakedown-calibrated",
+        "28",
+        "1",
+        "32",
+        "19",
+        "2070",
+        "1",
+        "0.1"
+      ],
+      "elapsed_s": 35.41912559699267
+    },
+    {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95",
+        "/usr/bin/time",
+        "-f",
+        "%M",
+        "-o",
+        "experiments/raw/final-native/brakedown-n28/attempt-001/rss-2.kib",
+        "$WORKSPACE/results/shepherding/revision/plonkish/target/release/examples/pcs_compare",
+        "brakedown-calibrated",
+        "28",
+        "1",
+        "32",
+        "19",
+        "2070",
+        "1",
+        "0.1"
+      ],
+      "elapsed_s": 35.71911869500764
+    },
+    {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95",
+        "/usr/bin/time",
+        "-f",
+        "%M",
+        "-o",
+        "experiments/raw/final-native/brakedown-n28/attempt-001/rss-3.kib",
+        "$WORKSPACE/results/shepherding/revision/plonkish/target/release/examples/pcs_compare",
+        "brakedown-calibrated",
+        "28",
+        "1",
+        "32",
+        "19",
+        "2070",
+        "1",
+        "0.1"
+      ],
+      "elapsed_s": 35.869334944
+    }
+  ],
+  "samples": [
+    {
+      "setup_ms": 3890.220929,
+      "commit_ms": 21629.356964,
+      "open_ms": 716.82217,
+      "verify_ms": 1313.057694,
+      "commitment_bytes": 32,
+      "proof_bytes": 35059456,
+      "row_log": 19,
+      "qa_queries": 2070,
+      "projections": 1,
+      "verified": true,
+      "rss_kib": 14619660,
+      "sample": 1
+    },
+    {
+      "setup_ms": 3930.761413,
+      "commit_ms": 21745.05771,
+      "open_ms": 804.805188,
+      "verify_ms": 1355.893534,
+      "commitment_bytes": 32,
+      "proof_bytes": 35059456,
+      "row_log": 19,
+      "qa_queries": 2070,
+      "projections": 1,
+      "verified": true,
+      "rss_kib": 14620696,
+      "sample": 2
+    },
+    {
+      "setup_ms": 3912.347587,
+      "commit_ms": 21989.108563,
+      "open_ms": 764.627103,
+      "verify_ms": 1324.721263,
+      "commitment_bytes": 32,
+      "proof_bytes": 35059456,
+      "row_log": 19,
+      "qa_queries": 2070,
+      "projections": 1,
+      "verified": true,
+      "rss_kib": 14619988,
+      "sample": 3
+    }
+  ]
+}

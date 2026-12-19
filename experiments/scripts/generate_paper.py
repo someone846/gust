@@ -204,7 +204,8 @@ root. These results describe the performance of that extension.
     for rows, name, cap, metrics, titles in (
         (ablations, "rate-shifting", "Fixed-rate and progressive inflation at starting rate $1/2$.",
          ("open_ms", "verify_32_ms", "total_kib"), ("Open (s)", "Verify (ms)", "Proof (KiB)")),
-        (generic, "generic-qa", "Generic Goldilocks QA with fixed-rate and progressive inflation.",
+        ([r for r in generic if r["bits"] in (20, 24)], "generic-qa",
+         "Generic Goldilocks QA with fixed-rate and progressive inflation. The artifact records the full size grid and measurement status.",
          ("commit_ms", "open_ms", "verify_32_ms", "total_kib"),
          ("Commit (s)", "Open (s)", "Verify (ms)", "Proof (KiB)")),
     ):
@@ -233,11 +234,11 @@ def write_readable(main, ablations, generic):
             output.append("")
     for title, rows in (("Rate-shifting ablation", ablations), ("Generic non-foldable QA", generic)):
         output.extend((f"## {title}", "",
-                       "| PCS | log₂ N | Schedule | Queries | Commit | Open | Verify | Proof (KiB) | Paired samples |",
-                       "| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |"))
+                       "| PCS | log₂ N | Schedule | Queries | Commit | Open | Verify | Proof (KiB) | Peak RSS | Paired samples |",
+                       "| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"))
         for r in rows:
             cells = [r["system"], str(r["bits"]), *[tex_cell(r, k) for k in
-                     ("schedule", "queries", "commit_ms", "open_ms", "verify_32_ms", "total_kib")],
+                     ("schedule", "queries", "commit_ms", "open_ms", "verify_32_ms", "total_kib", "rss_gib")],
                      str(r.get("verified_paired_samples", ""))]
             output.append("| " + " | ".join(cells) + " |")
         output.append("")

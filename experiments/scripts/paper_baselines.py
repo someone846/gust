@@ -23,7 +23,7 @@ def settings(args):
     shepherding = work / "results/shepherding"
     plonkish = shepherding / "revision/plonkish"
     archive = work / "quasar-usenix-artifact/data/raw/pcs_m127_raw.csv"
-    params = shepherding / "security/quasar_d3_parameters.json"
+    params = args.quasar_parameters or shepherding / "security/quasar_d3_parameters.json"
     for name in args.schemes:
         if name.startswith("basefold"):
             variant = "rs-goldilocks" if name.endswith("-rs") else "qa-m127"
@@ -154,6 +154,7 @@ def main():
     parser.add_argument("--cpus", default="64-95")
     parser.add_argument("--sources", type=Path, default=REPO.parent)
     parser.add_argument("--quasar-bin", type=Path)
+    parser.add_argument("--quasar-parameters", type=Path)
     parser.add_argument("--run-dir", type=Path, default=ROOT / "raw/paper-native")
     parser.add_argument("--samples", type=int, default=3)
     parser.add_argument("--memory-gib", type=int, default=240)

@@ -1,7 +1,7 @@
 //! Transform-based native codes. The high message bits select a branch;
 //! the low bits index coefficients (RS) or group elements (QA).
 use crate::pcs::VerifyClock;
-use crate::{BaseCode, E, Params, field::*, params::hash_domain};
+use crate::{BaseCode, E, Params, basefold_qa, field::*, params::hash_domain};
 use rayon::prelude::*;
 use std::{sync::OnceLock, time::Duration};
 
@@ -9,6 +9,7 @@ pub(crate) enum Plan {
     Hfc,
     Rs(OnceLock<Vec<Base>>),
     Qa(Vec<Vec<Base>>),
+    BasefoldQa(basefold_qa::Plan),
 }
 
 impl Plan {
@@ -16,6 +17,10 @@ impl Plan {
         match pp.config.base {
             BaseCode::Hfc | BaseCode::HfcRs => Self::Hfc,
             BaseCode::Rs => Self::Rs(OnceLock::new()),
+            BaseCode::BasefoldQa => Self::BasefoldQa(basefold_qa::Plan::new::<C>(
+                pp.seed,
+                pp.profile.native(0).ilog2() as usize,
+            )),
             BaseCode::Qa => Self::Qa(
                 (0..pp.profile.rounds())
                     .map(|i| {
@@ -37,6 +42,7 @@ impl Plan {
             Self::Hfc => 0,
             Self::Rs(roots) => roots.get().map_or(0, |roots| roots.capacity() * BASE_BYTES),
             Self::Qa(tables) => tables.iter().map(|t| t.capacity() * BASE_BYTES).sum(),
+            Self::BasefoldQa(plan) => plan.bytes(),
         }
     }
 }
@@ -67,8 +73,12 @@ fn encoder_roots<'a, const C: u64>(pp: &Params<C>, roots: &'a OnceLock<Vec<Base>
 }
 
 pub(crate) fn prepare_encoder<const C: u64>(pp: &Params<C>) {
-    if let Plan::Rs(roots) = &pp.transform {
-        encoder_roots(pp, roots);
+    match &pp.transform {
+        Plan::Rs(roots) => {
+            encoder_roots(pp, roots);
+        }
+        Plan::BasefoldQa(plan) => plan.prepare_encoder::<C>(),
+        Plan::Hfc | Plan::Qa(_) => {}
     }
 }
 
@@ -152,7 +162,11 @@ fn butterflies<const C: u64, T: Symbol<C>>(
     }
 }
 
-fn qa_parity<const C: u64, T: Symbol<C>>(spectrum: &[Base], values: &mut [T], parallel: bool) {
+pub(crate) fn qa_parity<const C: u64, T: Symbol<C>>(
+    spectrum: &[Base],
+    values: &mut [T],
+    parallel: bool,
+) {
     butterflies::<C, T>(values, parallel, None);
     if parallel && values.len() >= 32768 {
         values
@@ -205,6 +219,7 @@ pub(crate) fn encode<const C: u64, T: Symbol<C>>(
             qa_parity::<C, T>(&spectra[layer], &mut out[input.len()..], parallel);
             out
         }
+        Plan::BasefoldQa(plan) => plan.encode::<C, T>(input, parallel),
         Plan::Hfc => unreachable!(),
     }
 }
@@ -230,6 +245,7 @@ pub(crate) fn transpose<const C: u64>(pp: &Params<C>, layer: usize, rows: &[(usi
             input.truncate(k);
             input
         }
+        Plan::BasefoldQa(plan) => plan.transpose::<C>(input),
         Plan::Hfc => unreachable!(),
     }
 }
@@ -285,6 +301,10 @@ pub(crate) fn right_extension<const C: u64>(
     metrics: &mut [RightExtensionMetrics],
     rs: Option<&crate::rs_verify::Evaluator<'_, C>>,
 ) -> Vec<Vec<E>> {
+    let basefold_qa_tail = match &pp.transform {
+        Plan::BasefoldQa(plan) => Some(plan.encode::<C, E>(tail, false)),
+        _ => None,
+    };
     queries
         .iter()
         .enumerate()
@@ -339,6 +359,16 @@ pub(crate) fn right_extension<const C: u64>(
                     let msg = lift::<C>(tail, &betas[i..]);
                     let codeword = encode::<C, E>(pp, i, &msg, false);
                     coordinates.iter().map(|&j| codeword[j]).collect()
+                }
+                BaseCode::BasefoldQa => {
+                    let Plan::BasefoldQa(plan) = &pp.transform else {
+                        unreachable!()
+                    };
+                    let tail = basefold_qa_tail.as_ref().unwrap();
+                    coordinates
+                        .iter()
+                        .map(|&j| plan.lifted_coordinate::<C>(tail, &betas[i..], n, j))
+                        .collect()
                 }
                 BaseCode::Hfc | BaseCode::HfcRs => unreachable!(),
             };

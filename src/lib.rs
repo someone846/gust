@@ -1,4 +1,5 @@
 mod base_kernel;
+mod basefold_qa;
 mod code;
 pub mod field;
 mod history;

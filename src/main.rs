@@ -248,12 +248,12 @@ fn prove<const C: u64>(
     let setup = t.elapsed();
     let setup_hwm = peak_rss_kib();
     // Warm code and worker threads on a complete small transcript.
-    let warmup_schedule = schedule.filter(|_| config.expansion == Expansion::DistinctSparse).map(
-        |schedule| InflationSchedule {
+    let warmup_schedule = schedule
+        .filter(|_| config.expansion == Expansion::DistinctSparse)
+        .map(|schedule| InflationSchedule {
             factors: [schedule.factors[0], 1, 1, 1, 1, 1],
             weights: [schedule.weights[0], 0, 0, 0, 0, 0],
-        },
-    );
+        });
     let small = checked(Params::<C>::setup_with_schedule(
         Profile { bits: 12, pow: 0 },
         SEED,
@@ -431,7 +431,7 @@ fn prove<const C: u64>(
         )?;
     }
     fs::write(out.join("fold.csv"), rounds)?;
-    let refresh_mode = if !config.base.is_hfc() || reencode {
+    let refresh_mode = if !config.base.has_local_mixing() || reencode {
         "reencode"
     } else {
         "local"

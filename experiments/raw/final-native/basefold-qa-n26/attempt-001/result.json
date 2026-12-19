@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95",
+    "/usr/bin/time",
+    "-f",
+    "%M",
+    "-o",
+    "experiments/raw/final-native/basefold-qa-n26/attempt-001/rss.kib",
+    "$WORKSPACE/plonkish_basefold/plonkish/target/release/examples/basefold_m1272_qa",
+    "26",
+    "720",
+    "4",
+    "32",
+    "--hf-merkle"
+  ],
+  "elapsed_s": 45.63453921902692,
+  "rss_kib": 47613740,
+  "samples": [
+    {
+      "k": 26,
+      "sample": 1,
+      "queries": 720,
+      "threads": 32,
+      "setup_ms": 9613.464,
+      "commit_ms": 3833.413,
+      "open_ms": 2699.513,
+      "main_loop_ms": 2039.276,
+      "merkle_ms": 1208.88,
+      "hf_merkle": true,
+      "verify_ms": 51.672,
+      "proof_bytes": 3867360,
+      "verified": true
+    },
+    {
+      "k": 26,
+      "sample": 2,
+      "queries": 720,
+      "threads": 32,
+      "setup_ms": 9613.464,
+      "commit_ms": 3493.318,
+      "open_ms": 2687.259,
+      "main_loop_ms": 2027.973,
+      "merkle_ms": 1198.459,
+      "hf_merkle": true,
+      "verify_ms": 50.959,
+      "proof_bytes": 3843520,
+      "verified": true
+    },
+    {
+      "k": 26,
+      "sample": 3,
+      "queries": 720,
+      "threads": 32,
+      "setup_ms": 9613.464,
+      "commit_ms": 3293.296,
+      "open_ms": 2514.445,
+      "main_loop_ms": 1853.343,
+      "merkle_ms": 1064.628,
+      "hf_merkle": true,
+      "verify_ms": 51.643,
+      "proof_bytes": 3843584,
+      "verified": true
+    }
+  ]
+}

@@ -20,14 +20,14 @@ def arrow(fixed, progress, key, precision):
 
 
 def main():
-    main_rows = read_rows(OUT / "main_results.csv")
-    rates = read_rows(OUT / "rate_shifting.csv")
+    main_rows = read_rows(OUT / "main_results_prior.csv")
+    rates = read_rows(OUT / "rate_shifting_prior.csv")
     schedules = read_rows(OUT / "inflation_schedules.csv")
     distance = read_rows(OUT / "distance_bounds.csv")
     verifier = read_rows(OUT / "verifier_breakdown.csv")
     ablation = read_rows(OUT / "foldable_ablation.csv")
     setups = read_rows(OUT / "setup_memory.csv")
-    nonfoldable = read_rows(OUT / "non_foldable.csv")
+    nonfoldable = read_rows(OUT / "non_foldable_prior.csv")
     failures = read_rows(OUT / "failure_log.csv")
     chunks = [
         "# Gust 实验发现", "",
@@ -62,7 +62,7 @@ def main():
         "表中 $N=2^{24}$。WHIR 使用相同 Goldilocks 扩域、消息、评价点、初始码率和 PoW。"
         "它报告原生单次打开的 RBR 安全性，末端形状也不同。HyperFold 的验证计时使用解码对象。"
         "BaseFold 和 FRI-Binius 保留原生验证和随机种子口径。表格的空值表示对应边界未测量。"
-        "跨系统等安全性标记为 false。[主结果 CSV](processed/main_results.csv)",
+        "跨系统等安全性标记为 false。[主结果 CSV](processed/main_results_prior.csv)",
         "", n28_statement,
         "", "## Rate shifting 节省了什么？", "",
         "| 基码 | $\\log_2 N$ | 列查询数 | 总证明（KiB） | Open（ms） | Verify 1 核（ms） |",
@@ -82,7 +82,7 @@ def main():
         "",
         "左侧是固定码率 S0，右侧是 progressive S2。初始承诺及 setup 种子配对一致，编码和 claim tracking 路径固定。"
         "额外 parity 生成和查询重建使 opening 变慢。RS 的验证也随稀疏列展开变慢，HFCRS 的变化较小。"
-        "列抽样数、唯一叶数和认证哈希分别记账。[Rate-shifting 数据](processed/rate_shifting.csv)",
+        "列抽样数、唯一叶数和认证哈希分别记账。[Rate-shifting 数据](processed/rate_shifting_prior.csv)",
         "", "## 哪些 schedule 值得保留？", "",
         "| 基码 | 规模 | 最快 Open | 最小证明 | 折中 | Open/证明 Pareto 点 |",
         "| --- | ---: | --- | --- | --- | --- |",
@@ -192,11 +192,11 @@ def main():
     chunks.extend([
         "", "QA 在每一层使用独立的 Walsh 谱码和通用编码与转置。距离来源是可证的理想 setup 码族下界。"
         "该结果提供 Goldilocks 上的非折叠实例，M127 Gust[HFCQA] 仍缺实现。"
-        "[Generic QA 数据](processed/non_foldable.csv)",
+        "[Generic QA 数据](processed/non_foldable_prior.csv)",
         "", "## 范围和失败记录", "",
         "- Gust 的 M127 BaseFold、M127 HFCQA 和二元域 AddRS 绑定尚未实现。"
         "这些域的实测数据来自独立 baseline。Flock 使用 rate-1/2 UDR 配置并关闭两类 PoW，"
-        "其安全性列保留 Flock 的原生逐层误差口径。 [覆盖表](processed/coverage.csv)",
+        "其安全性列保留 Flock 的原生逐层误差口径。 [覆盖表](processed/coverage_prior.csv)",
         "- 原型只支持实际宏轮宽度 16，最后阶段在剩余两比特时采用宽度 4。"
         "已保存这些配置的几何和时间，固定规模的宽度对照与 Figure 12–13 暂缺。 [Folding width 数据](processed/folding_width.csv)",
         "- Gust JSON 中的安全性是 BEEP 交互 oracle 模型下完整 two-adaptive-opening 错误和。"
@@ -205,7 +205,7 @@ def main():
         "- 主实验使用 NUMA 节点 2，prover 消融和 verifier 重放使用 NUMA 节点 3。Setup 对照使用节点 1。"
         "计时报告给出各自 CPU 亲和性。不同套件的绝对耗时按它们的运行条件解释。",
         f"- 已记录 {len(failures)} 个正式运行失败或未完成的尝试。保留原始日志与成功样本，"
-        "未运行点没有插值。[失败记录](processed/failure_log.csv)",
+        "未运行点没有插值。[失败记录](processed/failure_log_prior.csv)",
     ])
     (ROOT / "findings.md").write_text("\n".join(chunks) + "\n")
 

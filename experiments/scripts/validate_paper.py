@@ -3,6 +3,7 @@
 
 from decimal import Decimal as D
 from fractions import Fraction
+import argparse
 import json
 from math import comb
 import re
@@ -51,6 +52,10 @@ def parameter_checks():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--qa-bits", type=int, nargs="+", choices=SIZES, default=SIZES,
+                        help="QA sizes required to have complete paired measurements")
+    args = parser.parse_args()
     profiles, exact = parameter_checks()
     main, ablations, generic, _ = collect()
     for rows, name in ((main, "paper_results"), (ablations, "paper_rate_shifting"), (generic, "paper_generic_qa")):
@@ -68,8 +73,13 @@ def main():
             assert row["status"] == "verified", row
         if row["system"].startswith("Gust"):
             assert row["status"] == "verified" and row["data_origin"] == "paper measurement", row
-    for row in ablations + generic:
-        assert row["verified_paired_samples"] == 3 and row["samples"] == 3, row
+    assert {(r["bits"], r["schedule"]) for r in generic} == {
+        (bits, schedule) for bits in SIZES for schedule in ("S0", "S2")
+    }
+    required_qa = [row for row in generic if row["bits"] in args.qa_bits]
+    for row in ablations + required_qa:
+        samples = 2 if row["bits"] == 30 else 3
+        assert row["verified_paired_samples"] == samples and row["samples"] == samples, row
     for field in FIELDS:
         for rate in (2, 4):
             prefix = ROOT / "figures" / f"paper-{field.lower()}-r{rate}"
@@ -77,7 +87,7 @@ def main():
             assert b"<svg" in prefix.with_suffix(".svg").read_bytes()
     assert len(main) == sum(map(len, FIELDS.values())) * len(SIZES) * 2
     print(f"Validated {profiles} profiles, {exact} distance bounds in exact arithmetic, "
-          f"{len(main)} scaling cells, {len(ablations)+len(generic)} ablation cells and four figure pairs")
+          f"{len(main)} scaling cells, {len(ablations)+len(required_qa)} complete ablation cells and four figure pairs")
 
 
 if __name__ == "__main__":

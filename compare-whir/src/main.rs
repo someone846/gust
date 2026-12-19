@@ -57,10 +57,19 @@ fn parameters_with_pow<F: Field<BasePrimeField = Field64> + Codec>(
     pow_bits: usize,
     starting_log_inv_rate: usize,
 ) -> Config<Basefield<F>> {
+    configured_parameters(bits, pow_bits, starting_log_inv_rate, 100)
+}
+
+fn configured_parameters<F: Field<BasePrimeField = Field64> + Codec>(
+    bits: u32,
+    pow_bits: usize,
+    starting_log_inv_rate: usize,
+    security_level: usize,
+) -> Config<Basefield<F>> {
     Config::<Basefield<F>>::new(
         1 << bits,
         &ProtocolParameters {
-            security_level: 100,
+            security_level,
             pow_bits,
             initial_folding_factor: 4,
             folding_factor: 4,
@@ -108,6 +117,7 @@ fn measure<F: Field<BasePrimeField = Field64> + Codec>(
     matched: bool,
     pow_zero: bool,
     log_inv_rate: usize,
+    target: usize,
 ) -> Result<(), Box<dyn Error>>
 where
     Standard: Distribution<F>,
@@ -117,7 +127,7 @@ where
         pool.install(warm::<F>)?;
     }
     let setup_start = Instant::now();
-    let params = parameters_with_pow::<F>(bits, if pow_zero { 0 } else { 20 }, log_inv_rate);
+    let params = configured_parameters::<F>(bits, if pow_zero { 0 } else { 20 }, log_inv_rate, target);
     let setup_ms = setup_start.elapsed().as_secs_f64() * 1e3;
     let actual_pow = (0..=64)
         .find(|&x| params.check_max_pow_bits(Bits::new(f64::from(x))))
@@ -357,6 +367,28 @@ fn matched_verify(bits: u32, sample: u64, path: &Path) -> Result<(), Box<dyn Err
 
 fn main() -> Result<(), Box<dyn Error>> {
     let a: Vec<_> = std::env::args().collect();
+    if a.len() == 5 && a[1] == "audit-pow0" {
+        register_matched_field();
+        let bits = a[2].parse()?;
+        let rate = a[3].parse()?;
+        let target = a[4].parse()?;
+        let params = configured_parameters::<MatchedField>(bits, 0, rate, target);
+        let queries: Vec<_> = std::iter::once(params.initial_committer.in_domain_samples())
+            .chain(params.round_configs.iter().map(|round| round.irs_committer.in_domain_samples()))
+            .collect();
+        let ood: Vec<_> = std::iter::once(params.initial_out_domain_samples)
+            .chain(params.round_configs.iter().map(|round| round.out_domain_samples))
+            .collect();
+        println!("{{\"native_rbr_bits\":{},\"zero_pow\":{},\"queries\":{:?},\"ood\":{:?},\"terminal_variables\":{},\"rounds\":{}}}",
+            params.security_level(1, 1), params.check_max_pow_bits(Bits::new(0.0)),
+            queries, ood, params.final_sumcheck.num_rounds(), params.n_rounds());
+        return Ok(());
+    }
+    if a.len() == 8 && a[1] == "final-pow0" {
+        register_matched_field();
+        return measure::<MatchedField>(a[2].parse()?, a[3].parse()?, a[4].parse()?,
+            Path::new(&a[5]), true, true, a[6].parse()?, a[7].parse()?);
+    }
     if a.len() == 5 && a[1] == "reverify" {
         let bits = a[2].parse()?;
         let sample = a[3].parse()?;
@@ -380,6 +412,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             true,
             a[1] != "matched",
             if a[1] == "matched-pow0-rate4" { 2 } else { 1 },
+            100,
         );
     }
     if a.len() != 5 {
@@ -393,5 +426,6 @@ fn main() -> Result<(), Box<dyn Error>> {
         false,
         false,
         1,
+        100,
     )
 }

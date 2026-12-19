@@ -1,0 +1,123 @@
+\section{Additional Evaluation Results}
+
+\subsection{Starting rate $1/2$}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.4pt}
+\caption{Goldilocks PCS performance at starting rate $1/2$. $^\dagger$ native conditional BaseFold parameters. $^*$ fewer than three verified measurements.}
+\label{tab:gust-final-app-goldilocks-r2}
+\sbox{0}{%
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+$k$ & PCS & Commit (s) & Open (s) & Prover (s) & Verify (ms) & Proof (KiB) & RSS (GiB) \\
+\midrule
+$2^{24}$ & Gust[RS] & 0.28 & 0.74 & 1.01 & 2.18 & 227.12 & 0.92 \\
+$2^{24}$ & Gust[HFCRS] & 0.26 & 0.70 & 0.95 & 1.58 & 236.03 & 0.92 \\
+$2^{24}$ & WHIR & 0.64 & 2.49 & 3.15 & 4.14 & 243.88 & 1.33 \\
+$2^{24}$ & BaseFold[RS]$^\dagger$ & 0.47 & 0.65 & 1.12 & 59.73 & 3867.09 & 8.79 \\
+$2^{24}$ & HyperFold[RS] & 0.37 & 0.62 & 0.99 & 35.66 & 2569.46 & 3.04 \\
+$2^{26}$ & Gust[RS]$^*$ & -- & -- & -- & -- & -- & -- \\
+$2^{26}$ & Gust[HFCRS]$^*$ & -- & -- & -- & -- & -- & -- \\
+$2^{26}$ & WHIR$^*$ & -- & -- & -- & -- & -- & -- \\
+$2^{26}$ & BaseFold[RS]$^\dagger$ & 2.14 & 2.52 & 4.66 & 93.82 & 5437.86 & 34.23 \\
+$2^{26}$ & HyperFold[RS]$^*$ & -- & -- & -- & -- & -- & -- \\
+$2^{28}$ & Gust[RS] & 6.62 & 12.25 & 18.87 & 2.97 & 294.74 & 15.10 \\
+$2^{28}$ & Gust[HFCRS] & 4.44 & 10.36 & 14.85 & 2.44 & 305.24 & 14.98 \\
+$2^{28}$ & WHIR & 10.02 & 40.37 & 50.34 & 3.02 & 305.31 & 21.65 \\
+$2^{28}$ & BaseFold[RS]$^\dagger$ & 9.68 & 9.46 & 19.36 & 123.18 & 7537.56 & 135.38 \\
+$2^{28}$ & HyperFold[RS] & 6.36 & 9.29 & 15.68 & 68.76 & 5012.91 & 48.98 \\
+\bottomrule
+\end{tabular}%
+}
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox{0}}\else\usebox{0}\fi
+\end{table}
+
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.4pt}
+\caption{$M_{127}$ PCS performance at starting rate $1/2$. $^\dagger$ native conditional BaseFold parameters. $^*$ fewer than three verified measurements.}
+\label{tab:gust-final-app-m127-r2}
+\sbox{0}{%
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+$k$ & PCS & Commit (s) & Open (s) & Prover (s) & Verify (ms) & Proof (KiB) & RSS (GiB) \\
+\midrule
+$2^{24}$ & Gust[HFC] & 1.78 & 1.01 & 2.79 & 3.13 & 279.72 & 1.48 \\
+$2^{24}$ & Gust[BaseFold] & 0.41 & 0.96 & 1.38 & 7.50 & 350.91 & 1.25 \\
+$2^{24}$ & BaseFold[QA]$^\dagger$ & 0.82 & 0.70 & 1.51 & 41.55 & 2872.47 & 11.59 \\
+$2^{24}$ & HyperFold[QA] & 0.56 & 0.74 & 1.30 & 24.00 & 1875.65 & 3.73 \\
+$2^{24}$ & Brakedown & 1.03 & 0.09 & 1.13 & 311.32 & 9400.41 & 1.24 \\
+$2^{24}$ & Quasar & 0.14 & 0.16 & 0.31 & 38.44 & 3080.67 & 0.95 \\
+$2^{26}$ & Gust[HFC]$^*$ & -- & -- & -- & -- & -- & -- \\
+$2^{26}$ & Gust[BaseFold]$^*$ & -- & -- & -- & -- & -- & -- \\
+$2^{26}$ & BaseFold[QA]$^\dagger$ & 3.49 & 2.69 & 6.18 & 51.64 & 3753.50 & 45.41 \\
+$2^{26}$ & HyperFold[QA]$^*$ & -- & -- & -- & -- & -- & -- \\
+$2^{26}$ & Brakedown & 3.54 & 0.22 & 3.75 & 659.81 & 17701.09 & 3.97 \\
+$2^{26}$ & Quasar & 1.00 & 0.41 & 1.41 & 53.00 & 3810.50 & 3.82 \\
+$2^{28}$ & Gust[HFC] & 32.00 & 14.91 & 46.95 & 4.61 & 350.13 & 23.98 \\
+$2^{28}$ & Gust[BaseFold] & 8.02 & 14.25 & 22.25 & 12.69 & 465.32 & 20.48 \\
+$2^{28}$ & BaseFold[QA]$^\dagger$ & 16.47 & 10.26 & 27.04 & 71.92 & 4841.41 & 180.54 \\
+$2^{28}$ & HyperFold[QA]$^*$ & -- & -- & -- & -- & -- & -- \\
+$2^{28}$ & Brakedown & 21.75 & 0.76 & 22.55 & 1324.72 & 34237.78 & 13.94 \\
+$2^{28}$ & Quasar & 6.85 & 1.51 & 8.34 & 63.15 & 4733.33 & 15.36 \\
+\bottomrule
+\end{tabular}%
+}
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox{0}}\else\usebox{0}\fi
+\end{table}
+
+
+\subsection{Starting rate $1/4$}
+
+All instances in the following tables use $N=2^{28}$. The quarter-rate Gust configurations use inflation at the commitment stage.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.4pt}
+\caption{Goldilocks PCS performance at starting rate $1/4$. $^\dagger$ native conditional BaseFold parameters. $^*$ fewer than three verified measurements.}
+\label{tab:gust-final-app-goldilocks-r4}
+\sbox{0}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+PCS & Commit (s) & Open (s) & Prover (s) & Verify (ms) & Proof (KiB) & RSS (GiB) \\
+\midrule
+Gust[RS]$^*$ & -- & -- & -- & -- & -- & -- \\
+Gust[HFCRS]$^*$ & -- & -- & -- & -- & -- & -- \\
+WHIR$^*$ & -- & -- & -- & -- & -- & -- \\
+BaseFold[RS]$^\dagger$ & 20.72 & 17.87 & 38.60 & 50.41 & 3745.00 & 248.99 \\
+HyperFold[RS]$^*$ & -- & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}%
+}
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox{0}}\else\usebox{0}\fi
+\end{table}
+
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.4pt}
+\caption{$M_{127}$ PCS performance at starting rate $1/4$. $^\dagger$ native conditional BaseFold parameters. $^\ddagger$ unsupported at this starting rate. $^*$ fewer than three verified measurements.}
+\label{tab:gust-final-app-m127-r4}
+\sbox{0}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+PCS & Commit (s) & Open (s) & Prover (s) & Verify (ms) & Proof (KiB) & RSS (GiB) \\
+\midrule
+Gust[HFC]$^*$ & -- & -- & -- & -- & -- & -- \\
+Gust[BaseFold]$^*$ & -- & -- & -- & -- & -- & -- \\
+BaseFold[QA]$^\ddagger$ & -- & -- & -- & -- & -- & -- \\
+HyperFold[QA]$^*$ & -- & -- & -- & -- & -- & -- \\
+Brakedown$^\ddagger$ & -- & -- & -- & -- & -- & -- \\
+Quasar$^\ddagger$ & -- & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}%
+}
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox{0}}\else\usebox{0}\fi
+\end{table}
+

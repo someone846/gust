@@ -1,0 +1,31 @@
+   Compiling gust v0.1.0 ($WORKSPACE/hypershift)
+    Finished `release` profile [optimized] target(s) in 16.45s
+     Running unittests src/lib.rs (experiments/.build/final-m127/release/deps/gust-f9daebb9406d9417)
+
+running 5 tests
+test field::m127::tests::multiplication_matches_double_and_add ... ok
+test merkle_batch::tests::independent_messages ... ok
+test basefold_qa::tests::basefold_qa_butterflies_transpose_and_sparse_evaluation_agree ... ok
+test field::m127::tests::hfc_quarter_rate_opening_round_trips ... ok
+test basefold_qa::tests::local_refresh_and_factored_claims_preserve_the_opening ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running unittests src/main.rs (experiments/.build/final-m127/release/deps/gust-20d1d9a1a11a2aae)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/legacy_cli.rs (experiments/.build/final-m127/release/deps/hypershift-827f4425a8ebfdba)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests gust
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

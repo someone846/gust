@@ -1,0 +1,1204 @@
+[
+  {
+    "id": "rs-n20-r2-S0",
+    "base": "rs",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 20,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      206,
+      206,
+      207
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.304831361125959578100067610697441031168384"
+  },
+  {
+    "id": "rs-n20-r2-S2",
+    "base": "rs",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 20,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16
+    ],
+    "weights": [
+      0,
+      20,
+      16
+    ],
+    "queries": [
+      206,
+      77,
+      46
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.448700461000799459075827340944335425966059"
+  },
+  {
+    "id": "rs-n24-r2-S0",
+    "base": "rs",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      207,
+      207,
+      207,
+      208
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.415408535005225275991252037119617045761466"
+  },
+  {
+    "id": "rs-n24-r2-S2",
+    "base": "rs",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      207,
+      77,
+      46,
+      33
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.748268785959806508418767293817399739427865"
+  },
+  {
+    "id": "rs-n26-r2-S2",
+    "base": "rs",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 26,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16,
+      16
+    ],
+    "queries": [
+      207,
+      78,
+      46,
+      33,
+      26
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "102.101312994760009584765503258702771287133578"
+  },
+  {
+    "id": "rs-n28-r2-S0",
+    "base": "rs",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      207,
+      207,
+      207,
+      207,
+      209
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.211840608349438016686003487076837975649265"
+  },
+  {
+    "id": "rs-n28-r2-S2",
+    "base": "rs",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16,
+      16
+    ],
+    "queries": [
+      207,
+      78,
+      46,
+      33,
+      26
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "102.117076601420937458496778614025428652521357"
+  },
+  {
+    "id": "rs-n28-r4-S2",
+    "base": "rs",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/4",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      2,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      16,
+      16
+    ],
+    "queries": [
+      130,
+      78,
+      46,
+      33,
+      26
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "102.232154122603164675405469316411794680074202"
+  },
+  {
+    "id": "hfc-rs-n20-r2-S0",
+    "base": "hfc-rs",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 20,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      217,
+      215,
+      207
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.103017450995203167477100553391740516445504"
+  },
+  {
+    "id": "hfc-rs-n20-r2-S2",
+    "base": "hfc-rs",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 20,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16
+    ],
+    "weights": [
+      0,
+      20,
+      16
+    ],
+    "queries": [
+      217,
+      78,
+      46
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.172419649716454077951978790681017247186578"
+  },
+  {
+    "id": "hfc-rs-n24-r2-S0",
+    "base": "hfc-rs",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      220,
+      218,
+      216,
+      208
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.177832204393201020978079518106751762230506"
+  },
+  {
+    "id": "hfc-rs-n24-r2-S2",
+    "base": "hfc-rs",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      220,
+      79,
+      47,
+      33
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.956549415798431486861811683113703008272504"
+  },
+  {
+    "id": "hfc-rs-n26-r2-S2",
+    "base": "hfc-rs",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 26,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      20,
+      16
+    ],
+    "queries": [
+      224,
+      80,
+      47,
+      33,
+      26
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "102.303167200349924704978209590970734754565890"
+  },
+  {
+    "id": "hfc-rs-n28-r2-S0",
+    "base": "hfc-rs",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      223,
+      221,
+      219,
+      217,
+      209
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.315126701135519160090037107660357015066899"
+  },
+  {
+    "id": "hfc-rs-n28-r2-S2",
+    "base": "hfc-rs",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      20,
+      16
+    ],
+    "queries": [
+      223,
+      80,
+      47,
+      32,
+      26
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.861646485450749865895781664318995728248102"
+  },
+  {
+    "id": "hfc-rs-n28-r4-S2",
+    "base": "hfc-rs",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/4",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      2,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      20,
+      16
+    ],
+    "queries": [
+      137,
+      80,
+      47,
+      32,
+      26
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.948113420560241840713891234412676960925933"
+  },
+  {
+    "id": "hfc-n20-r2-S0",
+    "base": "hfc",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 20,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      212,
+      211,
+      211
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.313627046568695836985920983358654641621694"
+  },
+  {
+    "id": "hfc-n20-r2-S2",
+    "base": "hfc",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 20,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16
+    ],
+    "weights": [
+      0,
+      20,
+      16
+    ],
+    "queries": [
+      212,
+      76,
+      46
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.645609093072085549823993818361050855556115"
+  },
+  {
+    "id": "hfc-n24-r2-S0",
+    "base": "hfc",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      213,
+      213,
+      212,
+      211
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.178977062267999118057035754334349546981928"
+  },
+  {
+    "id": "hfc-n24-r2-S2",
+    "base": "hfc",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      16
+    ],
+    "queries": [
+      213,
+      77,
+      46,
+      33
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "102.145570379583613981155267054302748281178477"
+  },
+  {
+    "id": "hfc-n26-r2-S2",
+    "base": "hfc",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 26,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      20,
+      16
+    ],
+    "queries": [
+      216,
+      77,
+      46,
+      32,
+      25
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.596947594744398190773472710026171464515865"
+  },
+  {
+    "id": "hfc-n28-r2-S0",
+    "base": "hfc",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      215,
+      214,
+      213,
+      213,
+      212
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.250403984153640046674168206736841767336899"
+  },
+  {
+    "id": "hfc-n28-r2-S2",
+    "base": "hfc",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      20,
+      16,
+      20,
+      16
+    ],
+    "queries": [
+      215,
+      77,
+      46,
+      32,
+      25
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.802357892654642847254936012114618572956846"
+  },
+  {
+    "id": "hfc-n28-r4-S2",
+    "base": "hfc",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/4",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      2,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      12,
+      20,
+      16,
+      20,
+      16
+    ],
+    "queries": [
+      130,
+      77,
+      46,
+      32,
+      25
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.713180853031051274319593751117115481525534"
+  },
+  {
+    "id": "basefold-qa-n20-r2-S0",
+    "base": "basefold-qa",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 20,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      295,
+      269,
+      248
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.133793101341803724250331727785554942158176"
+  },
+  {
+    "id": "basefold-qa-n20-r2-S2",
+    "base": "basefold-qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 20,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16
+    ],
+    "weights": [
+      0,
+      32,
+      32
+    ],
+    "queries": [
+      295,
+      80,
+      45
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.378871167126446361462798670010614262268348"
+  },
+  {
+    "id": "basefold-qa-n24-r2-S0",
+    "base": "basefold-qa",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      328,
+      296,
+      271,
+      249
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.228449825458934059403471713472937565433055"
+  },
+  {
+    "id": "basefold-qa-n24-r2-S2",
+    "base": "basefold-qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      328,
+      83,
+      46,
+      32
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.933780859180466842539858574113809121079657"
+  },
+  {
+    "id": "basefold-qa-n26-r2-S2",
+    "base": "basefold-qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 26,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      347,
+      84,
+      46,
+      32,
+      25
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.590144101048472475244806044974219725989953"
+  },
+  {
+    "id": "basefold-qa-n28-r2-S0",
+    "base": "basefold-qa",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      367,
+      329,
+      297,
+      271,
+      249
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.071603740231180051295920777289017203348921"
+  },
+  {
+    "id": "basefold-qa-n28-r2-S2",
+    "base": "basefold-qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      367,
+      86,
+      47,
+      32,
+      25
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.924042598396295200642443549257061033760770"
+  },
+  {
+    "id": "basefold-qa-n28-r4-S2",
+    "base": "basefold-qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/4",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      2,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      32,
+      32,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      149,
+      86,
+      47,
+      32,
+      25
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.976189464453856768029764248598328102681013"
+  },
+  {
+    "id": "qa-n20-r2-S0",
+    "base": "qa",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 20,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      519,
+      520,
+      524
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "106.065200452794156796626348985762893445114064"
+  },
+  {
+    "id": "qa-n20-r2-S2",
+    "base": "qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 20,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16
+    ],
+    "weights": [
+      0,
+      32,
+      32
+    ],
+    "queries": [
+      519,
+      102,
+      55
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "106.478736785049307020749200991179225238793220"
+  },
+  {
+    "id": "qa-n24-r2-S0",
+    "base": "qa",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      521,
+      521,
+      522,
+      526
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "106.035833463849191695741128375681564398818135"
+  },
+  {
+    "id": "qa-n24-r2-S2",
+    "base": "qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      521,
+      102,
+      54,
+      37
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "106.017378778165629280472049745652045917337304"
+  },
+  {
+    "id": "qa-n28-r2-S0",
+    "base": "qa",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      588,
+      522,
+      523,
+      523,
+      527
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "105.948455535870873795602498062372553842720731"
+  },
+  {
+    "id": "qa-n28-r2-S2",
+    "base": "qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      588,
+      103,
+      55,
+      37,
+      29
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "106.570307118967234609856822594736171900183416"
+  }
+]

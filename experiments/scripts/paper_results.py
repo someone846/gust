@@ -58,9 +58,9 @@ def baseline_sample(raw, status, scheme):
     return row
 
 
-def fresh_baselines(failures):
+def fresh_baselines(failures, run_dir=ROOT / "raw/paper-native"):
     security_levels = dict(native_security_levels())
-    for path in sorted((ROOT / "raw/paper-native").glob("*/attempt-*/config.json")):
+    for path in sorted(run_dir.glob("*/attempt-*/config.json")):
         cfg = json.loads(path.read_text())
         receipt = path.with_name("result.json")
         if not receipt.exists():
@@ -138,8 +138,8 @@ def archived_baselines():
                                                                     ("log_rows", "qa_queries", "rfc_queries")))
 
 
-def fresh_gust(failures):
-    groups = ("paper-gust", "paper-gust-n30", "paper-gust-r4", "paper-gust-n30-r4")
+def fresh_gust(failures, groups=("paper-gust", "paper-gust-n30", "paper-gust-r4", "paper-gust-n30-r4"),
+               names=NAMES):
     pairings = defaultdict(dict)
     data = {}
     for folder in groups:
@@ -148,7 +148,7 @@ def fresh_gust(failures):
             cfg = spec["config"]
             rate, bits, schedule = cfg["initial_rate"], cfg["log2_n"], cfg["schedule"]
             field = "M127" if cfg["domain"] == "m127" else "Goldilocks"
-            key = field, NAMES[cfg["base"]], rate, bits, schedule
+            key = field, names[cfg["base"]], rate, bits, schedule
             samples = {}
             for receipt in sorted(path.parent.glob("*/attempt-*/result.json")):
                 result = json.loads(receipt.read_text())
@@ -268,7 +268,7 @@ def collect():
             main.append(dict(field=field, system=system, initial_rate=rate, bits=bits,
                              threads=32, **{k: v for k, v in row.items() if k != "threads"}))
     def ablations(qa):
-        sizes = (20, 24) if qa else (24, 28)
+        sizes = SIZES if qa else (24, 28)
         for base, system in NAMES.items():
             if (base == "qa") != qa:
                 continue

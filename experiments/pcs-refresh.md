@@ -2,7 +2,7 @@
 
 The [paper experiment artifact](paper.md) contains the later measurements with distinct-column inflation and the paper's final comparison cohort.
 
-The matrix covers \(N=2^{20},2^{22},2^{24},2^{26},2^{28},2^{30}\) at starting rates \(1/2\) and \(1/4\). [Readable results](processed/pcs_refresh_tables.md) · [Numeric results](processed/main_results.csv) · [Coverage and provenance](processed/pcs_refresh_coverage.csv) · [LaTeX](tables/main-results.tex).
+The matrix covers \(N=2^{20},2^{22},2^{24},2^{26},2^{28},2^{30}\) at starting rates \(1/2\) and \(1/4\). [Readable results](processed/pcs_refresh_tables.md) · [Numeric results](processed/pcs_refresh_results.csv) · [Coverage and provenance](processed/pcs_refresh_coverage.csv) · [LaTeX](tables/main-results.tex).
 
 At \(2^{30}\), Goldilocks Gust[HFCRS] took 62.15 s to prove at half rate and 70.23 s at quarter rate. The corresponding verification latencies were 3.27 and 4.68 ms. Gust[RS] took 79.25 and 86.51 s to prove with 3.61 and 4.99 ms verification. WHIR took 211.38 and 451.77 s, and sent 302.2 and 208.7 KiB. At \(2^{28}\) and half rate the refreshed Goldilocks RS verification median is 3.02 ms at the 32-thread boundary, versus 8.82 ms in the prior main table. [Prior observations](processed/main_results_prior.csv).
 

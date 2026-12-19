@@ -1,0 +1,150 @@
+\section{Evaluation}
+\label{sec:evaluation}
+\subsection{Experimental Setup}
+We benchmark on 32 physical cores of one NUMA node of an AMD EPYC 9754 server, with a fixed CPU affinity and first-touch allocation. Each profile has an independent warm-up and at least three verified measurements. We report medians. Prover time is computed as Commit plus Open within each sample. Open includes serialization. Verify times in-memory parsing and verification of an opening with public setup and the evaluation statement fixed. The proof size includes the serialized commitment. The artifact contains ranges, IQRs, one-thread verification where available, and execution receipts.
+
+We target a total single-opening interactive error of at most $2^{-100}$ and disable grinding. We account for code setup, commitment binding, and all opening rounds. Table entries marked $^\dagger$ use BaseFold's native conditional knowledge-soundness parameters. The artifact records the separate Fiat--Shamir assumptions. Gust and WHIR share the base-field input sampler and Goldilocks challenge basis. HyperFold and BaseFold use their native extension representations. Brakedown and Quasar sample challenges in $M_{127}$ itself.
+
+\subsection{Gust Performance}
+The starting rate is $1/2$ for all main comparisons. Gust commits to the interleaved native code. Its proof-size improvement comes from opening sparse samples of comparison oracles whose rates decrease as the message shrinks.
+
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.4pt}
+\caption{Goldilocks PCS performance at starting rate $1/2$. $^\dagger$ native conditional BaseFold parameters.}
+\label{tab:gust-final-main-goldilocks-r2}
+\sbox{0}{%
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+$k$ & PCS & Commit (s) & Open (s) & Prover (s) & Verify (ms) & Proof (KiB) \\
+\midrule
+$2^{20}$ & Gust[RS] & 0.02 & 0.10 & 0.12 & 1.38 & 163.13 \\
+$2^{20}$ & Gust[HFCRS] & 0.02 & 0.09 & 0.11 & 1.00 & 167.95 \\
+$2^{20}$ & WHIR & 0.05 & 0.22 & 0.27 & 3.42 & 185.34 \\
+$2^{20}$ & BaseFold[RS]$^\dagger$ & 0.04 & 0.04 & 0.09 & 29.48 & 1784.45 \\
+$2^{20}$ & HyperFold[RS] & 0.04 & 0.06 & 0.09 & 17.26 & 1166.53 \\
+$2^{24}$ & Gust[RS] & 0.28 & 0.74 & 1.01 & 2.18 & 227.12 \\
+$2^{24}$ & Gust[HFCRS] & 0.26 & 0.70 & 0.95 & 1.58 & 236.03 \\
+$2^{24}$ & WHIR & 0.64 & 2.49 & 3.15 & 4.14 & 243.88 \\
+$2^{24}$ & BaseFold[RS]$^\dagger$ & 0.47 & 0.65 & 1.12 & 59.73 & 3867.09 \\
+$2^{24}$ & HyperFold[RS] & 0.37 & 0.62 & 0.99 & 35.66 & 2569.46 \\
+$2^{28}$ & Gust[RS] & 6.62 & 12.25 & 18.87 & 2.97 & 294.74 \\
+$2^{28}$ & Gust[HFCRS] & 4.44 & 10.36 & 14.85 & 2.44 & 305.24 \\
+$2^{28}$ & WHIR & 10.02 & 40.37 & 50.34 & 3.02 & 305.31 \\
+$2^{28}$ & BaseFold[RS]$^\dagger$ & 9.68 & 9.46 & 19.36 & 123.18 & 7537.56 \\
+$2^{28}$ & HyperFold[RS] & 6.36 & 9.29 & 15.68 & 68.76 & 5012.91 \\
+\bottomrule
+\end{tabular}%
+}
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox{0}}\else\usebox{0}\fi
+\end{table}
+
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.4pt}
+\caption{$M_{127}$ PCS performance at starting rate $1/2$. $^\dagger$ native conditional BaseFold parameters. $^*$ fewer than three verified measurements.}
+\label{tab:gust-final-main-m127-r2}
+\sbox{0}{%
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+$k$ & PCS & Commit (s) & Open (s) & Prover (s) & Verify (ms) & Proof (KiB) \\
+\midrule
+$2^{20}$ & Gust[HFC] & 0.13 & 0.10 & 0.24 & 2.15 & 210.02 \\
+$2^{20}$ & Gust[BaseFold] & 0.02 & 0.14 & 0.17 & 3.56 & 250.68 \\
+$2^{20}$ & BaseFold[QA]$^\dagger$ & 0.04 & 0.04 & 0.08 & 21.15 & 1518.69 \\
+$2^{20}$ & HyperFold[QA] & 0.05 & 0.07 & 0.12 & 13.65 & 991.89 \\
+$2^{20}$ & Brakedown & 0.08 & 0.02 & 0.10 & 81.41 & 3093.03 \\
+$2^{20}$ & Quasar & 0.01 & 0.05 & 0.06 & 23.67 & 2095.73 \\
+$2^{24}$ & Gust[HFC] & 1.78 & 1.01 & 2.79 & 3.13 & 279.72 \\
+$2^{24}$ & Gust[BaseFold] & 0.41 & 0.96 & 1.38 & 7.50 & 350.91 \\
+$2^{24}$ & BaseFold[QA]$^\dagger$ & 0.82 & 0.70 & 1.51 & 41.55 & 2872.47 \\
+$2^{24}$ & HyperFold[QA] & 0.56 & 0.74 & 1.30 & 24.00 & 1875.65 \\
+$2^{24}$ & Brakedown & 1.03 & 0.09 & 1.13 & 311.32 & 9400.41 \\
+$2^{24}$ & Quasar & 0.14 & 0.16 & 0.31 & 38.44 & 3080.67 \\
+$2^{28}$ & Gust[HFC] & 32.00 & 14.91 & 46.95 & 4.61 & 350.13 \\
+$2^{28}$ & Gust[BaseFold] & 8.02 & 14.25 & 22.25 & 12.69 & 465.32 \\
+$2^{28}$ & BaseFold[QA]$^\dagger$ & 16.47 & 10.26 & 27.04 & 71.92 & 4841.41 \\
+$2^{28}$ & HyperFold[QA]$^*$ & -- & -- & -- & -- & -- \\
+$2^{28}$ & Brakedown & 21.75 & 0.76 & 22.55 & 1324.72 & 34237.78 \\
+$2^{28}$ & Quasar & 6.85 & 1.51 & 8.34 & 63.15 & 4733.33 \\
+\bottomrule
+\end{tabular}%
+}
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox{0}}\else\usebox{0}\fi
+\end{table}
+
+
+\paragraph{WHIR.} At $N=2^{28}$, Gust[RS] has \(1.51\times\) lower commitment time, \(3.30\times\) lower opening time, and similar verification latency relative to WHIR. Its proof size is similar.
+
+\paragraph{BaseFold[RS].} At $N=2^{28}$, Gust[RS] has \(1.46\times\) lower commitment time, \(1.30\times\) higher opening time, and \(41.43\times\) lower verification latency relative to BaseFold[RS]. Its proof size is \(25.57\times\) smaller. This comparison uses BaseFold's native conditional configuration.
+
+\paragraph{HyperFold[RS].} At $N=2^{28}$, Gust[HFCRS] has \(1.43\times\) lower commitment time, \(1.11\times\) higher opening time, and \(28.13\times\) lower verification latency relative to HyperFold[RS]. Its proof size is \(16.42\times\) smaller.
+
+\paragraph{BaseFold[QA].} At $N=2^{28}$, Gust[BaseFold] has \(2.05\times\) lower commitment time, \(1.39\times\) higher opening time, and \(5.67\times\) lower verification latency relative to BaseFold[QA]. Its proof size is \(10.40\times\) smaller. This comparison uses BaseFold's native conditional configuration.
+
+\paragraph{HyperFold[QA].} At $N=2^{24}$, Gust[HFC] has \(3.16\times\) higher commitment time, \(1.36\times\) higher opening time, and \(7.68\times\) lower verification latency relative to HyperFold[QA]. Its proof size is \(6.71\times\) smaller.
+
+\paragraph{Brakedown.} At $N=2^{28}$, Gust[HFC] has \(1.47\times\) higher commitment time, \(19.50\times\) higher opening time, and \(287.54\times\) lower verification latency relative to Brakedown. Its proof size is \(97.79\times\) smaller. The baseline uses native base-field challenges.
+
+\paragraph{Quasar.} At $N=2^{28}$, Gust[BaseFold] has \(1.17\times\) higher commitment time, \(9.46\times\) higher opening time, and \(4.98\times\) lower verification latency relative to Quasar. Its proof size is \(10.17\times\) smaller. The baseline uses native base-field challenges.
+
+\subsection{Effect of Rate Shifting}
+
+We compare equal inputs and independently calibrate consistency queries at each stage. The fixed-rate run uses no inflation. At $N=2^{28}$, rate shifting reduces column queries for Gust[RS] by \(2.66\times\). The corresponding proof-size reductions are \(2.07\times\) to \(2.07\times\). Opening time grows for Gust[RS], where the prover builds longer low-rate oracles.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.4pt}
+\caption{Effect of rate shifting for the foldable Gust instances. Dashes indicate fewer than three verified measurements. Each cell reads fixed rate $\to$ rate shifting. Starting rate $1/2$.}
+\label{tab:gust-final-rate}
+\sbox{0}{%
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Gust instance & $\log_2 N$ & Queries & Open (s) & Verify (ms) & Proof (KiB) \\
+\midrule
+Gust[RS] & 20 & 619$\to$329 & 0.07$\to$0.10 & 1.16$\to$1.38 & 266.32$\to$163.13 \\
+Gust[RS] & 24 & 829$\to$363 & 0.68$\to$0.74 & 1.72$\to$2.18 & 423.62$\to$227.12 \\
+Gust[RS] & 28 & 1037$\to$390 & 11.15$\to$12.25 & 2.52$\to$2.97 & 609.52$\to$294.74 \\
+Gust[HFCRS] & 20 & --$\to$341 & --$\to$0.09 & --$\to$1.00 & --$\to$167.95 \\
+Gust[HFCRS] & 24 & --$\to$379 & --$\to$0.70 & --$\to$1.58 & --$\to$236.03 \\
+Gust[HFCRS] & 28 & --$\to$408 & --$\to$10.36 & --$\to$2.44 & --$\to$305.24 \\
+Gust[HFC] & 20 & --$\to$334 & --$\to$0.10 & --$\to$2.15 & --$\to$210.02 \\
+Gust[HFC] & 24 & --$\to$369 & --$\to$1.01 & --$\to$3.13 & --$\to$279.72 \\
+Gust[HFC] & 28 & --$\to$395 & --$\to$14.91 & --$\to$4.61 & --$\to$350.13 \\
+Gust[BaseFold] & 20 & --$\to$420 & --$\to$0.14 & --$\to$3.56 & --$\to$250.68 \\
+Gust[BaseFold] & 24 & --$\to$489 & --$\to$0.96 & --$\to$7.50 & --$\to$350.91 \\
+Gust[BaseFold] & 28 & --$\to$557 & --$\to$14.25 & --$\to$12.69 & --$\to$465.32 \\
+\bottomrule
+\end{tabular}%
+}
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox{0}}\else\usebox{0}\fi
+\end{table}
+
+
+Independent QA encoders use the same rate schedule. At $N=2^{28}$ this changes the query count from 2683 to 812 and the proof from 1417.59 to 543.05 KiB. The generic verifier evaluates generator columns directly and its latency remains dominated by the column arithmetic.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.4pt}
+\caption{Generic Gust[QA] with independently encoded layers over Goldilocks. Each cell reads fixed rate $\to$ rate shifting. Starting rate $1/2$.}
+\label{tab:gust-final-qa}
+\sbox{0}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$\log_2 N$ & Queries & Commit (s) & Open (s) & Verify (ms) & Proof (KiB) \\
+\midrule
+20 & 1563$\to$676 & 0.02$\to$0.02 & 0.09$\to$0.09 & 8.95$\to$8.66 & 557.26$\to$281.91 \\
+24 & 2090$\to$714 & 0.23$\to$0.24 & 0.69$\to$0.80 & 179.39$\to$179.71 & 937.84$\to$393.44 \\
+28 & 2683$\to$812 & 5.02$\to$5.04 & 10.75$\to$12.70 & 3512.73$\to$3502.39 & 1417.59$\to$543.05 \\
+\bottomrule
+\end{tabular}%
+}
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox{0}}\else\usebox{0}\fi
+\end{table}
+

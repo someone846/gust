@@ -1,0 +1,125 @@
+{
+  "status": "ok",
+  "generation": {
+    "status": "ok",
+    "exit_code": 0,
+    "argv": [
+      "taskset",
+      "-c",
+      "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31",
+      "$WORKSPACE/hypershift/experiments/.build/basefold-qa-m127/release/gust",
+      "prove",
+      "--domain",
+      "m127",
+      "--base-code",
+      "basefold-qa",
+      "--bits",
+      "24",
+      "--pow",
+      "0",
+      "--threads",
+      "32",
+      "--sample",
+      "26012001",
+      "--setup-seed",
+      "26012101",
+      "--factors",
+      "1,4,16,64",
+      "--weights",
+      "0,32,32,32",
+      "--query-counts",
+      "344,87,48,33",
+      "--verify-reps",
+      "10",
+      "--out",
+      "experiments/raw/gust-basefold-qa/basefold-qa-n24-r2-S2/sample-1/attempt-001",
+      "--expansion",
+      "distinct-sparse"
+    ],
+    "elapsed_s": 1.8197340450133197
+  },
+  "verification": {
+    "verify-1-wire": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "$WORKSPACE/hypershift/experiments/.build/basefold-qa-m127/release/gust",
+        "verify",
+        "experiments/raw/gust-basefold-qa/basefold-qa-n24-r2-S2/sample-1/attempt-001/instance.bin",
+        "--threads",
+        "1",
+        "--reps",
+        "10",
+        "--samples",
+        "experiments/raw/gust-basefold-qa/basefold-qa-n24-r2-S2/sample-1/attempt-001/verify-1-wire.csv"
+      ],
+      "elapsed_s": 0.16741269401973113
+    },
+    "verify-1-container": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "$WORKSPACE/hypershift/experiments/.build/basefold-qa-m127/release/gust",
+        "verify",
+        "experiments/raw/gust-basefold-qa/basefold-qa-n24-r2-S2/sample-1/attempt-001/instance.bin",
+        "--threads",
+        "1",
+        "--reps",
+        "10",
+        "--samples",
+        "experiments/raw/gust-basefold-qa/basefold-qa-n24-r2-S2/sample-1/attempt-001/verify-1-container.csv",
+        "--include-container-parse"
+      ],
+      "elapsed_s": 0.16756878898013383
+    },
+    "verify-32-wire": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31",
+        "$WORKSPACE/hypershift/experiments/.build/basefold-qa-m127/release/gust",
+        "verify",
+        "experiments/raw/gust-basefold-qa/basefold-qa-n24-r2-S2/sample-1/attempt-001/instance.bin",
+        "--threads",
+        "32",
+        "--reps",
+        "10",
+        "--samples",
+        "experiments/raw/gust-basefold-qa/basefold-qa-n24-r2-S2/sample-1/attempt-001/verify-32-wire.csv"
+      ],
+      "elapsed_s": 0.16758433898212388
+    },
+    "verify-32-container": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31",
+        "$WORKSPACE/hypershift/experiments/.build/basefold-qa-m127/release/gust",
+        "verify",
+        "experiments/raw/gust-basefold-qa/basefold-qa-n24-r2-S2/sample-1/attempt-001/instance.bin",
+        "--threads",
+        "32",
+        "--reps",
+        "10",
+        "--samples",
+        "experiments/raw/gust-basefold-qa/basefold-qa-n24-r2-S2/sample-1/attempt-001/verify-32-container.csv",
+        "--include-container-parse"
+      ],
+      "elapsed_s": 0.16753479797625914
+    }
+  },
+  "commitment_sha256": "d7cf1f1f549eddf02484f4e62252daffc5ad580eb813c84acfd872793f936f9b",
+  "root_hex": "75c133e9b57b77d9cd789f6888b2b6e49b0f8e09a8e8b1bf155977a38707d435",
+  "setup_seed_hex": "5ceb8ea89e3c296284dfb4d87b69392e87f99fe2036f007a3aeef8a325191a05",
+  "instance_sha256": "fd5eeb5a1e51b2b1953025f9af5a1cb8a502759600b698a42d2a56b4dd868fcd"
+}

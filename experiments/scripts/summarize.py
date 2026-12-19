@@ -368,12 +368,12 @@ def main():
     baseline_security_reports(baseline_raw)
     dump(OUT / "main_results_prior.csv", primary)
     dump(OUT / "inflation_schedules.csv", clean)
-    dump(OUT / "rate_shifting.csv", [r for r in clean if r["schedule"] in ("S0", "S2") and r["bits"] in (20, 24, 28)])
+    dump(OUT / "rate_shifting_prior.csv", [r for r in clean if r["schedule"] in ("S0", "S2") and r["bits"] in (20, 24, 28)])
     dump(OUT / "stages.csv", layers)
-    dump(OUT / "foldable_ablation.csv", [r for r in aggregates if r["suite"] in ("ablation", "prover-profile")])
-    dump(OUT / "non_foldable.csv", [r for r in aggregates if r["base"] == "qa"])
+    dump(OUT / "foldable_ablation_prior.csv", [r for r in aggregates if r["suite"] in ("ablation", "prover-profile")])
+    dump(OUT / "non_foldable_prior.csv", [r for r in aggregates if r["base"] == "qa"])
     dump(OUT / "verifier_breakdown.csv", verifier_stats)
-    dump(OUT / "failure_log.csv", failures + baseline_failures + verifier_failures)
+    dump(OUT / "failure_log_prior.csv", failures + baseline_failures + verifier_failures)
     dump(OUT / "folding_width.csv", [{
         "config": r["config"], "base": r["base"], "bits": r["bits"], "schedule": r["schedule"],
         "supported_widths_by_stage": ",".join(str(s["interleaving_width_t"]) for s in

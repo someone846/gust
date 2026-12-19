@@ -28,8 +28,8 @@ def folds_for(bits):
     return [min(4, bits - 8 - j) for j in range(0, bits - 8, 4)]
 
 
-def hfc_step(n, d, arity, q=GOLD):
-    """Bound one Cauchy-mixed level, simultaneously for the code and its dual."""
+def hfc_step(n, d, arity, q=GOLD, setup_bits=STAGE_SETUP_BITS):
+    """Bound one superregular mixing level for the code and its dual."""
     z = n - d
     total = arity * n
     width = (z + 128) // 128
@@ -42,7 +42,7 @@ def hfc_step(n, d, arity, q=GOLD):
         for lo in range(0, z + 1, width)
         for hi in [min(z, lo + width - 1)]
     ]
-    log_budget = -STAGE_SETUP_BITS - 1 - lg(len(bins)) - ROUNDING_SLACK
+    log_budget = -setup_bits - 1 - lg(len(bins)) - ROUNDING_SLACK
 
     def certified(threshold):
         for lo, hi, slots, dimension, witnesses in bins:
@@ -58,7 +58,7 @@ def hfc_step(n, d, arity, q=GOLD):
     threshold = first_true(total - d + 1, certified)
     if threshold is None or threshold >= total - d + 1:
         return d, None
-    return total - threshold + 1, -STAGE_SETUP_BITS
+    return total - threshold + 1, -setup_bits
 
 
 def native_chain(bits, base):
@@ -78,11 +78,11 @@ def native_chain(bits, base):
     return chain[::-1]
 
 
-def qa_distance(k):
+def qa_distance(k, field=GOLD, setup_bits=STAGE_SETUP_BITS):
     """Systematic Walsh ensemble A = F^-1 diag(lambda) F with independent uniform lambda."""
-    q = D(GOLD)
+    q = D(field)
     logq = lg(q)
-    target = D(2)**-STAGE_SETUP_BITS
+    target = D(2)**-setup_bits
 
     def failure(distance):
         max_weight = distance - 1
@@ -107,7 +107,7 @@ def qa_distance(k):
             lo = mid
         else:
             hi = mid
-    return lo, -STAGE_SETUP_BITS
+    return lo, -setup_bits
 
 
 def det_bound(bits, folds, base, schedule_id, native):

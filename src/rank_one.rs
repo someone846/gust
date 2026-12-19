@@ -1,6 +1,7 @@
 //! Represent generator-column claims in the foldable basis of the current oracle.
 use crate::{
     E, Params,
+    base_kernel::Plan,
     code::Word,
     field::{EXT_DEGREE, mul},
     scan::Scan,
@@ -30,9 +31,16 @@ impl ClaimColumns {
         };
         let arity = pp.profile.arity(layer);
         self.columns.reserve(self.native.len());
-        for (index, weight) in std::mem::take(&mut self.native) {
-            let (index, mixed) = (index / arity, index % arity);
-            let diagonal = pp.diagonals(layer - 1, index);
+        for (coordinate, weight) in std::mem::take(&mut self.native) {
+            let (index, factors) = if let Plan::BasefoldQa(plan) = &pp.transform {
+                plan.column_factors::<C>(pp.native(layer), arity, coordinate)
+            } else {
+                let (index, mixed) = (coordinate / arity, coordinate % arity);
+                let diagonal = pp.diagonals(layer - 1, index);
+                let factors =
+                    std::array::from_fn(|lane| mul::<C>(diagonal[lane], pp.h[lane][mixed]));
+                (index, factors)
+            };
             let mut column = Column {
                 index,
                 values: [E::ZERO; 16],
@@ -44,8 +52,7 @@ impl ClaimColumns {
                 .enumerate()
             {
                 column.values[lane] = E(value.try_into().unwrap());
-                column.weights[lane] =
-                    weight.scale::<C>(mul::<C>(diagonal[lane], pp.h[lane][mixed]));
+                column.weights[lane] = weight.scale::<C>(factors[lane]);
             }
             self.columns.push(column);
         }

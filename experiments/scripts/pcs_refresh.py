@@ -232,7 +232,7 @@ def missing(field, system, rate):
 
 
 def render_tables(rows):
-    tex = ["% See main_results.csv for boundaries, statistics, and sources."]
+    tex = ["% See pcs_refresh_results.csv for boundaries, statistics, and sources."]
     text = ["## Results by field and rate", "",
             "Each cell reports prove ms / verify ms / total KiB. Verify uses the 32-thread benchmark configuration. "
             "The CSV separately includes single-thread and container timings for Gust when measured. "
@@ -273,7 +273,7 @@ def summarize_refresh():
                 status, source = missing(field, scheme, rate)
                 record = dict(status=status, source=source)
             rows.append(dict(system=scheme, field=field, bits=bits, initial_rate=rate, threads=32, **record))
-    dump(ROOT / "processed/main_results.csv", rows)
+    dump(ROOT / "processed/pcs_refresh_results.csv", rows)
     dump(ROOT / "processed/pcs_refresh_coverage.csv", [
         {k: r.get(k, "") for k in ("system", "field", "bits", "initial_rate", "status", "data_origin",
                                  "statistic", "samples", "affinity", "source")} for r in rows

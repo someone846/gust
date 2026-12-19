@@ -133,11 +133,16 @@ pub enum BaseCode {
     Rs,
     Qa,
     HfcRs,
+    BasefoldQa,
 }
 
 impl BaseCode {
     pub fn is_hfc(self) -> bool {
         matches!(self, Self::Hfc | Self::HfcRs)
+    }
+
+    pub fn has_local_mixing(self) -> bool {
+        self.is_hfc() || self == Self::BasefoldQa
     }
 }
 
@@ -174,6 +179,7 @@ impl CodeConfig {
             1 => BaseCode::Rs,
             2 => BaseCode::Qa,
             3 => BaseCode::HfcRs,
+            4 => BaseCode::BasefoldQa,
             _ => return Err("invalid base code"),
         };
         let expansion = match bytes[1] {
@@ -238,9 +244,10 @@ impl<const C: u64> Params<C> {
         inflation: Option<InflationSchedule>,
     ) -> Result<Self> {
         #[cfg(feature = "m127")]
-        let supported_field = C == M127 && config.base == BaseCode::Hfc;
+        let supported_field =
+            C == M127 && matches!(config.base, BaseCode::Hfc | BaseCode::BasefoldQa);
         #[cfg(not(feature = "m127"))]
-        let supported_field = [P64, GOLD].contains(&C);
+        let supported_field = [P64, GOLD].contains(&C) && config.base != BaseCode::BasefoldQa;
         if !supported_field
             || !(12..=30).contains(&profile.bits)
             || !profile.bits.is_multiple_of(2)
@@ -258,8 +265,10 @@ impl<const C: u64> Params<C> {
             || config.queries[profile.rounds()..].iter().any(|&q| q != 0)
             || (config.expansion == Expansion::DistinctSparse && inflation.is_none())
             || inflation.is_some_and(|schedule| {
-                !matches!(config.expansion, Expansion::Sparse | Expansion::DistinctSparse)
-                    || !schedule.valid(profile.rounds())
+                !matches!(
+                    config.expansion,
+                    Expansion::Sparse | Expansion::DistinctSparse
+                ) || !schedule.valid(profile.rounds())
             })
         {
             return Err("unsupported base code configuration");
@@ -292,7 +301,7 @@ impl<const C: u64> Params<C> {
                 let rt = transpose_bottom(&r);
                 (r.into(), rt)
             }
-            BaseCode::Rs | BaseCode::Qa => (Arc::from([]), Arc::from([])),
+            BaseCode::Rs | BaseCode::Qa | BaseCode::BasefoldQa => (Arc::from([]), Arc::from([])),
         };
         let mut pp = Self {
             profile,

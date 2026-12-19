@@ -356,8 +356,8 @@ pub fn open_rank_one<const C: u64>(
     point: &[E],
     m: &mut Metrics,
 ) -> Result<Opening> {
-    if !pp.config.base.is_hfc() {
-        return Err("rank-one generator-column tracking requires a high-arity foldable code");
+    if !pp.config.base.has_local_mixing() {
+        return Err("rank-one generator-column tracking requires local generator-column mixing");
     }
     open_with_claim_tracking(pp, prover, point, m, true)
 }
@@ -397,8 +397,19 @@ fn open_with_claim_tracking<const C: u64>(
         &[commitment.binding[0], commitment.binding[1], value],
     );
     let t = Instant::now();
-    let mut w = vec![E::ZERO; msg.len()];
-    scan::add_points::<C>(&mut w, &z, &batch);
+    let mut initial = if rank_one && pp.config.base == crate::BaseCode::BasefoldQa {
+        let Message::Base(message) = &msg else {
+            unreachable!()
+        };
+        Some(scan::InitialClaims::new::<C>(message, &z, &batch))
+    } else {
+        None
+    };
+    let mut w = Vec::new();
+    if initial.is_none() {
+        w.resize(msg.len(), E::ZERO);
+        scan::add_points::<C>(&mut w, &z, &batch);
+    }
     m.dense_weight_bytes = w.capacity() * EXT_BYTES;
     m.weight_updates[0] = t.elapsed();
     let mut rounds = Vec::new();
@@ -433,6 +444,9 @@ fn open_with_claim_tracking<const C: u64>(
             if rank_one {
                 let start = Instant::now();
                 rank.contribute::<C>(lanes, &mut s);
+                if let Some(claims) = &initial {
+                    claims.contribute::<C>(&mut s);
+                }
                 m.rank_one[i] += start.elapsed();
             }
 
@@ -448,7 +462,15 @@ fn open_with_claim_tracking<const C: u64>(
             msg = msg.fold::<C>(alpha);
             m.folds[j] = t.elapsed();
             let t = Instant::now();
-            scan::fold_weights::<C>(&mut w, alpha, batch[0]);
+            if w.is_empty() {
+                w.resize(msg.len(), E::ZERO);
+                m.dense_weight_bytes = w.capacity() * EXT_BYTES;
+            } else {
+                scan::fold_weights::<C>(&mut w, alpha, batch[0]);
+            }
+            if let Some(claims) = &mut initial {
+                claims.fold::<C>(alpha, batch[0]);
+            }
             scan::add_points::<C>(&mut w, &fp, &batch[1..]);
             m.weight_updates[j + 1] += t.elapsed();
             if rank_one {
@@ -462,12 +484,22 @@ fn open_with_claim_tracking<const C: u64>(
                     mu,
                     combine::<C>(&w, &(0..msg.len()).map(|j| msg.get(j)).collect::<Vec<_>>())
                         .add::<C>(rank.sum::<C>(lanes))
+                        .add::<C>(
+                            initial
+                                .as_ref()
+                                .map_or(E::ZERO, |claims| claims.value::<C>(&msg))
+                        )
                 );
             }
             scans.push(s);
             alphas.push(alpha);
         }
 
+        if let Some(claims) = initial.take() {
+            let start = Instant::now();
+            claims.materialize::<C>(&mut w);
+            m.weight_updates[pp.profile.folds_through(i)] += start.elapsed();
+        }
         let beta = eq_table::<C>(&alphas);
         let mut next = None;
         let mut switch_points = Vec::new();
@@ -477,7 +509,7 @@ fn open_with_claim_tracking<const C: u64>(
             Switch::Last(y)
         } else {
             let t = Instant::now();
-            let word = if opt.reencode || !pp.config.base.is_hfc() {
+            let word = if opt.reencode || !pp.config.base.has_local_mixing() {
                 let Message::Ext(values) = &msg else {
                     unreachable!()
                 };

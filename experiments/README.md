@@ -1,12 +1,77 @@
 # Gust experimental evaluation
 
+The final evaluation consists of the [main paper section](Gust_Section7_Final.tex), [appendix](Gust_Experimental_Appendix_Final.tex), [security audit](security/README.md), [findings](findings.md), and [coverage ledger](processed/coverage.csv).
+
+| Dataset | Scope |
+| --- | --- |
+| [Performance](processed/main_results.csv) | Half rate at log sizes 20, 24, 26 and 28, plus quarter rate at 28 |
+| [Rate shifting](processed/rate_shifting.csv) | Matched fixed-rate and progressively inflated folds for four Gust codes |
+| [Nonfoldable QA](processed/non_foldable.csv) | Six audited prior runs using independent QA encoders on Goldilocks |
+| [Opening optimization](processed/foldable_ablation.csv) | Dense versus factored, with equality of paired proof bytes checked |
+| [Security](processed/security_comparison.csv) | Per-profile statistical errors and native model differences |
+| [Failure log](processed/failure_log.csv) | Final attempts and archived failures |
+
+## Reproduce the final results
+
+Use the neighboring native checkouts listed in [the environment manifest](configs/final-environment.json). The manifest gives repository base revisions and adapter source fingerprints. Some of the supplied native artifacts use benchmark overlays. Replaying their timings requires the supplied versions of those overlays and the recorded compiler settings. The per-run logs specify the actual executable, arguments, resource limit, seed information and binary SHA256.
+
+```bash
+cargo build --offline --locked --release --bin gust --target-dir experiments/.build/final-gold
+cargo build --offline --locked --release --features m127 --bin gust --target-dir experiments/.build/final-m127
+cargo build --offline --locked --release --manifest-path compare-whir/Cargo.toml
+cargo build --offline --locked --release --manifest-path compare-hyperfold/Cargo.toml \
+  --bin final --target-dir experiments/.build/paper-hyperfold
+RUSTC_BOOTSTRAP=1 cargo build --offline --locked --release \
+  --manifest-path compare-basefold/Cargo.toml --target-dir experiments/.build/basefold
+python3 experiments/scripts/final_parameters.py
+python3 experiments/scripts/final_baseline_parameters.py
+
+bash experiments/scripts/final_gust.sh main
+flock /tmp/gust-cpus-64-95.lock python3 experiments/scripts/paper_baselines.py \
+  --schemes quasar-d3 brakedown basefold-rs basefold-qa --bits 20 24 28 26 \
+  --cpus 64-95 --run-dir experiments/raw/final-native --memory-gib 360 --timeout 1800 \
+  --retry-failed --quasar-parameters experiments/security/final/quasar_parameters.json
+python3 experiments/scripts/final_native_wire.py --schemes whir hyperfold-rs hyperfold-qa basefold-rs
+bash experiments/scripts/final_gust.sh fixed
+bash experiments/scripts/final_gust.sh optimization
+bash experiments/scripts/final_gust.sh appendix
+
+python3 experiments/scripts/final_results.py --strict
+python3 experiments/scripts/final_tables.py
+```
+
+The four native executables launched from neighboring worktrees are located by `paper_baselines.py`. Build the supplied snapshots with these commands before running the native benchmarks. The Quasar helper accepts a replacement executable through `--quasar-bin`.
+
+```bash
+RUSTC_BOOTSTRAP=plonkish_backend RUSTFLAGS='-C target-cpu=native' \
+  cargo build --release --locked --manifest-path ../plonkish_basefold/plonkish/Cargo.toml \
+  -p plonkish_backend --example basefold_gold3_mixed --example basefold_m1272_qa
+RUSTC_BOOTSTRAP=plonkish_backend RUSTFLAGS='-C target-cpu=native' \
+  cargo build --release --locked --manifest-path ../results/shepherding/revision/plonkish/Cargo.toml \
+  -p benchmark --example pcs_compare
+cargo build --release --locked --manifest-path \
+  ../results/shepherding/revision/d3/source/plonkish/Cargo.toml -p qa-gpu-overlay --bin quasar_d3
+```
+
+The last two Python commands rebuild the shipped tables from the committed ledgers and execution logs. This replay runs without the neighboring worktrees.
+
+In published execution receipts, `$WORKSPACE` is the parent directory of the Gust checkout. The LaTeX sections use `booktabs` and `graphicx`.
+
+Gust and WHIR share sample seeds and the Goldilocks point when the base field matches. Native HyperFold uses fixed seeds `[27;32]`, `[28;32]`, and `[42;32]` for the input, point and setup. The native half-rate BaseFold examples use ChaCha8 seed 2025 for the setup and measurement sequence. Quasar uses its native input seed `0x515541534152` and a recorded setup seed. Brakedown uses input seed `[113;32]` and native OS entropy for random setup. The coverage ledger lists missing executions and their status.
+
+Gust Open adds measured serialization to the protocol time for each proof. HyperFold also charges its opening-only state transition. The WHIR framing length is included in its measured wire byte count. Verify excludes disk I/O and setup. WHIR and BaseFold parse the commitment as part of their native transcript. Gust, HyperFold, Brakedown and Quasar receive a fixed commitment. Native half-rate BaseFold and Quasar share setup within their cohort. Their setup time and process RSS are cohort observations. Allocations use Linux first touch under the same CPU pinning. A peak exceeding one node's capacity uses memory beyond that node. Empty metric fields identify measurements unavailable at the corresponding native boundary, including single-thread verification and wire component accounting for some drivers. The raw directory preserves configuration, command, proof-verification receipt and binary hash. Gust instance paths and SHA256 hashes are in their result JSON, and the files can be regenerated with the stored command. The receipt similarly records the omitted WHIR proof hash.
+
+The [prior comparison](pcs-refresh.md), [earlier paper artifact](paper.md), and [BaseFold opening pilot](gust-basefold-qa-m127.md) remain separate. Their CSVs are kept for provenance. Goldilocks QA at 22 and 26 bits has verified legacy pairs. Its 30-bit history contains one accepted inflated run and an incomplete fixed-rate configuration.
+
+## Earlier experiments
+
 This directory contains new runs of the Gust prototype. See the [Phase 0 implementation and machine audit](phase0.md), [findings](findings.md), [security derivations](security/README.md), and [suggested paper structure](evaluation-outline.md).
 
 The [verifier optimization replay](verifier-optimization.md) measures the updated RS and HFC-RS paths on the original proofs.
 
 The [paper experiment artifact](paper.md) contains the final Goldilocks and M127 figures, manuscript sections, paired rate-shifting measurements, and per-stage security reports.
 
-The [PCS comparison refresh](pcs-refresh.md) covers starting rates 1/2 and 1/4 and sizes from \(2^{20}\) to \(2^{30}\). Its [main CSV](processed/main_results.csv), [readable tables](processed/pcs_refresh_tables.md), and [coverage ledger](processed/pcs_refresh_coverage.csv) include the non-RS M127 comparison. The [prior comparison](processed/main_results_prior.csv) remains available with the original ablations.
+The [PCS comparison refresh](pcs-refresh.md) covers starting rates 1/2 and 1/4 and sizes from \(2^{20}\) to \(2^{30}\). Its [main CSV](processed/pcs_refresh_results.csv), [readable tables](processed/pcs_refresh_tables.md), and [coverage ledger](processed/pcs_refresh_coverage.csv) include the non-RS M127 comparison. The [prior comparison](processed/main_results_prior.csv) remains available with the original ablations.
 
 ## Reproduce
 

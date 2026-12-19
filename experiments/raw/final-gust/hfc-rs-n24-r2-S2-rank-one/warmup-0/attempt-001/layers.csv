@@ -1,0 +1,5 @@
+base,expansion,refresh_mode,transform_table_bytes,round,n,k,native_n,L,t,queries,leaf_bytes,path_bytes,protocol_bytes,kernel_or_local_ms,layout_ms,root_ms,root_sparse_worker_ms,root_hash_worker_ms,root_upper_ms,transpose_ms,rank_one_ms
+HfcRs,DistinctSparse,local,0,0,2097152,1048576,2097152,1,0,220,28160,87616,1128,205.933509,0.000000,34.235418,0.000000,0.000000,0.000000,0.000000,0.017430
+HfcRs,DistinctSparse,local,0,1,524288,65536,131072,4,20,79,30336,29504,1048,20.013596,0.000000,51.018753,0.000000,0.000000,0.000000,0.000000,0.716648
+HfcRs,DistinctSparse,local,0,2,131072,4096,8192,16,16,47,18048,15648,1048,4.232065,0.000000,6.637324,0.000000,0.000000,0.000000,0.000000,3.684982
+HfcRs,DistinctSparse,local,0,3,32768,256,512,64,16,33,12672,9312,7112,2.449761,0.000000,1.947988,0.000000,0.000000,0.000000,0.000000,4.390249

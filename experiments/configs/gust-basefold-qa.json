@@ -1,0 +1,67 @@
+[
+  {
+    "id": "basefold-qa-n24-r2-S2",
+    "base": "basefold-qa",
+    "domain": "m127",
+    "log2_n": 24,
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "initial_rate": "1/2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      344,
+      87,
+      48,
+      33
+    ],
+    "modeled_interactive_bits": "105.401380674781484975202094317941389583485778",
+    "meets_100_bits_in_stated_model": true
+  },
+  {
+    "id": "basefold-qa-n28-r2-S2",
+    "base": "basefold-qa",
+    "domain": "m127",
+    "log2_n": 28,
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "initial_rate": "1/2",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      385,
+      90,
+      49,
+      34,
+      26
+    ],
+    "modeled_interactive_bits": "105.854477972289296211913168977117637439433892",
+    "meets_100_bits_in_stated_model": true
+  }
+]
