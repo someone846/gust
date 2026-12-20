@@ -1,0 +1,5 @@
+log2_n,scheme,field,initial_rate,commit_s,open_s,verify_s,proof_kib,commitment_bytes,rss_gib,samples,status,security_scope,succinct,source,reason
+22,Gust[F128]-reference,F2^128,1/2,0.956941,0.130139,1.048161,131072.192,71, 0.600,1,verified,"BLAKE3 codeword binding, direct re-encoding reference",false,raw/f128-reference/gust-reference-n22-n28.csv,proof carries message and fold trace
+24,Gust[F128]-reference,F2^128,1/2,4.180582,0.509673,4.571215,524288.208,71, 2.397,1,verified,"BLAKE3 codeword binding, direct re-encoding reference",false,raw/f128-reference/gust-reference-n22-n28.csv,proof carries message and fold trace
+26,Gust[F128]-reference,F2^128,1/2,18.688780,2.078598,20.294023,2097152.224,71, 9.522,1,verified,"BLAKE3 codeword binding, direct re-encoding reference",false,raw/f128-reference/gust-reference-n22-n28.csv,proof carries message and fold trace
+28,Gust[F128]-reference,F2^128,1/2,82.954131,8.373042,89.157417,8388608.239,71, 38.021,1,verified,"BLAKE3 codeword binding, direct re-encoding reference",false,raw/f128-reference/gust-reference-n22-n28.csv,proof carries message and fold trace

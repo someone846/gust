@@ -54,3 +54,14 @@ The source cohort is under `experiments/raw/pcs-refresh-binius-r2/` and `experim
 ## F128 reference protocol
 
 The source now includes `GustF128Commitment`, `GustF128Opening`, and `GustF128Prover` in `src/binary128/gust_pcs.rs`. This path performs an exact AddRS commitment, canonical serialization, multilinear fold-trace verification, and rejection of altered values, messages, fold states, and commitment roots. Its proof carries the recovered message and recomputes the AddRS codeword, so it is a correctness reference rather than a succinct rate-shifted PCS measurement. The recursive PCS rows above remain unavailable until the existing verifier is migrated to `FieldBackend`.
+
+## Native F128 reference measurements
+
+The exact reference path was run once per size with `RUSTFLAGS='-C target-cpu=native'` on the AMD EPYC host. All four rows verified successfully. These rows are deliberately separate from the succinct PCS comparison because the proof carries the full message and fold trace.
+
+| log2 N | Commit (s) | Open (s) | Verify (s) | Proof KiB | RSS GiB |
+|---:|---:|---:|---:|---:|---:|
+| 22 | 0.957 | 0.130 | 1.048 | 131072.19 | 0.600 |
+| 24 | 4.181 | 0.510 | 4.571 | 524288.21 | 2.397 |
+| 26 | 18.689 | 2.079 | 20.294 | 2097152.22 | 9.522 |
+| 28 | 82.954 | 8.373 | 89.157 | 8388608.24 | 38.021 |

@@ -99,7 +99,7 @@ pub fn commit(
     if message.is_empty()
         || !message.len().is_power_of_two()
         || log_domain < message.len().trailing_zeros() as usize
-        || log_domain > 24
+        || log_domain > 31
     {
         return None;
     }
