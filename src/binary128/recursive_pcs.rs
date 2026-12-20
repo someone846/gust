@@ -27,12 +27,11 @@ fn path(levels: &[Vec<Digest>], mut i: usize) -> Vec<Digest> { let mut p=Vec::wi
 fn check(root: Digest, i: usize, v: F128, siblings: &[Digest]) -> bool { let mut h=leaf(i,v); let mut j=i; for &s in siblings { h=if j&1==0 {node(h,s)} else {node(s,h)}; j>>=1; } h==root }
 fn challenge(root: Digest, round: usize, n: usize) -> Vec<usize> { let mut out=Vec::with_capacity(QUERIES); for q in 0..QUERIES { let mut b=Vec::new(); b.extend_from_slice(&root); b.extend_from_slice(&(round as u64).to_le_bytes()); b.extend_from_slice(&(q as u64).to_le_bytes()); let d=hash(b"GUST-F128-RQUERY",&b); out.push((u64::from_le_bytes(d[..8].try_into().unwrap()) as usize)%n); } out }
 fn generator_columns(code: &super::AdditiveRsCode, message_len: usize, indices: &[usize]) -> Vec<Vec<F128>> {
-    indices.iter().map(|&index| {
-        let mut weights = vec![F128::ZERO; code.domain_size()];
-        weights[index] = F128::ONE;
-        let transposed = code.transpose_parallel(&weights);
-        transposed[..message_len].to_vec()
-    }).collect()
+    let domain = code.domain_size();
+    let mut weights = vec![F128::ZERO; domain * indices.len()];
+    for (lane, &index) in indices.iter().enumerate() { weights[lane * domain + index] = F128::ONE; }
+    code.transpose_interleaved(&mut weights, indices.len());
+    (0..indices.len()).map(|lane| weights[lane * domain..lane * domain + message_len].to_vec()).collect()
 }
 fn mle_eval(mut values: Vec<F128>, point: &[F128]) -> Option<F128> {
     if values.len() != 1usize.checked_shl(point.len() as u32)? { return None; }

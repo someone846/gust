@@ -408,6 +408,30 @@ impl AdditiveRsCode {
         out
     }
 
+    /// Transpose several evaluation weight vectors in one interleaved buffer.
+    /// The layout is `num_ntts` contiguous vectors of length `domain_size`.
+    pub fn transpose_interleaved(&self, data: &mut [F128], num_ntts: usize) {
+        assert!(num_ntts > 0 && data.len() == self.domain_size() * num_ntts);
+        let log_d = self.ntt.log_domain_size();
+        for layer in (0..log_d).rev() {
+            let blocks = 1usize << layer;
+            let half = 1usize << (log_d - layer - 1);
+            for block in 0..blocks {
+                let t = self.ntt.twiddle(layer, block);
+                let start = block << (log_d - layer);
+                for idx0 in start..start + half {
+                    let idx1 = idx0 + half;
+                    for lane in 0..num_ntts {
+                        let a = data[lane * self.domain_size() + idx0];
+                        let b = data[lane * self.domain_size() + idx1];
+                        data[lane * self.domain_size() + idx0] = a + b;
+                        data[lane * self.domain_size() + idx1] = t * a + b + t * b;
+                    }
+                }
+            }
+        }
+    }
+
     /// Exact parent-to-child decomposition used when a local fold matrix is
     /// unavailable. It is linear and preserves the additive-RS semantics.
     pub fn decompose_parent(&self, parent_codeword: &[F128], width: usize) -> Vec<Vec<F128>> {
