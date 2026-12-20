@@ -1,0 +1,15 @@
+//! Binary-field backend for Gust's F_{2^128} experiments.
+//!
+//! The representation is the GHASH polynomial basis used by Flock and
+//! Binius: `lo` stores x^0..x^63 and `hi` stores x^64..x^127, reduced by
+//! x^128 + x^7 + x^2 + x + 1. This module is intentionally separate from the
+//! prime-field protocol backend until the protocol field abstraction is fully
+//! generalized.
+
+pub mod gf2_128;
+pub use gf2_128::{DeferredMulAccumulator, F128, F256Unreduced, dot_deferred, ghash_reduce, mul_by_x};
+
+pub mod additive_ntt;
+pub mod commitment;
+pub use additive_ntt::{AdditiveNttF128, AdditiveRsCode};
+pub use commitment::{BinaryAddRsCommitment, BinaryCommitment, BinaryOpening};

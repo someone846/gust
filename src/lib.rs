@@ -2,6 +2,7 @@ mod base_kernel;
 mod basefold_qa;
 mod code;
 pub mod field;
+pub mod binary128;
 mod history;
 mod merkle;
 mod merkle_batch;

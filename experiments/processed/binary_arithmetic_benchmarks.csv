@@ -1,0 +1,13 @@
+backend,field,operation,log2_n,median_ns,bytes,threads,cpu,status,source
+Gust F128 adapter,F2^128,dot_direct,12,2516330,131072,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench.csv
+Gust F128 adapter,F2^128,dot_deferred,12,2493219,131072,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench.csv
+Gust F128 adapter,F2^128,addrs_encode,12,19525978,65536,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench.csv
+Gust F128 adapter,F2^128,addrs_transpose,12,7883159,65536,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench.csv
+Gust F128 adapter,F2^128,dot_direct,14,10140523,524288,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench.csv
+Gust F128 adapter,F2^128,dot_deferred,14,10085171,524288,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench.csv
+Gust F128 adapter,F2^128,addrs_encode,14,93407118,262144,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench.csv
+Gust F128 adapter,F2^128,addrs_transpose,14,37605901,262144,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench.csv
+Gust F128 adapter,F2^128,dot_direct,16,40144401,2097152,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench.csv
+Gust F128 adapter,F2^128,dot_deferred,16,39872905,2097152,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench.csv
+Gust F128 adapter,F2^128,addrs_encode,16,434188100,1048576,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench.csv
+Gust F128 adapter,F2^128,addrs_transpose,16,176367265,1048576,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench.csv

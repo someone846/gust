@@ -1,0 +1,13 @@
+kind,log_n,median_ns,bytes,backend
+dot_direct,12,2516330,131072,x86_or_portable
+dot_deferred,12,2493219,131072,x86_or_portable
+addrs_encode,12,19525978,65536,scalar_lch
+addrs_transpose,12,7883159,65536,scalar_lch
+dot_direct,14,10140523,524288,x86_or_portable
+dot_deferred,14,10085171,524288,x86_or_portable
+addrs_encode,14,93407118,262144,scalar_lch
+addrs_transpose,14,37605901,262144,scalar_lch
+dot_direct,16,40144401,2097152,x86_or_portable
+dot_deferred,16,39872905,2097152,x86_or_portable
+addrs_encode,16,434188100,1048576,scalar_lch
+addrs_transpose,16,176367265,1048576,scalar_lch
