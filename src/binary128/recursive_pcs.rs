@@ -1,0 +1,61 @@
+//! Query-based recursive F128 multilinear PCS.
+//!
+//! The commitment contains only Merkle roots.  An opening contains one root
+//! per fold and a fixed number of Fiat--Shamir selected local witnesses.  The
+//! verifier never receives or reconstructs the complete message.
+
+use super::F128;
+use blake3::Hasher;
+
+pub type Digest = [u8; 32];
+const QUERIES: usize = 16;
+
+fn hash(tag: &[u8], bytes: &[u8]) -> Digest { let mut h = Hasher::new(); h.update(tag); h.update(bytes); *h.finalize().as_bytes() }
+fn elem(v: F128) -> [u8; 16] { v.to_le_bytes() }
+fn leaf(i: usize, v: F128) -> Digest { let mut b = Vec::with_capacity(24); b.extend_from_slice(&(i as u64).to_le_bytes()); b.extend_from_slice(&elem(v)); hash(b"GUST-F128-RLEAF", &b) }
+fn node(a: Digest, b: Digest) -> Digest { let mut x = [0u8; 64]; x[..32].copy_from_slice(&a); x[32..].copy_from_slice(&b); hash(b"GUST-F128-RNODE", &x) }
+
+fn tree(values: &[F128]) -> (Digest, Vec<Vec<Digest>>) {
+    assert!(!values.is_empty() && values.len().is_power_of_two());
+    let mut level: Vec<_> = values.iter().enumerate().map(|(i, &v)| leaf(i, v)).collect();
+    let mut levels = Vec::new();
+    while level.len() > 1 { levels.push(level.clone()); level = level.chunks_exact(2).map(|p| node(p[0], p[1])).collect(); }
+    (level[0], levels)
+}
+fn path(levels: &[Vec<Digest>], mut i: usize) -> Vec<Digest> { let mut p=Vec::with_capacity(levels.len()); for l in levels { p.push(l[i^1]); i >>= 1; } p }
+fn check(root: Digest, i: usize, v: F128, siblings: &[Digest]) -> bool { let mut h=leaf(i,v); let mut j=i; for &s in siblings { h=if j&1==0 {node(h,s)} else {node(s,h)}; j>>=1; } h==root }
+fn challenge(root: Digest, round: usize, n: usize) -> Vec<usize> { let mut out=Vec::with_capacity(QUERIES); for q in 0..QUERIES { let mut b=Vec::new(); b.extend_from_slice(&root); b.extend_from_slice(&(round as u64).to_le_bytes()); b.extend_from_slice(&(q as u64).to_le_bytes()); let d=hash(b"GUST-F128-RQUERY",&b); out.push((u64::from_le_bytes(d[..8].try_into().unwrap()) as usize)%n); } out }
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Commitment { pub root: Digest, pub log_message: u8 }
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Witness { pub left: F128, pub right: F128, pub left_path: Vec<Digest>, pub right_path: Vec<Digest>, pub child_path: Vec<Digest> }
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Opening { pub value: F128, pub roots: Vec<Digest>, pub witnesses: Vec<Vec<Witness>> }
+
+pub fn commit(message: &[F128]) -> Option<(Commitment, Vec<Vec<F128>>)> {
+    if message.is_empty() || !message.len().is_power_of_two() { return None; }
+    let (root, _) = tree(message);
+    Some((Commitment {root, log_message:message.len().trailing_zeros() as u8}, Vec::new()))
+}
+
+pub fn open(message: &[F128], commitment: &Commitment, point: &[F128]) -> Option<Opening> {
+    if message.len() != 1usize.checked_shl(commitment.log_message as u32)? { return None; }
+    if point.len() != commitment.log_message as usize { return None; }
+    let mut vectors=Vec::new(); vectors.push(message.to_vec()); let mut cur=message.to_vec();
+    while cur.len()>1 { let z=point[vectors.len()-1]; cur=(0..cur.len()/2).map(|i| cur[2*i]+z*(cur[2*i]+cur[2*i+1])).collect(); vectors.push(cur.clone()); }
+    let mut roots=Vec::new(); let mut witnesses=Vec::new();
+    for r in 0..vectors.len()-1 { let (child, child_levels)=tree(&vectors[r+1]); roots.push(child); let (_, levels)=tree(&vectors[r]); let mut ws=Vec::new(); for i in challenge(if r==0 {commitment.root} else {roots[r-1]},r,vectors[r+1].len()) { ws.push(Witness {left:vectors[r][2*i],right:vectors[r][2*i+1],left_path:path(&levels,2*i),right_path:path(&levels,2*i+1),child_path:path(&child_levels,i)}); } witnesses.push(ws); }
+    Some(Opening {value:cur[0], roots, witnesses})
+}
+
+pub fn verify(c: &Commitment, point: &[F128], opening: &Opening) -> bool {
+    if opening.witnesses.len()!=c.log_message as usize || opening.roots.len()!=opening.witnesses.len() { return false; }
+    if point.len() != c.log_message as usize { return false; }
+    let mut parent=c.root;
+    for r in 0..opening.witnesses.len() { let child=opening.roots[r]; let n=1usize << (c.log_message as usize-r-1); let z=point[r]; for (q,w) in opening.witnesses[r].iter().enumerate() { let i=challenge(parent,r,n)[q]; let folded=w.left+z*(w.left+w.right); if !check(parent,2*i,w.left,w.left_path.as_slice()) || !check(parent,2*i+1,w.right,w.right_path.as_slice()) || !check(child,i,folded,w.child_path.as_slice()) { return false; } } parent=child; }
+    leaf(0, opening.value) == parent
+}
+
+#[cfg(test)]
+mod tests { use super::*; #[test] fn recursive_opening_is_succinct_and_tamper_evident() { let m=(0..256).map(|i|F128::new(i as u64,(i*3) as u64)).collect::<Vec<_>>(); let p=(0..8).map(|i|F128::new(i as u64+3,0)).collect::<Vec<_>>(); let (c,_)=commit(&m).unwrap(); let o=open(&m,&c,&p).unwrap(); assert!(o.witnesses.iter().all(|w|w.len()==QUERIES)); assert!(verify(&c,&p,&o)); let mut bad=o.clone(); bad.witnesses[0][0].left.lo^=1; assert!(!verify(&c,&p,&bad)); } }
