@@ -50,3 +50,7 @@ python3 experiments/scripts/build_binary_paper_artifact.py
 ```
 
 The source cohort is under `experiments/raw/pcs-refresh-binius-r2/` and `experiments/raw/pcs-refresh-flock-r2/`. The script reads only accepted rows, emits explicit unavailable records, and records binary revisions and proof hashes in `binary_raw_samples.csv`. The FRI-Binius source revision is `47675e19c86c0fb676f75437073a77af8e337938`. The Flock source revision is `16a0e7a21db1d8d4f905cb9ecb2c593eb6cf7312`.
+
+## F128 reference protocol
+
+The source now includes `GustF128Commitment`, `GustF128Opening`, and `GustF128Prover` in `src/binary128/gust_pcs.rs`. This path performs an exact AddRS commitment, canonical serialization, multilinear fold-trace verification, and rejection of altered values, messages, fold states, and commitment roots. Its proof carries the recovered message and recomputes the AddRS codeword, so it is a correctness reference rather than a succinct rate-shifted PCS measurement. The recursive PCS rows above remain unavailable until the existing verifier is migrated to `FieldBackend`.
