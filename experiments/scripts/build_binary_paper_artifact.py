@@ -175,6 +175,10 @@ def main():
 
     # Compact raw sample ledger and checksums, intentionally excluding proof binaries.
     raw_fields=["scheme","log2_n","sample","status","elapsed_s","rss_kib","binary_sha256","source","proof_sha256","verify_receipt"]
+    proof_manifest = {}
+    manifest_path = ROOT / "raw/binary-pcs/proof-sha256.csv"
+    if manifest_path.exists():
+        proof_manifest = {(r["scheme"], r["log2_n"], r["sample"]): r["proof_sha256"] for r in read(manifest_path)}
     raw=[]
     for n in SIZES:
       for scheme,short in (("FRI-Binius","binius"),("Flock Ligerito","flock")):
@@ -182,7 +186,7 @@ def main():
         for p in sorted(folder.glob("sample-*/result.json")):
           obj=json.loads(p.read_text()); sample=p.parent.name
           proof=p.parent/"proof.bin"
-          raw.append(dict(scheme=scheme,log2_n=n,sample=sample,status=obj.get("status"),elapsed_s=obj.get("elapsed_s"),rss_kib=(p.parent/"rss-kib.txt").read_text().strip() if (p.parent/"rss-kib.txt").exists() else "",binary_sha256=obj.get("binary_sha256"),source=str(p.relative_to(ROOT)),proof_sha256=hashlib.sha256(proof.read_bytes()).hexdigest() if proof.exists() else "",verify_receipt=str((p.parent/"verify.csv").relative_to(ROOT)) if (p.parent/"verify.csv").exists() else ""))
+          raw.append(dict(scheme=scheme,log2_n=n,sample=sample,status=obj.get("status"),elapsed_s=obj.get("elapsed_s"),rss_kib=(p.parent/"rss-kib.txt").read_text().strip() if (p.parent/"rss-kib.txt").exists() else "",binary_sha256=obj.get("binary_sha256"),source=str(p.relative_to(ROOT)),proof_sha256=hashlib.sha256(proof.read_bytes()).hexdigest() if proof.exists() else proof_manifest.get((scheme, str(n), sample), ""),verify_receipt=str((p.parent/"verify.csv").relative_to(ROOT)) if (p.parent/"verify.csv").exists() else ""))
     write("binary_raw_samples.csv",raw_fields,raw)
 
     (ROOT/"configs/binary-pcs-paper.json").write_text(json.dumps({
