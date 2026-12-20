@@ -35,3 +35,5 @@ cargo run --offline --locked --release --bin f128_microbench \
 ```
 
 The F128 reference path also exposes `RateShiftSchedule`, `commit_rate_shifted`, `open_rate_shifted`, and `verify_rate_shifted`. Each stage derives a characteristic-two challenge from the prior AddRS root, folds the message, re-encodes at the next public domain, and binds all stage roots through a chain hash. The verifier recomputes every stage and rejects altered stage roots or folds. This is the differential reference for the future succinct rate-shifting verifier.
+
+With `RUSTFLAGS='-C target-cpu=native'`, the AMD EPYC host activates the copied PCLMULQDQ Karatsuba/Barrett backend. The native differential suite exercises all x86 variants and the deferred wide-product kernels. Native measurements are recorded separately in `raw/f128-backend/microbench-native.csv` and `processed/binary_arithmetic_benchmarks.csv`.

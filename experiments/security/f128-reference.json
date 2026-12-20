@@ -1,0 +1,20 @@
+{
+  "scheme": "Gust[F128]-reference",
+  "field": "F2^128",
+  "security_target_bits": 100,
+  "binding_assumption": "BLAKE3 collision resistance",
+  "binding_hash_bits": 256,
+  "interactive_soundness": "not applicable to direct re-encoding reference path",
+  "rate_shifting": "stage roots are chained and independently recomputed",
+  "setup_failure": "zero for deterministic AddRS construction",
+  "status": "verified_reference_only",
+  "scope": "correctness and tamper rejection, not the succinct recursive PCS ledger",
+  "tests": [
+    "honest Commit/Open/Verify",
+    "wrong evaluation rejection",
+    "message tampering rejection",
+    "fold trace tampering rejection",
+    "stage root tampering rejection",
+    "commitment root tampering rejection"
+  ]
+}
