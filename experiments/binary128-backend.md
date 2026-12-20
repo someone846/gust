@@ -24,7 +24,7 @@ The current measured scalar backend on the experiment host showed deferred dot p
 
 ## Boundary that remains
 
-The recursive Gust transcript still uses the existing prime-field `const C` arithmetic in `src/pcs.rs`, `src/history.rs`, `src/transcript.rs`, and `src/wire.rs`. The F128 module is therefore not yet advertised as a complete Gust[AddRS] PCS. In particular, a full integration still requires a field-typed protocol refactor, characteristic-two sumcheck and transcript audit, F128 rate-shifting security ledger, and end-to-end recursive Commit/Open/Verify measurements. No F128 main PCS result is synthesized from the backend tests.
+The F128 module now includes an exact end-to-end `GustF128Commitment` / `GustF128Opening` reference path with serialization and tampering rejection. Its proof carries the recovered message and the verifier recomputes the AddRS codeword, so it is functionally complete but not yet the succinct recursive rate-shifted PCS. The optimized recursive Gust transcript still uses the existing prime-field `const C` arithmetic in `src/pcs.rs`, `src/history.rs`, `src/transcript.rs`, and `src/wire.rs`. In particular, a full integration still requires a field-typed protocol refactor, characteristic-two sumcheck and transcript audit, F128 rate-shifting security ledger, and end-to-end recursive Commit/Open/Verify measurements. No F128 main PCS result is synthesized from the backend tests.
 
 ## Reproduction
 

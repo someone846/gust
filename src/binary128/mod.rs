@@ -13,7 +13,12 @@ pub use gf2_128::{
 
 pub mod additive_ntt;
 pub mod commitment;
+pub mod gust_pcs;
 pub mod protocol;
 pub use additive_ntt::{AdditiveNttF128, AdditiveRsCode};
 pub use commitment::{BinaryAddRsCommitment, BinaryCommitment, BinaryOpening};
+pub use gust_pcs::{
+    GustF128Commitment, GustF128Opening, GustF128Prover, commit as gust_commit,
+    verify as gust_verify,
+};
 pub use protocol::{BinaryTranscript, Quadratic};
