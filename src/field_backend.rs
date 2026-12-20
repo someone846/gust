@@ -120,16 +120,16 @@ impl FieldBackend for Mersenne127Backend {
         1
     }
     fn add(a: u128, b: u128) -> u128 {
-        crate::field::add::<{ crate::P64 }>(a, b)
+        crate::field::add::<{ crate::field::M127 }>(a, b)
     }
     fn sub(a: u128, b: u128) -> u128 {
-        crate::field::sub::<{ crate::P64 }>(a, b)
+        crate::field::sub::<{ crate::field::M127 }>(a, b)
     }
     fn mul(a: u128, b: u128) -> u128 {
-        crate::field::mul::<{ crate::P64 }>(a, b)
+        crate::field::mul::<{ crate::field::M127 }>(a, b)
     }
     fn inv(a: u128) -> u128 {
-        crate::field::pow::<{ crate::P64 }>(a, (1u128 << 127) - 3)
+        crate::field::pow::<{ crate::field::M127 }>(a, (1u128 << 127) - 3)
     }
     fn from_uniform_bytes(bytes: &[u8; 16]) -> u128 {
         let mut value = u128::from_le_bytes(*bytes);
