@@ -4,7 +4,7 @@
 //! per fold and a fixed number of Fiat--Shamir selected local witnesses.  The
 //! verifier never receives or reconstructs the complete message.
 
-use super::F128;
+use super::{BinaryAddRsCommitment, BinaryCommitment, BinaryOpening, F128};
 use blake3::Hasher;
 
 pub type Digest = [u8; 32];
@@ -27,16 +27,17 @@ fn check(root: Digest, i: usize, v: F128, siblings: &[Digest]) -> bool { let mut
 fn challenge(root: Digest, round: usize, n: usize) -> Vec<usize> { let mut out=Vec::with_capacity(QUERIES); for q in 0..QUERIES { let mut b=Vec::new(); b.extend_from_slice(&root); b.extend_from_slice(&(round as u64).to_le_bytes()); b.extend_from_slice(&(q as u64).to_le_bytes()); let d=hash(b"GUST-F128-RQUERY",&b); out.push((u64::from_le_bytes(d[..8].try_into().unwrap()) as usize)%n); } out }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Commitment { pub root: Digest, pub log_message: u8 }
+pub struct Commitment { pub root: Digest, pub log_message: u8, pub codeword: BinaryCommitment }
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Witness { pub left: F128, pub right: F128, pub left_path: Vec<Digest>, pub right_path: Vec<Digest>, pub child_path: Vec<Digest> }
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Opening { pub value: F128, pub roots: Vec<Digest>, pub witnesses: Vec<Vec<Witness>> }
+pub struct Opening { pub value: F128, pub roots: Vec<Digest>, pub witnesses: Vec<Vec<Witness>>, pub codeword_queries: Vec<BinaryOpening> }
 
 pub fn commit(message: &[F128]) -> Option<(Commitment, Vec<Vec<F128>>)> {
     if message.is_empty() || !message.len().is_power_of_two() { return None; }
     let (root, _) = tree(message);
-    Some((Commitment {root, log_message:message.len().trailing_zeros() as u8}, Vec::new()))
+    let code = BinaryAddRsCommitment::commit(message, message.len().trailing_zeros() as usize + 1);
+    Some((Commitment {root, log_message:message.len().trailing_zeros() as u8, codeword:code.commitment().clone()}, Vec::new()))
 }
 
 pub fn open(message: &[F128], commitment: &Commitment, point: &[F128]) -> Option<Opening> {
@@ -46,12 +47,15 @@ pub fn open(message: &[F128], commitment: &Commitment, point: &[F128]) -> Option
     while cur.len()>1 { let z=point[vectors.len()-1]; cur=(0..cur.len()/2).map(|i| cur[2*i]+z*(cur[2*i]+cur[2*i+1])).collect(); vectors.push(cur.clone()); }
     let mut roots=Vec::new(); let mut witnesses=Vec::new();
     for r in 0..vectors.len()-1 { let (child, child_levels)=tree(&vectors[r+1]); roots.push(child); let (_, levels)=tree(&vectors[r]); let mut ws=Vec::new(); for i in challenge(if r==0 {commitment.root} else {roots[r-1]},r,vectors[r+1].len()) { ws.push(Witness {left:vectors[r][2*i],right:vectors[r][2*i+1],left_path:path(&levels,2*i),right_path:path(&levels,2*i+1),child_path:path(&child_levels,i)}); } witnesses.push(ws); }
-    Some(Opening {value:cur[0], roots, witnesses})
+    let code = BinaryAddRsCommitment::commit(message, commitment.codeword.log_domain_size as usize);
+    let codeword_queries = challenge(commitment.codeword.root, 0, code.evaluations().len()).into_iter().map(|i| code.open(i)).collect();
+    Some(Opening {value:cur[0], roots, witnesses, codeword_queries})
 }
 
 pub fn verify(c: &Commitment, point: &[F128], opening: &Opening) -> bool {
-    if opening.witnesses.len()!=c.log_message as usize || opening.roots.len()!=opening.witnesses.len() { return false; }
+    if opening.witnesses.len()!=c.log_message as usize || opening.roots.len()!=opening.witnesses.len() || opening.codeword_queries.len()!=QUERIES { return false; }
     if point.len() != c.log_message as usize { return false; }
+    if opening.codeword_queries.iter().any(|q| !BinaryAddRsCommitment::verify(&c.codeword, q)) { return false; }
     let mut parent=c.root;
     for r in 0..opening.witnesses.len() { let child=opening.roots[r]; let n=1usize << (c.log_message as usize-r-1); let z=point[r]; for (q,w) in opening.witnesses[r].iter().enumerate() { let i=challenge(parent,r,n)[q]; let folded=w.left+z*(w.left+w.right); if !check(parent,2*i,w.left,w.left_path.as_slice()) || !check(parent,2*i+1,w.right,w.right_path.as_slice()) || !check(child,i,folded,w.child_path.as_slice()) { return false; } } parent=child; }
     leaf(0, opening.value) == parent

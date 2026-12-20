@@ -1,0 +1,27 @@
+{
+  "protocol": "Gust-F128-recursive-query-addrs",
+  "field": "GF(2^128)[x]/(x^128+x^7+x^2+x+1)",
+  "representation": "canonical GHASH polynomial basis, little-endian lo/hi",
+  "queries_per_fold": 16,
+  "proof_of_work_bits": 0,
+  "statement": "single multilinear evaluation",
+  "binding": {
+    "message_merkle_collision": "2^-256 under BLAKE3 collision resistance",
+    "additive_rs_codeword_merkle_collision": "2^-256 under BLAKE3 collision resistance",
+    "codeword_query_failure": "q_codeword * 2^-256"
+  },
+  "interactive_soundness": {
+    "fold_query_failure": "sum_r (1 - q_r / 2^(log_message-r-1))^q_r",
+    "terminal_failure": "2^-128 for an independently sampled terminal challenge",
+    "ood_error": "not instantiated",
+    "beep_error": "not instantiated",
+    "total_bound": "binding + fold_query_failure + terminal_failure"
+  },
+  "rom_security_bits": null,
+  "status": "ledger for the implemented query protocol, not a 100-bit Gust AddRS proof",
+  "notes": [
+    "The Additive RS codeword root is queried and verified with Merkle paths.",
+    "The current implementation does not claim that sparse codeword queries alone prove message/codeword consistency.",
+    "A full Gust AddRS ledger requires the BEEP/OOD/rank-one protocol terms."
+  ]
+}
