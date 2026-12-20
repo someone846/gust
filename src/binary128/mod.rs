@@ -13,5 +13,7 @@ pub use gf2_128::{
 
 pub mod additive_ntt;
 pub mod commitment;
+pub mod protocol;
 pub use additive_ntt::{AdditiveNttF128, AdditiveRsCode};
 pub use commitment::{BinaryAddRsCommitment, BinaryCommitment, BinaryOpening};
+pub use protocol::{BinaryTranscript, Quadratic};
