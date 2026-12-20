@@ -17,6 +17,7 @@ pub mod gust_pcs;
 pub mod protocol;
 pub mod rate_shift;
 pub mod recursive_pcs;
+pub mod linear_sumcheck;
 pub use recursive_pcs::{Commitment as RecursiveCommitment, Opening as RecursiveOpening,
     Witness as RecursiveWitness, commit as recursive_commit, open as recursive_open,
     verify as recursive_verify};
