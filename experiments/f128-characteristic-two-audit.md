@@ -14,3 +14,7 @@ The F128 backend uses characteristic two, so integer embeddings and prime-field 
 ## Remaining protocol work
 
 The legacy Gust transcript, wire format, scan logic, and PCS verifier still have `const C: u64` prime-field parameters and extension-field layouts. A complete F128 integration must parameterize these components over a field trait, replace all prime modulus checks, and route BEEP/sumcheck through the coefficient-based quadratic primitive. Until that refactor is complete, the F128 codeword commitment adapter is the only end-to-end F128 commitment path and the main PCS comparison remains unreported.
+
+## Field abstraction milestone
+
+`src/field_backend.rs` now provides a statically dispatched `FieldBackend` interface with implementations for F128 and the existing Goldilocks/M127 backends. It covers arithmetic, inversion, cardinality metadata and canonical 16-byte conversion. The legacy PCS has not been switched to this interface yet, so this is an adapter boundary rather than a completed protocol refactor.
