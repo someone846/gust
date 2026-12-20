@@ -101,6 +101,32 @@ impl AdditiveNttF128 {
         }
     }
 
+    /// Rayon-parallel forward transform. Blocks at each layer are disjoint, so
+    /// the parallel path is algebraically identical to `forward_transform`.
+    pub fn forward_transform_parallel(&self, data: &mut [F128]) {
+        use rayon::prelude::*;
+        let log_d = data.len().ilog2() as usize;
+        assert_eq!(1usize << log_d, data.len());
+        assert!(log_d <= self.log_domain_size());
+        for layer in 0..log_d {
+            let blocks = 1usize << layer;
+            let block_size = 1usize << (log_d - layer);
+            let half = block_size / 2;
+            data.par_chunks_mut(block_size)
+                .enumerate()
+                .take(blocks)
+                .for_each(|(block, chunk)| {
+                    let t = self.twiddle(layer, block);
+                    for i in 0..half {
+                        let v = chunk[half + i];
+                        let u = chunk[i] + v * t;
+                        chunk[i] = u;
+                        chunk[half + i] = v + u;
+                    }
+                });
+        }
+    }
+
     pub fn forward_transform_interleaved(&self, data: &mut [F128], num_ntts: usize) {
         assert!(num_ntts > 0 && num_ntts.is_power_of_two());
         assert_eq!(data.len() % num_ntts, 0);
@@ -126,6 +152,38 @@ impl AdditiveNttF128 {
                     }
                 }
             }
+        }
+    }
+
+    /// Rayon-parallel interleaved transform over disjoint position blocks.
+    pub fn forward_transform_interleaved_parallel(&self, data: &mut [F128], num_ntts: usize) {
+        use rayon::prelude::*;
+        assert!(num_ntts > 0 && num_ntts.is_power_of_two());
+        assert_eq!(data.len() % num_ntts, 0);
+        let n = data.len() / num_ntts;
+        let log_d = n.ilog2() as usize;
+        assert_eq!(1usize << log_d, n);
+        assert!(log_d <= self.log_domain_size());
+        for layer in 0..log_d {
+            let blocks = 1usize << layer;
+            let half = 1usize << (log_d - layer - 1);
+            let block_stride = (half << 1) * num_ntts;
+            data.par_chunks_mut(block_stride)
+                .enumerate()
+                .take(blocks)
+                .for_each(|(block, chunk)| {
+                    let t = self.twiddle(layer, block);
+                    for row in 0..half {
+                        let top = row * num_ntts;
+                        let bot = top + half * num_ntts;
+                        for lane in 0..num_ntts {
+                            let v = chunk[bot + lane];
+                            let u = chunk[top + lane] + v * t;
+                            chunk[top + lane] = u;
+                            chunk[bot + lane] = v + u;
+                        }
+                    }
+                });
         }
     }
 
@@ -229,6 +287,28 @@ mod tests {
         }
         assert_eq!(interleaved, expected);
     }
+    #[test]
+    fn parallel_transforms_match_scalar() {
+        let ntt = AdditiveNttF128::standard(10);
+        let mut scalar = (0..1024).map(sample).collect::<Vec<_>>();
+        let mut parallel = scalar.clone();
+        ntt.forward_transform(&mut scalar);
+        ntt.forward_transform_parallel(&mut parallel);
+        assert_eq!(scalar, parallel);
+
+        let lanes = 4;
+        let mut scalar_i = (0..1024 * lanes).map(sample).collect::<Vec<_>>();
+        let mut parallel_i = scalar_i.clone();
+        ntt.forward_transform_interleaved(&mut scalar_i, lanes);
+        ntt.forward_transform_interleaved_parallel(&mut parallel_i, lanes);
+        assert_eq!(scalar_i, parallel_i);
+
+        let code = AdditiveRsCode::new(10, 256);
+        let message = (0..256).map(sample).collect::<Vec<_>>();
+        assert_eq!(code.encode(&message), code.encode_parallel(&message));
+        let weights = (0..1024).map(sample).collect::<Vec<_>>();
+        assert_eq!(code.transpose(&weights), code.transpose_parallel(&weights));
+    }
 }
 
 /// Additive RS code in the LCH coefficient basis.
@@ -268,6 +348,15 @@ impl AdditiveRsCode {
         coeffs
     }
 
+    /// Parallel encoder using the same twiddles and layout as `encode`.
+    pub fn encode_parallel(&self, message: &[F128]) -> Vec<F128> {
+        assert_eq!(message.len(), self.message_len);
+        let mut coeffs = vec![F128::ZERO; self.domain_size()];
+        coeffs[..message.len()].copy_from_slice(message);
+        self.ntt.forward_transform_parallel(&mut coeffs);
+        coeffs
+    }
+
     /// Apply the transpose of the additive FFT to an evaluation weight.
     /// This is the verifier-side encoding transpose, with no matrix materialization.
     pub fn transpose(&self, weights: &[F128]) -> Vec<F128> {
@@ -289,6 +378,32 @@ impl AdditiveRsCode {
                     out[idx1] = t * a + b + t * b;
                 }
             }
+        }
+        out
+    }
+
+    /// Parallel transpose of the additive FFT.
+    pub fn transpose_parallel(&self, weights: &[F128]) -> Vec<F128> {
+        use rayon::prelude::*;
+        assert_eq!(weights.len(), self.domain_size());
+        let mut out = weights.to_vec();
+        let log_d = self.ntt.log_domain_size();
+        for layer in (0..log_d).rev() {
+            let blocks = 1usize << layer;
+            let block_size = 1usize << (log_d - layer);
+            let half = block_size / 2;
+            out.par_chunks_mut(block_size)
+                .enumerate()
+                .take(blocks)
+                .for_each(|(block, chunk)| {
+                    let t = self.ntt.twiddle(layer, block);
+                    for i in 0..half {
+                        let a = chunk[i];
+                        let b = chunk[half + i];
+                        chunk[i] = a + b;
+                        chunk[half + i] = t * a + b + t * b;
+                    }
+                });
         }
         out
     }

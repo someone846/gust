@@ -68,6 +68,8 @@ fn main() {
         let message = (0..message_len).map(sample).collect::<Vec<_>>();
         let mut encode_times = Vec::new();
         let mut transpose_times = Vec::new();
+        let mut encode_parallel_times = Vec::new();
+        let mut transpose_parallel_times = Vec::new();
         for _ in 0..3 {
             let start = Instant::now();
             let evals = code.encode(&message);
@@ -77,6 +79,12 @@ fn main() {
             let weights = (0..n).map(|i| sample(i + 123)).collect::<Vec<_>>();
             std::hint::black_box(code.transpose(&weights));
             transpose_times.push(start.elapsed().as_nanos());
+            let start = Instant::now();
+            std::hint::black_box(code.encode_parallel(&message));
+            encode_parallel_times.push(start.elapsed().as_nanos());
+            let start = Instant::now();
+            std::hint::black_box(code.transpose_parallel(&weights));
+            transpose_parallel_times.push(start.elapsed().as_nanos());
         }
         println!(
             "addrs_encode,{log_n},{},{},{backend}",
@@ -86,6 +94,16 @@ fn main() {
         println!(
             "addrs_transpose,{log_n},{},{},{backend}",
             median(transpose_times),
+            n * 16
+        );
+        println!(
+            "addrs_encode_parallel,{log_n},{},{},{backend}",
+            median(encode_parallel_times),
+            n * 16
+        );
+        println!(
+            "addrs_transpose_parallel,{log_n},{},{},{backend}",
+            median(transpose_parallel_times),
             n * 16
         );
     }
