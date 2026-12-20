@@ -1,6 +1,6 @@
 # F128 binary-field PCS artifact
 
-This directory is an audit of the accepted F128 runs already present in the checkout. It does not manufacture a Gust result. The requested Gust AddRS implementation over \(F_{2^{128}}\) is absent from this checkout, so all four Gust rows and both rate-shifting rows are recorded as `unsupported`. The FRI-Binius and Flock rows are native-driver performance measurements and were verified by their own drivers.
+This directory is an audit of the accepted F128 runs already present in the checkout. It does not manufacture a Gust result. The Gust source now contains an isolated F128 arithmetic and Additive-RS backend, including a verified codeword commitment adapter. The recursive Gust PCS transcript is still not enabled over F_{2^{128}}, so all four Gust main rows and both rate-shifting rows remain `unsupported` in the performance table. The FRI-Binius and Flock rows are native-driver performance measurements and were verified by their own drivers.
 
 ## Scope
 
@@ -33,7 +33,7 @@ The values below are directly derived from `processed/pcs_refresh_results.csv`. 
 
 ## Rate shifting and attribution
 
-`binary_rate_shifting.csv` contains the requested fixed-rate → progressive rate-shifting cells. They are unavailable because Gust F128 AddRS is not implemented. The four breakdown CSVs preserve the aggregate baseline Commit/Open/Verify and commitment/opening byte observations where the native drivers expose them. Fine-grained phase and component cells are explicitly `unavailable`, since the accepted F128 drivers do not export those counters. Consequently this artifact makes no claim about whether Gust's hypothetical F128 advantage would come from Commit, Open, memory, or rate shifting.
+`binary_rate_shifting.csv` contains the requested fixed-rate → progressive rate-shifting cells. They remain unavailable because the recursive Gust F128 transcript and its security ledger are not yet enabled. The new backend microbenchmark is in `processed/binary_arithmetic_benchmarks.csv`; it is a backend measurement and is not substituted for PCS timings. The four breakdown CSVs preserve the aggregate baseline Commit/Open/Verify and commitment/opening byte observations where the native drivers expose them.
 
 ## Historical FRI-Binius size discrepancy
 
