@@ -213,8 +213,9 @@ impl GustF128Opening {
         if bytes.len() < 5 + 8 + 16 || &bytes[..5] != b"GO128" {
             return None;
         }
-        let n = u64::from_le_bytes(bytes[5..13].try_into().ok()?) as usize;
-        if n == 0 {
+        let n64 = u64::from_le_bytes(bytes[5..13].try_into().ok()?);
+        let n = usize::try_from(n64).ok()?;
+        if n == 0 || n.checked_mul(16)?.checked_add(29)? > bytes.len() {
             return None;
         }
         let value = F128::from_le_bytes(bytes[13..29].try_into().ok()?);
@@ -232,16 +233,26 @@ impl GustF128Opening {
         if cursor + 8 > bytes.len() {
             return None;
         }
-        let rounds = u64::from_le_bytes(bytes[cursor..cursor + 8].try_into().ok()?) as usize;
+        let rounds = usize::try_from(u64::from_le_bytes(
+            bytes[cursor..cursor + 8].try_into().ok()?,
+        ))
+        .ok()?;
+        if rounds > (bytes.len() - cursor - 8) / 8 {
+            return None;
+        }
         cursor += 8;
         let mut folds = Vec::with_capacity(rounds);
         for _ in 0..rounds {
             if cursor + 8 > bytes.len() {
                 return None;
             }
-            let len = u64::from_le_bytes(bytes[cursor..cursor + 8].try_into().ok()?) as usize;
+            let len = usize::try_from(u64::from_le_bytes(
+                bytes[cursor..cursor + 8].try_into().ok()?,
+            ))
+            .ok()?;
             cursor += 8;
-            if cursor + 16 * len > bytes.len() {
+            let payload = len.checked_mul(16)?;
+            if payload > bytes.len() - cursor {
                 return None;
             }
             let mut fold = Vec::with_capacity(len);
@@ -303,5 +314,19 @@ mod tests {
         let mut bad_commitment = commitment.clone();
         bad_commitment.root[0] ^= 1;
         assert!(!verify(&bad_commitment, &point, &opening));
+    }
+
+    #[test]
+    fn malformed_opening_lengths_are_rejected_without_panicking() {
+        let mut header = b"GO128".to_vec();
+        header.extend_from_slice(&u64::MAX.to_le_bytes());
+        header.extend_from_slice(&[0u8; 16]);
+        assert!(GustF128Opening::from_bytes(&header).is_none());
+
+        let mut rounds = b"GO128".to_vec();
+        rounds.extend_from_slice(&1u64.to_le_bytes());
+        rounds.extend_from_slice(&[0u8; 16]);
+        rounds.extend_from_slice(&u64::MAX.to_le_bytes());
+        assert!(GustF128Opening::from_bytes(&rounds).is_none());
     }
 }

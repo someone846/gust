@@ -80,7 +80,12 @@ def sampled_instance(args, config, cpus, key, out):
         "--verify-reps", args.verify_reps, "--out", out,
     ]
     if "expansion" in config:
-        command.extend(("--expansion", config["expansion"]))
+        # Security/configuration reports use the descriptive name
+        # `distinct-sparse`, while the release CLI accepts `sparse`.
+        expansion = {"distinct-sparse": "sparse"}.get(
+            config["expansion"], config["expansion"]
+        )
+        command.extend(("--expansion", expansion))
     if args.reencode:
         command.append("--reencode")
     if args.rank_one:
