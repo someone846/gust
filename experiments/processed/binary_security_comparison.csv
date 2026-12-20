@@ -1,0 +1,13 @@
+scheme,field,log2_n,initial_rate,security_model,target_bits,achieved_bits,setup_failure,interactive_error,grinding_bits,equal_security_comparable,status,source,reason
+Gust[AddRS],F2^128,22,1/2,unavailable,100,,,,0,false,unsupported,,no verified F128 implementation
+FRI-Binius,F2^128,22,1/2,"native FRI query-security target 100, no full PCS or ROM certificate evaluated",100,,,,0,false,verified_performance_only,raw/pcs-refresh-binius-r2/binius-n22,native soundness scope does not certify complete PCS single-opening error
+Flock Ligerito,F2^128,22,1/2,native F128 Ligerito level bounds with both kinds of grinding zero; no full PCS union,100,,,,0,false,verified_performance_only,raw/pcs-refresh-flock-r2/flock-n22,native soundness scope does not certify complete PCS single-opening error
+Gust[AddRS],F2^128,24,1/2,unavailable,100,,,,0,false,unsupported,,no verified F128 implementation
+FRI-Binius,F2^128,24,1/2,"native FRI query-security target 100, no full PCS or ROM certificate evaluated",100,,,,0,false,verified_performance_only,raw/pcs-refresh-binius-r2/binius-n24,native soundness scope does not certify complete PCS single-opening error
+Flock Ligerito,F2^128,24,1/2,native F128 Ligerito level bounds with both kinds of grinding zero; no full PCS union,100,,,,0,false,verified_performance_only,raw/pcs-refresh-flock-r2/flock-n24,native soundness scope does not certify complete PCS single-opening error
+Gust[AddRS],F2^128,26,1/2,unavailable,100,,,,0,false,unsupported,,no verified F128 implementation
+FRI-Binius,F2^128,26,1/2,"native FRI query-security target 100, no full PCS or ROM certificate evaluated",100,,,,0,false,verified_performance_only,raw/pcs-refresh-binius-r2/binius-n26,native soundness scope does not certify complete PCS single-opening error
+Flock Ligerito,F2^128,26,1/2,native F128 Ligerito level bounds with both kinds of grinding zero; no full PCS union,100,,,,0,false,verified_performance_only,raw/pcs-refresh-flock-r2/flock-n26,native soundness scope does not certify complete PCS single-opening error
+Gust[AddRS],F2^128,28,1/2,unavailable,100,,,,0,false,unsupported,,no verified F128 implementation
+FRI-Binius,F2^128,28,1/2,"native FRI query-security target 100, no full PCS or ROM certificate evaluated",100,,,,0,false,verified_performance_only,raw/pcs-refresh-binius-r2/binius-n28,native soundness scope does not certify complete PCS single-opening error
+Flock Ligerito,F2^128,28,1/2,native F128 Ligerito level bounds with both kinds of grinding zero; no full PCS union,100,,,,0,false,verified_performance_only,raw/pcs-refresh-flock-r2/flock-n28,native soundness scope does not certify complete PCS single-opening error

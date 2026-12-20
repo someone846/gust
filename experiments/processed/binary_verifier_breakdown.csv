@@ -1,0 +1,53 @@
+log2_n,scheme,phase,time_ms,status,source,reason
+24,Gust[AddRS],Verify 1-core,,unavailable,,native driver exposes no pinned 1-core verification
+24,Gust[AddRS],Transcript parsing,,unavailable,,driver does not export this phase
+24,Gust[AddRS],Merkle verification,,unavailable,,driver does not export this phase
+24,Gust[AddRS],folded oracle evaluation,,unavailable,,driver does not export this phase
+24,Gust[AddRS],generator-column evaluation,,unavailable,,driver does not export this phase
+24,Gust[AddRS],sparse parity-column reconstruction,,unavailable,,driver does not export this phase
+24,Gust[AddRS],claim evaluation,,unavailable,,driver does not export this phase
+24,Gust[AddRS],terminal encoding and checks,,unavailable,,driver does not export this phase
+24,FRI-Binius,Verify 32-core native,8.406755,measured,raw/pcs-refresh-binius-r2/binius-n24,native transcript verification
+24,FRI-Binius,Verify 1-core,,unavailable,,native driver exposes no pinned 1-core verification
+24,FRI-Binius,Transcript parsing,,unavailable,,driver does not export this phase
+24,FRI-Binius,Merkle verification,,unavailable,,driver does not export this phase
+24,FRI-Binius,folded oracle evaluation,,unavailable,,driver does not export this phase
+24,FRI-Binius,generator-column evaluation,,unavailable,,driver does not export this phase
+24,FRI-Binius,sparse parity-column reconstruction,,unavailable,,driver does not export this phase
+24,FRI-Binius,claim evaluation,,unavailable,,driver does not export this phase
+24,FRI-Binius,terminal encoding and checks,,unavailable,,driver does not export this phase
+24,Flock Ligerito,Verify 32-core native,2.216904,measured,raw/pcs-refresh-flock-r2/flock-n24,"decoded object, separate parsed timings"
+24,Flock Ligerito,Verify 1-core,,unavailable,,native driver exposes no pinned 1-core verification
+24,Flock Ligerito,Transcript parsing,,unavailable,,driver does not export this phase
+24,Flock Ligerito,Merkle verification,,unavailable,,driver does not export this phase
+24,Flock Ligerito,folded oracle evaluation,,unavailable,,driver does not export this phase
+24,Flock Ligerito,generator-column evaluation,,unavailable,,driver does not export this phase
+24,Flock Ligerito,sparse parity-column reconstruction,,unavailable,,driver does not export this phase
+24,Flock Ligerito,claim evaluation,,unavailable,,driver does not export this phase
+24,Flock Ligerito,terminal encoding and checks,,unavailable,,driver does not export this phase
+28,Gust[AddRS],Verify 1-core,,unavailable,,native driver exposes no pinned 1-core verification
+28,Gust[AddRS],Transcript parsing,,unavailable,,driver does not export this phase
+28,Gust[AddRS],Merkle verification,,unavailable,,driver does not export this phase
+28,Gust[AddRS],folded oracle evaluation,,unavailable,,driver does not export this phase
+28,Gust[AddRS],generator-column evaluation,,unavailable,,driver does not export this phase
+28,Gust[AddRS],sparse parity-column reconstruction,,unavailable,,driver does not export this phase
+28,Gust[AddRS],claim evaluation,,unavailable,,driver does not export this phase
+28,Gust[AddRS],terminal encoding and checks,,unavailable,,driver does not export this phase
+28,FRI-Binius,Verify 32-core native,11.207583,measured,raw/pcs-refresh-binius-r2/binius-n28,native transcript verification
+28,FRI-Binius,Verify 1-core,,unavailable,,native driver exposes no pinned 1-core verification
+28,FRI-Binius,Transcript parsing,,unavailable,,driver does not export this phase
+28,FRI-Binius,Merkle verification,,unavailable,,driver does not export this phase
+28,FRI-Binius,folded oracle evaluation,,unavailable,,driver does not export this phase
+28,FRI-Binius,generator-column evaluation,,unavailable,,driver does not export this phase
+28,FRI-Binius,sparse parity-column reconstruction,,unavailable,,driver does not export this phase
+28,FRI-Binius,claim evaluation,,unavailable,,driver does not export this phase
+28,FRI-Binius,terminal encoding and checks,,unavailable,,driver does not export this phase
+28,Flock Ligerito,Verify 32-core native,3.428754,measured,raw/pcs-refresh-flock-r2/flock-n28,"decoded object, separate parsed timings"
+28,Flock Ligerito,Verify 1-core,,unavailable,,native driver exposes no pinned 1-core verification
+28,Flock Ligerito,Transcript parsing,,unavailable,,driver does not export this phase
+28,Flock Ligerito,Merkle verification,,unavailable,,driver does not export this phase
+28,Flock Ligerito,folded oracle evaluation,,unavailable,,driver does not export this phase
+28,Flock Ligerito,generator-column evaluation,,unavailable,,driver does not export this phase
+28,Flock Ligerito,sparse parity-column reconstruction,,unavailable,,driver does not export this phase
+28,Flock Ligerito,claim evaluation,,unavailable,,driver does not export this phase
+28,Flock Ligerito,terminal encoding and checks,,unavailable,,driver does not export this phase

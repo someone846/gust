@@ -1,0 +1,22 @@
+{
+  "field": "F2^128",
+  "message_elements": "2^22,2^24,2^26,2^28",
+  "initial_rate": "1/2",
+  "target_bits": 100,
+  "grinding_bits": 0,
+  "prover_threads": 32,
+  "verifier_threads": [
+    1,
+    32
+  ],
+  "warmup": 1,
+  "formal_samples": 3,
+  "input_and_point_seed": "recorded in native result receipts",
+  "accepted_schemes": [
+    "Gust[AddRS]",
+    "FRI-Binius",
+    "Flock Ligerito"
+  ],
+  "equal_security_comparable": false,
+  "note": "Only baseline performance rows are populated. Gust F128 and 1-core baseline verification are explicit unavailable entries."
+}

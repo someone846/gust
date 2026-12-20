@@ -1,0 +1,69 @@
+log2_n,scheme,phase,time_ms,status,source,reason
+24,Gust[AddRS],initial AddRS encoding,,unavailable,,driver does not export this phase
+24,Gust[AddRS],commitment Merkle tree,,unavailable,,driver does not export this phase
+24,Gust[AddRS],base-code refresh / local decomposition,,unavailable,,driver does not export this phase
+24,Gust[AddRS],sparse parity generation,,unavailable,,driver does not export this phase
+24,Gust[AddRS],BEEP / sumcheck,,unavailable,,driver does not export this phase
+24,Gust[AddRS],claim-weight initialization and updates,,unavailable,,driver does not export this phase
+24,Gust[AddRS],rank-one tracking / transpose,,unavailable,,driver does not export this phase
+24,Gust[AddRS],opening Merkle trees,,unavailable,,driver does not export this phase
+24,Gust[AddRS],Merkle authentication proof generation,,unavailable,,driver does not export this phase
+24,Gust[AddRS],proof serialization,,unavailable,,driver does not export this phase
+24,FRI-Binius,Commit,2307.81869,measured,raw/pcs-refresh-binius-r2/binius-n24,native aggregate
+24,FRI-Binius,Open,3793.6459,measured,raw/pcs-refresh-binius-r2/binius-n24,native aggregate
+24,FRI-Binius,initial AddRS encoding,,unavailable,,driver does not export this phase
+24,FRI-Binius,commitment Merkle tree,,unavailable,,driver does not export this phase
+24,FRI-Binius,base-code refresh / local decomposition,,unavailable,,driver does not export this phase
+24,FRI-Binius,sparse parity generation,,unavailable,,driver does not export this phase
+24,FRI-Binius,BEEP / sumcheck,,unavailable,,driver does not export this phase
+24,FRI-Binius,claim-weight initialization and updates,,unavailable,,driver does not export this phase
+24,FRI-Binius,rank-one tracking / transpose,,unavailable,,driver does not export this phase
+24,FRI-Binius,opening Merkle trees,,unavailable,,driver does not export this phase
+24,FRI-Binius,Merkle authentication proof generation,,unavailable,,driver does not export this phase
+24,FRI-Binius,proof serialization,,unavailable,,driver does not export this phase
+24,Flock Ligerito,Commit,156.197526,measured,raw/pcs-refresh-flock-r2/flock-n24,native aggregate
+24,Flock Ligerito,Open,89.265051,measured,raw/pcs-refresh-flock-r2/flock-n24,native aggregate
+24,Flock Ligerito,initial AddRS encoding,,unavailable,,driver does not export this phase
+24,Flock Ligerito,commitment Merkle tree,,unavailable,,driver does not export this phase
+24,Flock Ligerito,base-code refresh / local decomposition,,unavailable,,driver does not export this phase
+24,Flock Ligerito,sparse parity generation,,unavailable,,driver does not export this phase
+24,Flock Ligerito,BEEP / sumcheck,,unavailable,,driver does not export this phase
+24,Flock Ligerito,claim-weight initialization and updates,,unavailable,,driver does not export this phase
+24,Flock Ligerito,rank-one tracking / transpose,,unavailable,,driver does not export this phase
+24,Flock Ligerito,opening Merkle trees,,unavailable,,driver does not export this phase
+24,Flock Ligerito,Merkle authentication proof generation,,unavailable,,driver does not export this phase
+24,Flock Ligerito,proof serialization,,unavailable,,driver does not export this phase
+28,Gust[AddRS],initial AddRS encoding,,unavailable,,driver does not export this phase
+28,Gust[AddRS],commitment Merkle tree,,unavailable,,driver does not export this phase
+28,Gust[AddRS],base-code refresh / local decomposition,,unavailable,,driver does not export this phase
+28,Gust[AddRS],sparse parity generation,,unavailable,,driver does not export this phase
+28,Gust[AddRS],BEEP / sumcheck,,unavailable,,driver does not export this phase
+28,Gust[AddRS],claim-weight initialization and updates,,unavailable,,driver does not export this phase
+28,Gust[AddRS],rank-one tracking / transpose,,unavailable,,driver does not export this phase
+28,Gust[AddRS],opening Merkle trees,,unavailable,,driver does not export this phase
+28,Gust[AddRS],Merkle authentication proof generation,,unavailable,,driver does not export this phase
+28,Gust[AddRS],proof serialization,,unavailable,,driver does not export this phase
+28,FRI-Binius,Commit,51976.9594,measured,raw/pcs-refresh-binius-r2/binius-n28,native aggregate
+28,FRI-Binius,Open,59958.6143,measured,raw/pcs-refresh-binius-r2/binius-n28,native aggregate
+28,FRI-Binius,initial AddRS encoding,,unavailable,,driver does not export this phase
+28,FRI-Binius,commitment Merkle tree,,unavailable,,driver does not export this phase
+28,FRI-Binius,base-code refresh / local decomposition,,unavailable,,driver does not export this phase
+28,FRI-Binius,sparse parity generation,,unavailable,,driver does not export this phase
+28,FRI-Binius,BEEP / sumcheck,,unavailable,,driver does not export this phase
+28,FRI-Binius,claim-weight initialization and updates,,unavailable,,driver does not export this phase
+28,FRI-Binius,rank-one tracking / transpose,,unavailable,,driver does not export this phase
+28,FRI-Binius,opening Merkle trees,,unavailable,,driver does not export this phase
+28,FRI-Binius,Merkle authentication proof generation,,unavailable,,driver does not export this phase
+28,FRI-Binius,proof serialization,,unavailable,,driver does not export this phase
+28,Flock Ligerito,Commit,2442.98351,measured,raw/pcs-refresh-flock-r2/flock-n28,native aggregate
+28,Flock Ligerito,Open,1300.50159,measured,raw/pcs-refresh-flock-r2/flock-n28,native aggregate
+28,Flock Ligerito,initial AddRS encoding,,unavailable,,driver does not export this phase
+28,Flock Ligerito,commitment Merkle tree,,unavailable,,driver does not export this phase
+28,Flock Ligerito,base-code refresh / local decomposition,,unavailable,,driver does not export this phase
+28,Flock Ligerito,sparse parity generation,,unavailable,,driver does not export this phase
+28,Flock Ligerito,BEEP / sumcheck,,unavailable,,driver does not export this phase
+28,Flock Ligerito,claim-weight initialization and updates,,unavailable,,driver does not export this phase
+28,Flock Ligerito,rank-one tracking / transpose,,unavailable,,driver does not export this phase
+28,Flock Ligerito,opening Merkle trees,,unavailable,,driver does not export this phase
+28,Flock Ligerito,Merkle authentication proof generation,,unavailable,,driver does not export this phase
+28,Flock Ligerito,proof serialization,,unavailable,,driver does not export this phase

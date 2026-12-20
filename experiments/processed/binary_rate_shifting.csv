@@ -1,0 +1,9 @@
+log2_n,scheme,comparison,field,initial_rate,target_bits,security_model,queries,open_s,verify_1_core_ms,verify_32_core_ms,proof_kib,commit_s,commitment_bytes,status,equal_security_comparable,source,reason
+22,Gust[AddRS],fixed_rate,F2^128,1/2,100,unavailable,,,,,,,,unsupported,false,,F128 AddRS implementation and verified opening are absent
+22,Gust[AddRS],rate_shifting,F2^128,1/2,100,unavailable,,,,,,,,unsupported,false,,F128 AddRS implementation and verified opening are absent
+24,Gust[AddRS],fixed_rate,F2^128,1/2,100,unavailable,,,,,,,,unsupported,false,,F128 AddRS implementation and verified opening are absent
+24,Gust[AddRS],rate_shifting,F2^128,1/2,100,unavailable,,,,,,,,unsupported,false,,F128 AddRS implementation and verified opening are absent
+26,Gust[AddRS],fixed_rate,F2^128,1/2,100,unavailable,,,,,,,,unsupported,false,,F128 AddRS implementation and verified opening are absent
+26,Gust[AddRS],rate_shifting,F2^128,1/2,100,unavailable,,,,,,,,unsupported,false,,F128 AddRS implementation and verified opening are absent
+28,Gust[AddRS],fixed_rate,F2^128,1/2,100,unavailable,,,,,,,,unsupported,false,,F128 AddRS implementation and verified opening are absent
+28,Gust[AddRS],rate_shifting,F2^128,1/2,100,unavailable,,,,,,,,unsupported,false,,F128 AddRS implementation and verified opening are absent

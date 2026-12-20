@@ -1,0 +1,21 @@
+scheme,field,initial_rate,log2_n,status,samples,verified,equal_security_comparable,source,reason
+Gust[AddRS],F2^128,1/2,22,unsupported,0,false,false,,Gust F128 AddRS is not implemented
+FRI-Binius,F2^128,1/2,22,verified,3,true,false,raw/pcs-refresh-binius-r2/binius-n22,native sample verified
+Flock Ligerito,F2^128,1/2,22,verified,3,true,false,raw/pcs-refresh-flock-r2/flock-n22,native sample verified
+Blaze,F2^128,1/2,22,not_included,0,false,false,,audited source supports a different input/PCS shape and no compatible F128 benchmark was found
+Binary BaseFold / Plonky3,F2^128,1/2,22,not_included,0,false,false,,no verified driver for the requested F128 multilinear opening
+Gust[AddRS],F2^128,1/2,24,unsupported,0,false,false,,Gust F128 AddRS is not implemented
+FRI-Binius,F2^128,1/2,24,verified,3,true,false,raw/pcs-refresh-binius-r2/binius-n24,native sample verified
+Flock Ligerito,F2^128,1/2,24,verified,3,true,false,raw/pcs-refresh-flock-r2/flock-n24,native sample verified
+Blaze,F2^128,1/2,24,not_included,0,false,false,,audited source supports a different input/PCS shape and no compatible F128 benchmark was found
+Binary BaseFold / Plonky3,F2^128,1/2,24,not_included,0,false,false,,no verified driver for the requested F128 multilinear opening
+Gust[AddRS],F2^128,1/2,26,unsupported,0,false,false,,Gust F128 AddRS is not implemented
+FRI-Binius,F2^128,1/2,26,verified,3,true,false,raw/pcs-refresh-binius-r2/binius-n26,native sample verified
+Flock Ligerito,F2^128,1/2,26,verified,3,true,false,raw/pcs-refresh-flock-r2/flock-n26,native sample verified
+Blaze,F2^128,1/2,26,not_included,0,false,false,,audited source supports a different input/PCS shape and no compatible F128 benchmark was found
+Binary BaseFold / Plonky3,F2^128,1/2,26,not_included,0,false,false,,no verified driver for the requested F128 multilinear opening
+Gust[AddRS],F2^128,1/2,28,unsupported,0,false,false,,Gust F128 AddRS is not implemented
+FRI-Binius,F2^128,1/2,28,verified,3,true,false,raw/pcs-refresh-binius-r2/binius-n28,native sample verified
+Flock Ligerito,F2^128,1/2,28,verified,3,true,false,raw/pcs-refresh-flock-r2/flock-n28,native sample verified
+Blaze,F2^128,1/2,28,not_included,0,false,false,,audited source supports a different input/PCS shape and no compatible F128 benchmark was found
+Binary BaseFold / Plonky3,F2^128,1/2,28,not_included,0,false,false,,no verified driver for the requested F128 multilinear opening

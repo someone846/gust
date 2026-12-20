@@ -1,0 +1,51 @@
+log2_n,scheme,component,bytes,status,source,reason
+24,Gust[AddRS],Oracle roots,,unavailable,,native output does not expose a verified component byte ledger
+24,Gust[AddRS],Field elements transmitted by queries,,unavailable,,native output does not expose a verified component byte ledger
+24,Gust[AddRS],Merkle authentication hashes,,unavailable,,native output does not expose a verified component byte ledger
+24,Gust[AddRS],Sumcheck messages,,unavailable,,native output does not expose a verified component byte ledger
+24,Gust[AddRS],OOD evaluations,,unavailable,,native output does not expose a verified component byte ledger
+24,Gust[AddRS],Terminal message,,unavailable,,native output does not expose a verified component byte ledger
+24,Gust[AddRS],Other serialization overhead,,unavailable,,native output does not expose a verified component byte ledger
+24,FRI-Binius,Commitment,32,measured,raw/pcs-refresh-binius-r2/binius-n24,
+24,FRI-Binius,Opening proof,504608,measured,raw/pcs-refresh-binius-r2/binius-n24,
+24,FRI-Binius,Oracle roots,,unavailable,,native output does not expose a verified component byte ledger
+24,FRI-Binius,Field elements transmitted by queries,,unavailable,,native output does not expose a verified component byte ledger
+24,FRI-Binius,Merkle authentication hashes,,unavailable,,native output does not expose a verified component byte ledger
+24,FRI-Binius,Sumcheck messages,,unavailable,,native output does not expose a verified component byte ledger
+24,FRI-Binius,OOD evaluations,,unavailable,,native output does not expose a verified component byte ledger
+24,FRI-Binius,Terminal message,,unavailable,,native output does not expose a verified component byte ledger
+24,FRI-Binius,Other serialization overhead,,unavailable,,native output does not expose a verified component byte ledger
+24,Flock Ligerito,Commitment,64,measured,raw/pcs-refresh-flock-r2/flock-n24,
+24,Flock Ligerito,Opening proof,611400,measured,raw/pcs-refresh-flock-r2/flock-n24,
+24,Flock Ligerito,Oracle roots,,unavailable,,native output does not expose a verified component byte ledger
+24,Flock Ligerito,Field elements transmitted by queries,,unavailable,,native output does not expose a verified component byte ledger
+24,Flock Ligerito,Merkle authentication hashes,,unavailable,,native output does not expose a verified component byte ledger
+24,Flock Ligerito,Sumcheck messages,,unavailable,,native output does not expose a verified component byte ledger
+24,Flock Ligerito,OOD evaluations,,unavailable,,native output does not expose a verified component byte ledger
+24,Flock Ligerito,Terminal message,,unavailable,,native output does not expose a verified component byte ledger
+24,Flock Ligerito,Other serialization overhead,,unavailable,,native output does not expose a verified component byte ledger
+28,Gust[AddRS],Oracle roots,,unavailable,,native output does not expose a verified component byte ledger
+28,Gust[AddRS],Field elements transmitted by queries,,unavailable,,native output does not expose a verified component byte ledger
+28,Gust[AddRS],Merkle authentication hashes,,unavailable,,native output does not expose a verified component byte ledger
+28,Gust[AddRS],Sumcheck messages,,unavailable,,native output does not expose a verified component byte ledger
+28,Gust[AddRS],OOD evaluations,,unavailable,,native output does not expose a verified component byte ledger
+28,Gust[AddRS],Terminal message,,unavailable,,native output does not expose a verified component byte ledger
+28,Gust[AddRS],Other serialization overhead,,unavailable,,native output does not expose a verified component byte ledger
+28,FRI-Binius,Commitment,32,measured,raw/pcs-refresh-binius-r2/binius-n28,
+28,FRI-Binius,Opening proof,708480,measured,raw/pcs-refresh-binius-r2/binius-n28,
+28,FRI-Binius,Oracle roots,,unavailable,,native output does not expose a verified component byte ledger
+28,FRI-Binius,Field elements transmitted by queries,,unavailable,,native output does not expose a verified component byte ledger
+28,FRI-Binius,Merkle authentication hashes,,unavailable,,native output does not expose a verified component byte ledger
+28,FRI-Binius,Sumcheck messages,,unavailable,,native output does not expose a verified component byte ledger
+28,FRI-Binius,OOD evaluations,,unavailable,,native output does not expose a verified component byte ledger
+28,FRI-Binius,Terminal message,,unavailable,,native output does not expose a verified component byte ledger
+28,FRI-Binius,Other serialization overhead,,unavailable,,native output does not expose a verified component byte ledger
+28,Flock Ligerito,Commitment,64,measured,raw/pcs-refresh-flock-r2/flock-n28,
+28,Flock Ligerito,Opening proof,765496,measured,raw/pcs-refresh-flock-r2/flock-n28,
+28,Flock Ligerito,Oracle roots,,unavailable,,native output does not expose a verified component byte ledger
+28,Flock Ligerito,Field elements transmitted by queries,,unavailable,,native output does not expose a verified component byte ledger
+28,Flock Ligerito,Merkle authentication hashes,,unavailable,,native output does not expose a verified component byte ledger
+28,Flock Ligerito,Sumcheck messages,,unavailable,,native output does not expose a verified component byte ledger
+28,Flock Ligerito,OOD evaluations,,unavailable,,native output does not expose a verified component byte ledger
+28,Flock Ligerito,Terminal message,,unavailable,,native output does not expose a verified component byte ledger
+28,Flock Ligerito,Other serialization overhead,,unavailable,,native output does not expose a verified component byte ledger
