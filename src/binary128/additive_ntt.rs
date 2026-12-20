@@ -182,16 +182,18 @@ mod tests {
     #[test]
     fn additive_rs_parent_decomposition_matches_rows() {
         let child = AdditiveRsCode::new(5, 16);
-        let width = 4;
-        let parent_ntt = AdditiveNttF128::standard(7);
-        let coeffs = (0..128).map(sample).collect::<Vec<_>>();
-        let mut parent = coeffs.clone();
-        parent_ntt.forward_transform(&mut parent);
-        let rows = child.decompose_parent(&parent, width);
-        for (row, out) in rows.iter().enumerate() {
-            let mut expected = coeffs[row * 32..(row + 1) * 32].to_vec();
-            child.ntt.forward_transform(&mut expected);
-            assert_eq!(out, &expected);
+        for width in [4usize, 8, 16] {
+            let parent_ntt = AdditiveNttF128::standard(5 + width.trailing_zeros() as usize);
+            let coeff_len = 32 * width;
+            let coeffs = (0..coeff_len).map(sample).collect::<Vec<_>>();
+            let mut parent = coeffs.clone();
+            parent_ntt.forward_transform(&mut parent);
+            let rows = child.decompose_parent(&parent, width);
+            for (row, out) in rows.iter().enumerate() {
+                let mut expected = coeffs[row * 32..(row + 1) * 32].to_vec();
+                child.ntt.forward_transform(&mut expected);
+                assert_eq!(out, &expected, "width={width}, row={row}");
+            }
         }
     }
 
