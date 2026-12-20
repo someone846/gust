@@ -26,6 +26,21 @@ fn tree(values: &[F128]) -> (Digest, Vec<Vec<Digest>>) {
 fn path(levels: &[Vec<Digest>], mut i: usize) -> Vec<Digest> { let mut p=Vec::with_capacity(levels.len()); for l in levels { p.push(l[i^1]); i >>= 1; } p }
 fn check(root: Digest, i: usize, v: F128, siblings: &[Digest]) -> bool { let mut h=leaf(i,v); let mut j=i; for &s in siblings { h=if j&1==0 {node(h,s)} else {node(s,h)}; j>>=1; } h==root }
 fn challenge(root: Digest, round: usize, n: usize) -> Vec<usize> { let mut out=Vec::with_capacity(QUERIES); for q in 0..QUERIES { let mut b=Vec::new(); b.extend_from_slice(&root); b.extend_from_slice(&(round as u64).to_le_bytes()); b.extend_from_slice(&(q as u64).to_le_bytes()); let d=hash(b"GUST-F128-RQUERY",&b); out.push((u64::from_le_bytes(d[..8].try_into().unwrap()) as usize)%n); } out }
+fn generator_columns(code: &super::AdditiveRsCode, message_len: usize, indices: &[usize]) -> Vec<Vec<F128>> {
+    let mut columns = vec![vec![F128::ZERO; message_len]; indices.len()];
+    for j in 0..message_len {
+        let mut basis = vec![F128::ZERO; message_len];
+        basis[j] = F128::ONE;
+        let encoded = code.encode(&basis);
+        for (column, &index) in columns.iter_mut().zip(indices) { column[j] = encoded[index]; }
+    }
+    columns
+}
+fn mle_eval(mut values: Vec<F128>, point: &[F128]) -> Option<F128> {
+    if values.len() != 1usize.checked_shl(point.len() as u32)? { return None; }
+    for &z in point { let h=values.len()/2; for i in 0..h { values[i]=values[2*i]+z*(values[2*i]+values[2*i+1]); } values.truncate(h); }
+    Some(values[0])
+}
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Commitment { pub root: Digest, pub log_message: u8, pub codeword: BinaryCommitment }
@@ -52,10 +67,10 @@ pub fn open(message: &[F128], commitment: &Commitment, point: &[F128]) -> Option
     for r in 0..vectors.len()-1 { let (child, child_levels)=tree(&vectors[r+1]); roots.push(child); let (_, levels)=tree(&vectors[r]); let mut ws=Vec::new(); for i in challenge(if r==0 {commitment.root} else {roots[r-1]},r,vectors[r+1].len()) { ws.push(Witness {left:vectors[r][2*i],right:vectors[r][2*i+1],left_path:path(&levels,2*i),right_path:path(&levels,2*i+1),child_path:path(&child_levels,i)}); } witnesses.push(ws); }
     let code = BinaryAddRsCommitment::commit(message, commitment.codeword.log_domain_size as usize);
     let mut codeword_queries = Vec::new();
-    for i in challenge(commitment.codeword.root, 0, code.evaluations().len()) {
+    let indices = challenge(commitment.codeword.root, 0, code.evaluations().len());
+    let columns = generator_columns(code.code(), message.len(), &indices);
+    for (i, coeff) in indices.into_iter().zip(columns) {
         let opening = code.open(i);
-        let mut coeff = Vec::with_capacity(message.len());
-        for j in 0..message.len() { let mut basis=vec![F128::ZERO; message.len()]; basis[j]=F128::ONE; coeff.push(code.code().encode(&basis)[i]); }
         let (_, sumcheck) = prove_sumcheck(&coeff, message, point)?;
         codeword_queries.push(ParityClaim { opening, sumcheck });
     }
@@ -66,12 +81,13 @@ pub fn verify(c: &Commitment, point: &[F128], opening: &Opening) -> bool {
     if opening.witnesses.len()!=c.log_message as usize || opening.roots.len()!=opening.witnesses.len() || opening.codeword_queries.len()!=QUERIES { return false; }
     if point.len() != c.log_message as usize { return false; }
     let code = super::AdditiveRsCode::new(c.codeword.log_domain_size as usize, 1usize << c.log_message);
-    for q in &opening.codeword_queries {
+    let indices: Vec<_> = opening.codeword_queries.iter().map(|q| q.opening.index as usize).collect();
+    let columns = generator_columns(&code, 1usize << c.log_message, &indices);
+    for (q, coeff) in opening.codeword_queries.iter().zip(columns) {
         if !BinaryAddRsCommitment::verify(&c.codeword, &q.opening) { return false; }
-        let i=q.opening.index as usize;
-        let mut coeff=Vec::with_capacity(1usize << c.log_message);
-        for j in 0..(1usize << c.log_message) { let mut basis=vec![F128::ZERO; 1usize << c.log_message]; basis[j]=F128::ONE; coeff.push(code.encode(&basis)[i]); }
-        if !verify_sumcheck(q.opening.value, &q.sumcheck, point) || q.sumcheck.message_at_challenge != opening.value { return false; }
+        if !verify_sumcheck(q.opening.value, &q.sumcheck, point)
+            || q.sumcheck.coeff_at_challenge != mle_eval(coeff, point).unwrap()
+            || q.sumcheck.message_at_challenge != opening.value { return false; }
     }
     let mut parent=c.root;
     for r in 0..opening.witnesses.len() { let child=opening.roots[r]; let n=1usize << (c.log_message as usize-r-1); let z=point[r]; for (q,w) in opening.witnesses[r].iter().enumerate() { let i=challenge(parent,r,n)[q]; let folded=w.left+z*(w.left+w.right); if !check(parent,2*i,w.left,w.left_path.as_slice()) || !check(parent,2*i+1,w.right,w.right_path.as_slice()) || !check(child,i,folded,w.child_path.as_slice()) { return false; } } parent=child; }
