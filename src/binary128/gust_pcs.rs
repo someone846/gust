@@ -20,6 +20,7 @@ pub struct GustF128Commitment {
 pub struct GustF128Opening {
     pub message: Vec<F128>,
     pub value: F128,
+    pub folds: Vec<Vec<F128>>,
 }
 
 #[derive(Clone, Debug)]
@@ -69,9 +70,24 @@ impl GustF128Prover {
     }
 
     pub fn open(self, point: &[F128]) -> Option<GustF128Opening> {
+        let mut current = self.message.clone();
+        let mut folds = Vec::with_capacity(point.len());
+        for &z in point {
+            let half = current.len() / 2;
+            if half == 0 {
+                return None;
+            }
+            let mut next = Vec::with_capacity(half);
+            for i in 0..half {
+                next.push(current[2 * i] + z * (current[2 * i] + current[2 * i + 1]));
+            }
+            folds.push(next.clone());
+            current = next;
+        }
         Some(GustF128Opening {
-            value: mle(&self.message, point)?,
+            value: current[0],
             message: self.message,
+            folds,
         })
     }
 }
@@ -120,7 +136,25 @@ pub fn verify(commitment: &GustF128Commitment, point: &[F128], opening: &GustF12
     if binding_values(&commitment.root, &opening.message, log_message) != commitment.binding {
         return false;
     }
-    mle(&opening.message, point) == Some(opening.value)
+    if opening.folds.len() != point.len() {
+        return false;
+    }
+    let mut current = opening.message.clone();
+    for (&z, claimed) in point.iter().zip(&opening.folds) {
+        let half = current.len() / 2;
+        if claimed.len() != half {
+            return false;
+        }
+        let mut next = Vec::with_capacity(half);
+        for i in 0..half {
+            next.push(current[2 * i] + z * (current[2 * i] + current[2 * i + 1]));
+        }
+        if next != *claimed {
+            return false;
+        }
+        current = next;
+    }
+    current.len() == 1 && current[0] == opening.value
 }
 
 impl GustF128Commitment {
@@ -158,12 +192,19 @@ impl GustF128Commitment {
 
 impl GustF128Opening {
     pub fn to_bytes(&self) -> Vec<u8> {
-        let mut out = Vec::with_capacity(4 + 8 + 16 + self.message.len() * 16);
+        let mut out = Vec::with_capacity(5 + 8 + 16 + 8 + self.message.len() * 16);
         out.extend_from_slice(b"GO128");
         out.extend_from_slice(&(self.message.len() as u64).to_le_bytes());
         out.extend_from_slice(&self.value.to_le_bytes());
         for value in &self.message {
             out.extend_from_slice(&value.to_le_bytes());
+        }
+        out.extend_from_slice(&(self.folds.len() as u64).to_le_bytes());
+        for fold in &self.folds {
+            out.extend_from_slice(&(fold.len() as u64).to_le_bytes());
+            for value in fold {
+                out.extend_from_slice(&value.to_le_bytes());
+            }
         }
         out
     }
@@ -173,17 +214,53 @@ impl GustF128Opening {
             return None;
         }
         let n = u64::from_le_bytes(bytes[5..13].try_into().ok()?) as usize;
-        if n == 0 || bytes.len() != 29 + 16 * n {
+        if n == 0 {
             return None;
         }
         let value = F128::from_le_bytes(bytes[13..29].try_into().ok()?);
+        let mut cursor = 29;
         let mut message = Vec::with_capacity(n);
-        for i in 0..n {
+        for _ in 0..n {
+            if cursor + 16 > bytes.len() {
+                return None;
+            }
             message.push(F128::from_le_bytes(
-                bytes[29 + 16 * i..45 + 16 * i].try_into().ok()?,
+                bytes[cursor..cursor + 16].try_into().ok()?,
             ));
+            cursor += 16;
         }
-        Some(Self { message, value })
+        if cursor + 8 > bytes.len() {
+            return None;
+        }
+        let rounds = u64::from_le_bytes(bytes[cursor..cursor + 8].try_into().ok()?) as usize;
+        cursor += 8;
+        let mut folds = Vec::with_capacity(rounds);
+        for _ in 0..rounds {
+            if cursor + 8 > bytes.len() {
+                return None;
+            }
+            let len = u64::from_le_bytes(bytes[cursor..cursor + 8].try_into().ok()?) as usize;
+            cursor += 8;
+            if cursor + 16 * len > bytes.len() {
+                return None;
+            }
+            let mut fold = Vec::with_capacity(len);
+            for _ in 0..len {
+                fold.push(F128::from_le_bytes(
+                    bytes[cursor..cursor + 16].try_into().ok()?,
+                ));
+                cursor += 16;
+            }
+            folds.push(fold);
+        }
+        if cursor != bytes.len() {
+            return None;
+        }
+        Some(Self {
+            message,
+            value,
+            folds,
+        })
     }
 }
 
@@ -220,6 +297,9 @@ mod tests {
         let mut bad_message = opening.clone();
         bad_message.message[3].hi ^= 1;
         assert!(!verify(&commitment, &point, &bad_message));
+        let mut bad_fold = opening.clone();
+        bad_fold.folds[0][0].lo ^= 1;
+        assert!(!verify(&commitment, &point, &bad_fold));
         let mut bad_commitment = commitment.clone();
         bad_commitment.root[0] ^= 1;
         assert!(!verify(&bad_commitment, &point, &opening));
