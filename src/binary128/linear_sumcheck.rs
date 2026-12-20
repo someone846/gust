@@ -21,11 +21,11 @@ pub fn prove(coeff: &[F128], message: &[F128], challenges: &[F128]) -> Option<(F
         let h = c.len()/2;
         let mut p = [F128::ZERO; 3];
         let g = F128::generator();
-        for i in 0..h { let c0=c[i]; let c1=c[h+i]; let m0=m[i]; let m1=m[h+i]; p[0] += c0*m0; p[1] += c1*m1; p[2] += (c0 + g*(c0+c1))*(m0 + g*(m0+m1)); }
+        for i in 0..h { let c0=c[2*i]; let c1=c[2*i+1]; let m0=m[2*i]; let m1=m[2*i+1]; p[0] += c0*m0; p[1] += c1*m1; p[2] += (c0 + g*(c0+c1))*(m0 + g*(m0+m1)); }
         rounds.push(p);
         let r = challenges[rounds.len()-1];
-        c = (0..h).map(|i| c[i] + r*(c[h+i]+c[i])).collect();
-        m = (0..h).map(|i| m[i] + r*(m[h+i]+m[i])).collect();
+        c = (0..h).map(|i| c[2*i] + r*(c[2*i+1]+c[2*i])).collect();
+        m = (0..h).map(|i| m[2*i] + r*(m[2*i+1]+m[2*i])).collect();
     }
     Some((claim, Proof { rounds, coeff_at_challenge:c[0], message_at_challenge:m[0] }))
 }

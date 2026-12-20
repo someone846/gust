@@ -5,6 +5,7 @@
 //! verifier never receives or reconstructs the complete message.
 
 use super::{BinaryAddRsCommitment, BinaryCommitment, BinaryOpening, F128};
+use super::linear_sumcheck::{Proof as SumcheckProof, prove as prove_sumcheck, verify as verify_sumcheck};
 use blake3::Hasher;
 
 pub type Digest = [u8; 32];
@@ -31,7 +32,9 @@ pub struct Commitment { pub root: Digest, pub log_message: u8, pub codeword: Bin
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Witness { pub left: F128, pub right: F128, pub left_path: Vec<Digest>, pub right_path: Vec<Digest>, pub child_path: Vec<Digest> }
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Opening { pub value: F128, pub roots: Vec<Digest>, pub witnesses: Vec<Vec<Witness>>, pub codeword_queries: Vec<BinaryOpening> }
+pub struct ParityClaim { pub opening: BinaryOpening, pub sumcheck: SumcheckProof }
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Opening { pub value: F128, pub roots: Vec<Digest>, pub witnesses: Vec<Vec<Witness>>, pub codeword_queries: Vec<ParityClaim> }
 
 pub fn commit(message: &[F128]) -> Option<(Commitment, Vec<Vec<F128>>)> {
     if message.is_empty() || !message.len().is_power_of_two() { return None; }
@@ -48,14 +51,28 @@ pub fn open(message: &[F128], commitment: &Commitment, point: &[F128]) -> Option
     let mut roots=Vec::new(); let mut witnesses=Vec::new();
     for r in 0..vectors.len()-1 { let (child, child_levels)=tree(&vectors[r+1]); roots.push(child); let (_, levels)=tree(&vectors[r]); let mut ws=Vec::new(); for i in challenge(if r==0 {commitment.root} else {roots[r-1]},r,vectors[r+1].len()) { ws.push(Witness {left:vectors[r][2*i],right:vectors[r][2*i+1],left_path:path(&levels,2*i),right_path:path(&levels,2*i+1),child_path:path(&child_levels,i)}); } witnesses.push(ws); }
     let code = BinaryAddRsCommitment::commit(message, commitment.codeword.log_domain_size as usize);
-    let codeword_queries = challenge(commitment.codeword.root, 0, code.evaluations().len()).into_iter().map(|i| code.open(i)).collect();
+    let mut codeword_queries = Vec::new();
+    for i in challenge(commitment.codeword.root, 0, code.evaluations().len()) {
+        let opening = code.open(i);
+        let mut coeff = Vec::with_capacity(message.len());
+        for j in 0..message.len() { let mut basis=vec![F128::ZERO; message.len()]; basis[j]=F128::ONE; coeff.push(code.code().encode(&basis)[i]); }
+        let (_, sumcheck) = prove_sumcheck(&coeff, message, point)?;
+        codeword_queries.push(ParityClaim { opening, sumcheck });
+    }
     Some(Opening {value:cur[0], roots, witnesses, codeword_queries})
 }
 
 pub fn verify(c: &Commitment, point: &[F128], opening: &Opening) -> bool {
     if opening.witnesses.len()!=c.log_message as usize || opening.roots.len()!=opening.witnesses.len() || opening.codeword_queries.len()!=QUERIES { return false; }
     if point.len() != c.log_message as usize { return false; }
-    if opening.codeword_queries.iter().any(|q| !BinaryAddRsCommitment::verify(&c.codeword, q)) { return false; }
+    let code = super::AdditiveRsCode::new(c.codeword.log_domain_size as usize, 1usize << c.log_message);
+    for q in &opening.codeword_queries {
+        if !BinaryAddRsCommitment::verify(&c.codeword, &q.opening) { return false; }
+        let i=q.opening.index as usize;
+        let mut coeff=Vec::with_capacity(1usize << c.log_message);
+        for j in 0..(1usize << c.log_message) { let mut basis=vec![F128::ZERO; 1usize << c.log_message]; basis[j]=F128::ONE; coeff.push(code.encode(&basis)[i]); }
+        if !verify_sumcheck(q.opening.value, &q.sumcheck, point) || q.sumcheck.message_at_challenge != opening.value { return false; }
+    }
     let mut parent=c.root;
     for r in 0..opening.witnesses.len() { let child=opening.roots[r]; let n=1usize << (c.log_message as usize-r-1); let z=point[r]; for (q,w) in opening.witnesses[r].iter().enumerate() { let i=challenge(parent,r,n)[q]; let folded=w.left+z*(w.left+w.right); if !check(parent,2*i,w.left,w.left_path.as_slice()) || !check(parent,2*i+1,w.right,w.right_path.as_slice()) || !check(child,i,folded,w.child_path.as_slice()) { return false; } } parent=child; }
     leaf(0, opening.value) == parent
