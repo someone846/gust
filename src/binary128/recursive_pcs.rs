@@ -27,14 +27,12 @@ fn path(levels: &[Vec<Digest>], mut i: usize) -> Vec<Digest> { let mut p=Vec::wi
 fn check(root: Digest, i: usize, v: F128, siblings: &[Digest]) -> bool { let mut h=leaf(i,v); let mut j=i; for &s in siblings { h=if j&1==0 {node(h,s)} else {node(s,h)}; j>>=1; } h==root }
 fn challenge(root: Digest, round: usize, n: usize) -> Vec<usize> { let mut out=Vec::with_capacity(QUERIES); for q in 0..QUERIES { let mut b=Vec::new(); b.extend_from_slice(&root); b.extend_from_slice(&(round as u64).to_le_bytes()); b.extend_from_slice(&(q as u64).to_le_bytes()); let d=hash(b"GUST-F128-RQUERY",&b); out.push((u64::from_le_bytes(d[..8].try_into().unwrap()) as usize)%n); } out }
 fn generator_columns(code: &super::AdditiveRsCode, message_len: usize, indices: &[usize]) -> Vec<Vec<F128>> {
-    let mut columns = vec![vec![F128::ZERO; message_len]; indices.len()];
-    for j in 0..message_len {
-        let mut basis = vec![F128::ZERO; message_len];
-        basis[j] = F128::ONE;
-        let encoded = code.encode(&basis);
-        for (column, &index) in columns.iter_mut().zip(indices) { column[j] = encoded[index]; }
-    }
-    columns
+    indices.iter().map(|&index| {
+        let mut weights = vec![F128::ZERO; code.domain_size()];
+        weights[index] = F128::ONE;
+        let transposed = code.transpose_parallel(&weights);
+        transposed[..message_len].to_vec()
+    }).collect()
 }
 fn mle_eval(mut values: Vec<F128>, point: &[F128]) -> Option<F128> {
     if values.len() != 1usize.checked_shl(point.len() as u32)? { return None; }
@@ -95,4 +93,4 @@ pub fn verify(c: &Commitment, point: &[F128], opening: &Opening) -> bool {
 }
 
 #[cfg(test)]
-mod tests { use super::*; #[test] fn recursive_opening_is_succinct_and_tamper_evident() { let m=(0..256).map(|i|F128::new(i as u64,(i*3) as u64)).collect::<Vec<_>>(); let p=(0..8).map(|i|F128::new(i as u64+3,0)).collect::<Vec<_>>(); let (c,_)=commit(&m).unwrap(); let o=open(&m,&c,&p).unwrap(); assert!(o.witnesses.iter().all(|w|w.len()==QUERIES)); assert!(verify(&c,&p,&o)); let mut bad=o.clone(); bad.witnesses[0][0].left.lo^=1; assert!(!verify(&c,&p,&bad)); } }
+mod tests { use super::*; #[test] fn generator_columns_match_encoding() { let code=super::super::AdditiveRsCode::new(6,32); let cols=generator_columns(&code,32,&[0,7,31,63]); for (q,&i) in [0usize,7,31,63].iter().enumerate() { for j in 0..32 { let mut b=vec![F128::ZERO;32]; b[j]=F128::ONE; assert_eq!(cols[q][j],code.encode(&b)[i]); } } } #[test] fn recursive_opening_is_succinct_and_tamper_evident() { let m=(0..256).map(|i|F128::new(i as u64,(i*3) as u64)).collect::<Vec<_>>(); let p=(0..8).map(|i|F128::new(i as u64+3,0)).collect::<Vec<_>>(); let (c,_)=commit(&m).unwrap(); let o=open(&m,&c,&p).unwrap(); assert!(o.witnesses.iter().all(|w|w.len()==QUERIES)); assert!(verify(&c,&p,&o)); let mut bad=o.clone(); bad.witnesses[0][0].left.lo^=1; assert!(!verify(&c,&p,&bad)); } }
