@@ -1,0 +1,7 @@
+scheme,log2_n,schedule,mode,status,samples,open_ms,verify_ms,refresh_ms,transpose_ms,rank_one_ms,source
+Gust[HFCQA],24,S2,hfc-qa-n24-r2-S2,verified,3,1130.911447,3.047466,45.555811,0.0,15.078819,hfcqa_ablation.csv
+Gust[HFCQA],28,S2,hfc-qa-n28-r2-S2,verified,3,17202.110634,5.058743,595.0444259999999,0.0,26.980338999999997,hfcqa_ablation.csv
+Gust[BaseFold],24,S2,Full re-encoding + dense claims,unavailable,0,959.650793,7.502316,27.742357,0.0,17.360328,foldable_ablation.csv
+Gust[BaseFold],24,S2,Local decomposition + separable claims,verified,3,959.650793,7.502316,27.742357,0.0,17.360328,foldable_ablation.csv
+Gust[BaseFold],28,S2,Full re-encoding + dense claims,unavailable,0,14247.108196000001,12.689074,461.839587,0.0,35.754735,foldable_ablation.csv
+Gust[BaseFold],28,S2,Local decomposition + separable claims,verified,3,14247.108196000001,12.689074,461.839587,0.0,35.754735,foldable_ablation.csv

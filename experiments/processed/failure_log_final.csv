@@ -1,0 +1,26 @@
+family,profile,sample,status,reason,source,source_table,scope,scheme,log2_n
+Gust[QA],qa-n28-r2-S0,warmup-0,partial,n28 generic QA warmup accepted but formal samples incomplete,experiments/raw/final-v2-gust/qa-n28-r2-S0,failure_log_v2.csv,,,
+Gust[QA],qa-n28-r2-S2,warmup-0,unavailable,n28 generic QA formal run interrupted before three samples,experiments/raw/final-v2-gust/qa-n28-r2-S2,failure_log_v2.csv,,,
+Gust[HFCQA],hfc-qa-n24-r2-S2-reencode,warmup-0,failed,reference re-encoding final sumcheck mismatch,experiments/raw/final-v2-gust/hfc-qa-n24-r2-S2-reencode/warmup-0/attempt-001/prove.log,failure_log_v2.csv,,,
+Gust[HFCQA],hfc-qa-n28-r2-S2-reencode,warmup-0,unattempted,blocked by the n24 reference correctness failure,experiments/raw/final-v2-gust,failure_log_v2.csv,,,
+,,,unsupported,Gust checkout has no F128 field/base-code implementation or verified AddRS path,,binary_failure_log.csv,main,Gust[AddRS],22
+,,,unavailable,native benchmark driver reports 32-core verification only,raw/pcs-refresh-binius-r2/binius-n22,binary_failure_log.csv,verify_1_core,FRI-Binius,22
+,,,unavailable,native benchmark driver reports 32-core verification only,raw/pcs-refresh-flock-r2/flock-n22,binary_failure_log.csv,verify_1_core,Flock Ligerito,22
+,,,unsupported,Gust checkout has no F128 field/base-code implementation or verified AddRS path,,binary_failure_log.csv,main,Gust[AddRS],24
+,,,unavailable,native benchmark driver reports 32-core verification only,raw/pcs-refresh-binius-r2/binius-n24,binary_failure_log.csv,verify_1_core,FRI-Binius,24
+,,,unavailable,native benchmark driver reports 32-core verification only,raw/pcs-refresh-flock-r2/flock-n24,binary_failure_log.csv,verify_1_core,Flock Ligerito,24
+,,,unsupported,Gust checkout has no F128 field/base-code implementation or verified AddRS path,,binary_failure_log.csv,main,Gust[AddRS],26
+,,,unavailable,native benchmark driver reports 32-core verification only,raw/pcs-refresh-binius-r2/binius-n26,binary_failure_log.csv,verify_1_core,FRI-Binius,26
+,,,unavailable,native benchmark driver reports 32-core verification only,raw/pcs-refresh-flock-r2/flock-n26,binary_failure_log.csv,verify_1_core,Flock Ligerito,26
+,,,unsupported,Gust checkout has no F128 field/base-code implementation or verified AddRS path,,binary_failure_log.csv,main,Gust[AddRS],28
+,,,unavailable,native benchmark driver reports 32-core verification only,raw/pcs-refresh-binius-r2/binius-n28,binary_failure_log.csv,verify_1_core,FRI-Binius,28
+,,,unavailable,native benchmark driver reports 32-core verification only,raw/pcs-refresh-flock-r2/flock-n28,binary_failure_log.csv,verify_1_core,Flock Ligerito,28
+,,,unavailable,no F128 phase instrumentation in accepted driver,,binary_failure_log.csv,profiling,Gust[AddRS],24
+,,,unavailable,no F128 phase instrumentation in accepted driver,,binary_failure_log.csv,profiling,Gust[AddRS],28
+,,,unavailable,no F128 phase instrumentation in accepted driver,,binary_failure_log.csv,profiling,FRI-Binius,24
+,,,unavailable,no F128 phase instrumentation in accepted driver,,binary_failure_log.csv,profiling,FRI-Binius,28
+,,,unavailable,no F128 phase instrumentation in accepted driver,,binary_failure_log.csv,profiling,Flock Ligerito,24
+,,,unavailable,no F128 phase instrumentation in accepted driver,,binary_failure_log.csv,profiling,Flock Ligerito,28
+,,,not_included,no compatible F128 multilinear PCS benchmark verified,,binary_failure_log.csv,baseline survey,Blaze,
+,,,not_included,no compatible F128 multilinear PCS benchmark verified,,binary_failure_log.csv,baseline survey,Binary BaseFold / Plonky3,
+,,,unresolved,"this checkout contains 691.906 KiB, not the 3265 KiB value in the request. The latter has no source receipt in this workspace.",,binary_failure_log.csv,historical discrepancy,FRI-Binius,28
