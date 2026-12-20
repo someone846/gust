@@ -7,7 +7,9 @@
 //! generalized.
 
 pub mod gf2_128;
-pub use gf2_128::{DeferredMulAccumulator, F128, F256Unreduced, dot_deferred, ghash_reduce, mul_by_x};
+pub use gf2_128::{
+    DeferredMulAccumulator, F128, F256Unreduced, dot_deferred, ghash_reduce, mul_by_x,
+};
 
 pub mod additive_ntt;
 pub mod commitment;

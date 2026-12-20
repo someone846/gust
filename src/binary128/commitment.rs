@@ -34,9 +34,16 @@ fn node(left: Digest, right: Digest) -> Digest {
 
 fn root(values: &[F128]) -> Digest {
     assert!(!values.is_empty() && values.len().is_power_of_two());
-    let mut level = values.iter().enumerate().map(|(i, &v)| leaf(v, i)).collect::<Vec<_>>();
+    let mut level = values
+        .iter()
+        .enumerate()
+        .map(|(i, &v)| leaf(v, i))
+        .collect::<Vec<_>>();
     while level.len() > 1 {
-        level = level.chunks_exact(2).map(|pair| node(pair[0], pair[1])).collect();
+        level = level
+            .chunks_exact(2)
+            .map(|pair| node(pair[0], pair[1]))
+            .collect();
     }
     level[0]
 }
@@ -56,9 +63,13 @@ pub struct BinaryOpening {
 }
 
 impl BinaryOpening {
-    pub fn tamper_value(&mut self) { self.value.lo ^= 1; }
+    pub fn tamper_value(&mut self) {
+        self.value.lo ^= 1;
+    }
     pub fn tamper_path(&mut self) {
-        if let Some(first) = self.siblings.first_mut() { first[0] ^= 1; }
+        if let Some(first) = self.siblings.first_mut() {
+            first[0] ^= 1;
+        }
     }
 }
 
@@ -78,40 +89,71 @@ impl BinaryAddRsCommitment {
             log_domain_size: log_domain_size as u8,
             message_len: message.len() as u64,
         };
-        Self { code, evaluations, commitment }
+        Self {
+            code,
+            evaluations,
+            commitment,
+        }
     }
 
-    pub fn commitment(&self) -> &BinaryCommitment { &self.commitment }
+    pub fn commitment(&self) -> &BinaryCommitment {
+        &self.commitment
+    }
 
     pub fn open(&self, index: usize) -> BinaryOpening {
         assert!(index < self.evaluations.len());
-        let mut level = self.evaluations.iter().enumerate().map(|(i, &v)| leaf(v, i)).collect::<Vec<_>>();
+        let mut level = self
+            .evaluations
+            .iter()
+            .enumerate()
+            .map(|(i, &v)| leaf(v, i))
+            .collect::<Vec<_>>();
         let mut cursor = index;
         let mut siblings = Vec::with_capacity(self.commitment.log_domain_size as usize);
         while level.len() > 1 {
             siblings.push(level[cursor ^ 1]);
-            level = level.chunks_exact(2).map(|pair| node(pair[0], pair[1])).collect();
+            level = level
+                .chunks_exact(2)
+                .map(|pair| node(pair[0], pair[1]))
+                .collect();
             cursor >>= 1;
         }
-        BinaryOpening { index: index as u64, value: self.evaluations[index], siblings }
+        BinaryOpening {
+            index: index as u64,
+            value: self.evaluations[index],
+            siblings,
+        }
     }
 
     pub fn verify(commitment: &BinaryCommitment, opening: &BinaryOpening) -> bool {
-        let n = 1usize.checked_shl(commitment.log_domain_size as u32).unwrap_or(0);
-        if n == 0 || opening.index as usize >= n || opening.siblings.len() != commitment.log_domain_size as usize {
+        let n = 1usize
+            .checked_shl(commitment.log_domain_size as u32)
+            .unwrap_or(0);
+        if n == 0
+            || opening.index as usize >= n
+            || opening.siblings.len() != commitment.log_domain_size as usize
+        {
             return false;
         }
         let mut current = leaf(opening.value, opening.index as usize);
         let mut index = opening.index as usize;
         for sibling in &opening.siblings {
-            current = if index & 1 == 0 { node(current, *sibling) } else { node(*sibling, current) };
+            current = if index & 1 == 0 {
+                node(current, *sibling)
+            } else {
+                node(*sibling, current)
+            };
             index >>= 1;
         }
         current == commitment.root
     }
 
-    pub fn evaluations(&self) -> &[F128] { &self.evaluations }
-    pub fn code(&self) -> &AdditiveRsCode { &self.code }
+    pub fn evaluations(&self) -> &[F128] {
+        &self.evaluations
+    }
+    pub fn code(&self) -> &AdditiveRsCode {
+        &self.code
+    }
 }
 
 #[cfg(test)]
@@ -119,7 +161,10 @@ mod tests {
     use super::*;
 
     fn sample(i: usize) -> F128 {
-        F128::new((i as u64).wrapping_mul(0xD6E8FEB86659FD93), (i as u64).rotate_left(29))
+        F128::new(
+            (i as u64).wrapping_mul(0xD6E8FEB86659FD93),
+            (i as u64).rotate_left(29),
+        )
     }
 
     #[test]

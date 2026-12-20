@@ -62,12 +62,18 @@ impl AdditiveNttF128 {
 
     pub fn standard(dim: usize) -> Self {
         assert!((1..=64).contains(&dim));
-        let basis = (0..dim).map(|i| F128::new(1u64 << i, 0)).collect::<Vec<_>>();
+        let basis = (0..dim)
+            .map(|i| F128::new(1u64 << i, 0))
+            .collect::<Vec<_>>();
         Self::new(&basis)
     }
 
-    pub fn log_domain_size(&self) -> usize { self.evals.len() }
-    pub fn domain_size(&self) -> usize { 1usize << self.log_domain_size() }
+    pub fn log_domain_size(&self) -> usize {
+        self.evals.len()
+    }
+    pub fn domain_size(&self) -> usize {
+        1usize << self.log_domain_size()
+    }
 
     #[inline]
     pub fn twiddle(&self, layer: usize, block: usize) -> F128 {
@@ -150,7 +156,10 @@ mod tests {
     use super::*;
 
     fn sample(i: usize) -> F128 {
-        F128::new((i as u64).wrapping_mul(0x9E3779B97F4A7C15), (i as u64).rotate_left(17))
+        F128::new(
+            (i as u64).wrapping_mul(0x9E3779B97F4A7C15),
+            (i as u64).rotate_left(17),
+        )
     }
 
     #[test]
@@ -172,9 +181,13 @@ mod tests {
         let message = (0..32).map(sample).collect::<Vec<_>>();
         let evals = code.encode(&message);
         let weights = (0..128).map(|i| sample(i + 91)).collect::<Vec<_>>();
-        let lhs = message.iter().zip(code.transpose(&weights).iter())
+        let lhs = message
+            .iter()
+            .zip(code.transpose(&weights).iter())
             .fold(F128::ZERO, |acc, (&a, &b)| acc + a * b);
-        let rhs = evals.iter().zip(weights.iter())
+        let rhs = evals
+            .iter()
+            .zip(weights.iter())
             .fold(F128::ZERO, |acc, (&a, &b)| acc + a * b);
         assert_eq!(lhs, rhs);
     }
@@ -206,9 +219,13 @@ mod tests {
         let mut expected = interleaved.clone();
         ntt.forward_transform_interleaved(&mut interleaved, lanes);
         for lane in 0..lanes {
-            let mut lane_data = (0..n).map(|i| expected[i * lanes + lane]).collect::<Vec<_>>();
+            let mut lane_data = (0..n)
+                .map(|i| expected[i * lanes + lane])
+                .collect::<Vec<_>>();
             ntt.forward_transform(&mut lane_data);
-            for i in 0..n { expected[i * lanes + lane] = lane_data[i]; }
+            for i in 0..n {
+                expected[i * lanes + lane] = lane_data[i];
+            }
         }
         assert_eq!(interleaved, expected);
     }
@@ -230,11 +247,18 @@ impl AdditiveRsCode {
     pub fn new(log_domain_size: usize, message_len: usize) -> Self {
         assert!((1..=64).contains(&log_domain_size));
         assert!(message_len > 0 && message_len <= (1usize << log_domain_size));
-        Self { ntt: AdditiveNttF128::standard(log_domain_size), message_len }
+        Self {
+            ntt: AdditiveNttF128::standard(log_domain_size),
+            message_len,
+        }
     }
 
-    pub fn domain_size(&self) -> usize { self.ntt.domain_size() }
-    pub fn message_len(&self) -> usize { self.message_len }
+    pub fn domain_size(&self) -> usize {
+        self.ntt.domain_size()
+    }
+    pub fn message_len(&self) -> usize {
+        self.message_len
+    }
 
     pub fn encode(&self, message: &[F128]) -> Vec<F128> {
         assert_eq!(message.len(), self.message_len);
@@ -279,10 +303,12 @@ impl AdditiveRsCode {
         let mut coeffs = parent_codeword.to_vec();
         parent_ntt.inverse_transform(&mut coeffs);
         let child_n = self.domain_size();
-        (0..width).map(|row| {
-            let mut child = coeffs[row * child_n..(row + 1) * child_n].to_vec();
-            self.ntt.forward_transform(&mut child);
-            child
-        }).collect()
+        (0..width)
+            .map(|row| {
+                let mut child = coeffs[row * child_n..(row + 1) * child_n].to_vec();
+                self.ntt.forward_transform(&mut child);
+                child
+            })
+            .collect()
     }
 }
