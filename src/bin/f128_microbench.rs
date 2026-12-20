@@ -27,6 +27,11 @@ fn main() {
     } else {
         logs
     };
+    let backend = if cfg!(target_feature = "pclmulqdq") {
+        "pclmul-karatsuba-barrett"
+    } else {
+        "portable-reference"
+    };
     println!("kind,log_n,median_ns,bytes,backend");
     for log_n in logs {
         assert!(log_n <= 24, "keep the microbenchmark bounded");
@@ -48,12 +53,12 @@ fn main() {
             deferred_times.push(start.elapsed().as_nanos());
         }
         println!(
-            "dot_direct,{log_n},{},{},x86_or_portable",
+            "dot_direct,{log_n},{},{},{backend}",
             median(direct_times),
             n * 32
         );
         println!(
-            "dot_deferred,{log_n},{},{},x86_or_portable",
+            "dot_deferred,{log_n},{},{},{backend}",
             median(deferred_times),
             n * 32
         );
@@ -74,12 +79,12 @@ fn main() {
             transpose_times.push(start.elapsed().as_nanos());
         }
         println!(
-            "addrs_encode,{log_n},{},{},scalar_lch",
+            "addrs_encode,{log_n},{},{},{backend}",
             median(encode_times),
             n * 16
         );
         println!(
-            "addrs_transpose,{log_n},{},{},scalar_lch",
+            "addrs_transpose,{log_n},{},{},{backend}",
             median(transpose_times),
             n * 16
         );

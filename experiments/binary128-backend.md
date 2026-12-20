@@ -33,3 +33,5 @@ cargo test --offline --locked --lib binary128 --target-dir experiments/.build/te
 cargo run --offline --locked --release --bin f128_microbench \
   --target-dir experiments/.build/f128-bench -- 12 14 16
 ```
+
+The F128 reference path also exposes `RateShiftSchedule`, `commit_rate_shifted`, `open_rate_shifted`, and `verify_rate_shifted`. Each stage derives a characteristic-two challenge from the prior AddRS root, folds the message, re-encodes at the next public domain, and binds all stage roots through a chain hash. The verifier recomputes every stage and rejects altered stage roots or folds. This is the differential reference for the future succinct rate-shifting verifier.

@@ -1,0 +1,13 @@
+kind,log_n,median_ns,bytes,backend
+dot_direct,12,20520,131072,pclmul-karatsuba-barrett
+dot_deferred,12,11281,131072,pclmul-karatsuba-barrett
+addrs_encode,12,113323,65536,pclmul-karatsuba-barrett
+addrs_transpose,12,197475,65536,pclmul-karatsuba-barrett
+dot_direct,14,81962,524288,pclmul-karatsuba-barrett
+dot_deferred,14,45031,524288,pclmul-karatsuba-barrett
+addrs_encode,14,616165,262144,pclmul-karatsuba-barrett
+addrs_transpose,14,1128548,262144,pclmul-karatsuba-barrett
+dot_direct,16,329208,2097152,pclmul-karatsuba-barrett
+dot_deferred,16,186925,2097152,pclmul-karatsuba-barrett
+addrs_encode,16,2710267,1048576,pclmul-karatsuba-barrett
+addrs_transpose,16,5136567,1048576,pclmul-karatsuba-barrett

@@ -15,6 +15,7 @@ pub mod additive_ntt;
 pub mod commitment;
 pub mod gust_pcs;
 pub mod protocol;
+pub mod rate_shift;
 pub use additive_ntt::{AdditiveNttF128, AdditiveRsCode};
 pub use commitment::{BinaryAddRsCommitment, BinaryCommitment, BinaryOpening};
 pub use gust_pcs::{
@@ -22,3 +23,7 @@ pub use gust_pcs::{
     verify as gust_verify,
 };
 pub use protocol::{BinaryTranscript, Quadratic};
+pub use rate_shift::{
+    RateShiftCommitment, RateShiftOpening, RateShiftSchedule, commit_rate_shifted,
+    open_rate_shifted, verify_rate_shifted,
+};

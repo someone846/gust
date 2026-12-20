@@ -11,3 +11,15 @@ Gust F128 adapter,F2^128,dot_direct,16,40144401,2097152,1,AMD EPYC 9754 host,mea
 Gust F128 adapter,F2^128,dot_deferred,16,39872905,2097152,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench.csv
 Gust F128 adapter,F2^128,addrs_encode,16,434188100,1048576,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench.csv
 Gust F128 adapter,F2^128,addrs_transpose,16,176367265,1048576,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench.csv
+Gust F128 native,F2^128,dot_direct,12,20520,131072,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench-native.csv
+Gust F128 native,F2^128,dot_deferred,12,11281,131072,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench-native.csv
+Gust F128 native,F2^128,addrs_encode,12,113323,65536,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench-native.csv
+Gust F128 native,F2^128,addrs_transpose,12,197475,65536,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench-native.csv
+Gust F128 native,F2^128,dot_direct,14,81962,524288,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench-native.csv
+Gust F128 native,F2^128,dot_deferred,14,45031,524288,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench-native.csv
+Gust F128 native,F2^128,addrs_encode,14,616165,262144,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench-native.csv
+Gust F128 native,F2^128,addrs_transpose,14,1128548,262144,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench-native.csv
+Gust F128 native,F2^128,dot_direct,16,329208,2097152,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench-native.csv
+Gust F128 native,F2^128,dot_deferred,16,186925,2097152,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench-native.csv
+Gust F128 native,F2^128,addrs_encode,16,2710267,1048576,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench-native.csv
+Gust F128 native,F2^128,addrs_transpose,16,5136567,1048576,1,AMD EPYC 9754 host,measured,raw/f128-backend/microbench-native.csv
