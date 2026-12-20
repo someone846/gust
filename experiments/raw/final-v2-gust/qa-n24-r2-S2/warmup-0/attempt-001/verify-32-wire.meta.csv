@@ -1,0 +1,2 @@
+proof_bytes,disk_read_ms,envelope_ms,table_setup_ms,table_bytes,first_verify_ms,verifier_cache_bytes
+387376,0.263816,14.283462,0.000000,0,195.072719,0

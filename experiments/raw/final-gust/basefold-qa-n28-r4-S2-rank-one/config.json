@@ -1,0 +1,82 @@
+{
+  "config": {
+    "id": "basefold-qa-n28-r4-S2",
+    "base": "basefold-qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/4",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      2,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      32,
+      32,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      149,
+      86,
+      47,
+      32,
+      25
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.976189464453856768029764248598328102681013"
+  },
+  "binary_sha256": "174b66d00c41059de3a062a1574278c98221b3bbc2a0d3f73af8ff1b78220d97",
+  "cpus": [
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95
+  ],
+  "numa_memory_policy": "default first-touch",
+  "reencode": false,
+  "verifier_threads": [
+    1,
+    32
+  ],
+  "verify_reps": 3,
+  "timeout_s": 1200,
+  "rlimit_as_gib": 360,
+  "rank_one": true,
+  "wire_only": true
+}

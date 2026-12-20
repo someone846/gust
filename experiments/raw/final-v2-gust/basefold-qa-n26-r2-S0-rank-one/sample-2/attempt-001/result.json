@@ -1,0 +1,86 @@
+{
+  "status": "ok",
+  "generation": {
+    "status": "ok",
+    "exit_code": 0,
+    "argv": [
+      "taskset",
+      "-c",
+      "64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95",
+      "$WORKSPACE/hypershift/experiments/.build/final-v2-m127/release/gust",
+      "prove",
+      "--domain",
+      "m127",
+      "--base-code",
+      "basefold-qa",
+      "--bits",
+      "26",
+      "--pow",
+      "0",
+      "--threads",
+      "32",
+      "--sample",
+      "26012002",
+      "--setup-seed",
+      "26012102",
+      "--factors",
+      "1,1,1,1,1",
+      "--weights",
+      "0,0,0,0,0",
+      "--query-counts",
+      "347,312,284,260,249",
+      "--verify-reps",
+      "3",
+      "--out",
+      "experiments/raw/final-v2-gust/basefold-qa-n26-r2-S0-rank-one/sample-2/attempt-001",
+      "--expansion",
+      "distinct-sparse",
+      "--rank-one"
+    ],
+    "elapsed_s": 4.3235902229789644
+  },
+  "verification": {
+    "verify-1-wire": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "64",
+        "$WORKSPACE/hypershift/experiments/.build/final-v2-m127/release/gust",
+        "verify",
+        "experiments/raw/final-v2-gust/basefold-qa-n26-r2-S0-rank-one/sample-2/attempt-001/instance.bin",
+        "--threads",
+        "1",
+        "--reps",
+        "3",
+        "--samples",
+        "experiments/raw/final-v2-gust/basefold-qa-n26-r2-S0-rank-one/sample-2/attempt-001/verify-1-wire.csv"
+      ],
+      "elapsed_s": 0.0679694099817425
+    },
+    "verify-32-wire": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95",
+        "$WORKSPACE/hypershift/experiments/.build/final-v2-m127/release/gust",
+        "verify",
+        "experiments/raw/final-v2-gust/basefold-qa-n26-r2-S0-rank-one/sample-2/attempt-001/instance.bin",
+        "--threads",
+        "32",
+        "--reps",
+        "3",
+        "--samples",
+        "experiments/raw/final-v2-gust/basefold-qa-n26-r2-S0-rank-one/sample-2/attempt-001/verify-32-wire.csv"
+      ],
+      "elapsed_s": 0.06746787001611665
+    }
+  },
+  "commitment_sha256": "fdd2e2a2da74973f51a7e9694825272fc90b1f86787e4666a4945b9b58b071f6",
+  "root_hex": "42d49f844807c4347650b296f150df5e310a7d5d59726532897ec314b581bd24",
+  "setup_seed_hex": "a70c4ed974cb0cd53b6d2e35edaa40732799d71e38e491b13e2425ccd908e246",
+  "instance_sha256": "74054f3b3c3a59a20487e14c7f40280382e5eb9d9812094543df5fff095de06f"
+}

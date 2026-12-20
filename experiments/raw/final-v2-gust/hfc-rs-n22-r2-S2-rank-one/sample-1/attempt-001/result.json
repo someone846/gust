@@ -1,0 +1,86 @@
+{
+  "status": "ok",
+  "generation": {
+    "status": "ok",
+    "exit_code": 0,
+    "argv": [
+      "taskset",
+      "-c",
+      "64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95",
+      "$WORKSPACE/hypershift/experiments/.build/final-v2-gold/release/gust",
+      "prove",
+      "--domain",
+      "gold",
+      "--base-code",
+      "hfc-rs",
+      "--bits",
+      "22",
+      "--pow",
+      "0",
+      "--threads",
+      "32",
+      "--sample",
+      "26012001",
+      "--setup-seed",
+      "26012101",
+      "--factors",
+      "1,4,16,64",
+      "--weights",
+      "0,32,32,32",
+      "--query-counts",
+      "221,77,45,32",
+      "--verify-reps",
+      "3",
+      "--out",
+      "experiments/raw/final-v2-gust/hfc-rs-n22-r2-S2-rank-one/sample-1/attempt-001",
+      "--expansion",
+      "distinct-sparse",
+      "--rank-one"
+    ],
+    "elapsed_s": 0.3682328989962116
+  },
+  "verification": {
+    "verify-1-wire": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "64",
+        "$WORKSPACE/hypershift/experiments/.build/final-v2-gold/release/gust",
+        "verify",
+        "experiments/raw/final-v2-gust/hfc-rs-n22-r2-S2-rank-one/sample-1/attempt-001/instance.bin",
+        "--threads",
+        "1",
+        "--reps",
+        "3",
+        "--samples",
+        "experiments/raw/final-v2-gust/hfc-rs-n22-r2-S2-rank-one/sample-1/attempt-001/verify-1-wire.csv"
+      ],
+      "elapsed_s": 0.035679998982232064
+    },
+    "verify-32-wire": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95",
+        "$WORKSPACE/hypershift/experiments/.build/final-v2-gold/release/gust",
+        "verify",
+        "experiments/raw/final-v2-gust/hfc-rs-n22-r2-S2-rank-one/sample-1/attempt-001/instance.bin",
+        "--threads",
+        "32",
+        "--reps",
+        "3",
+        "--samples",
+        "experiments/raw/final-v2-gust/hfc-rs-n22-r2-S2-rank-one/sample-1/attempt-001/verify-32-wire.csv"
+      ],
+      "elapsed_s": 0.03563655895413831
+    }
+  },
+  "commitment_sha256": "e36216cfc0be25439a3884595c5f3dc2d14ce0bf85c3136339db535fffc56ffe",
+  "root_hex": "ec5286a16d6000dd9db5c3007bad1a2a9ceff6767563b867bfd59db1c8076a27",
+  "setup_seed_hex": "5ceb8ea89e3c296284dfb4d87b69392e87f99fe2036f007a3aeef8a325191a05",
+  "instance_sha256": "8317d7b690305f9b8f364c524ab857de2d288538b46df57e84b3ebea704cb1f5"
+}

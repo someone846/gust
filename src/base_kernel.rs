@@ -7,6 +7,7 @@ use std::{sync::OnceLock, time::Duration};
 
 pub(crate) enum Plan {
     Hfc,
+    HfcQa([Base; 256]),
     Rs(OnceLock<Vec<Base>>),
     Qa(Vec<Vec<Base>>),
     BasefoldQa(basefold_qa::Plan),
@@ -16,6 +17,14 @@ impl Plan {
     pub fn new<const C: u64>(pp: &Params<C>) -> Self {
         match pp.config.base {
             BaseCode::Hfc | BaseCode::HfcRs => Self::Hfc,
+            BaseCode::HfcQa => {
+                let mut hash = hash_domain::<C>(33);
+                hash.update(&pp.seed);
+                let mut xof = Xof::new(hash.finalize_xof());
+                let scale = pow::<C>(256, modulus::<C>() - 2);
+                let spectrum = std::array::from_fn(|_| mul::<C>(sample::<C>(&mut xof, true), scale));
+                Self::HfcQa(spectrum)
+            }
             BaseCode::Rs => Self::Rs(OnceLock::new()),
             BaseCode::BasefoldQa => Self::BasefoldQa(basefold_qa::Plan::new::<C>(
                 pp.seed,
@@ -40,6 +49,7 @@ impl Plan {
     pub fn bytes(&self) -> usize {
         match self {
             Self::Hfc => 0,
+            Self::HfcQa(_) => 256 * BASE_BYTES,
             Self::Rs(roots) => roots.get().map_or(0, |roots| roots.capacity() * BASE_BYTES),
             Self::Qa(tables) => tables.iter().map(|t| t.capacity() * BASE_BYTES).sum(),
             Self::BasefoldQa(plan) => plan.bytes(),
@@ -78,7 +88,7 @@ pub(crate) fn prepare_encoder<const C: u64>(pp: &Params<C>) {
             encoder_roots(pp, roots);
         }
         Plan::BasefoldQa(plan) => plan.prepare_encoder::<C>(),
-        Plan::Hfc | Plan::Qa(_) => {}
+        Plan::Hfc | Plan::HfcQa(_) | Plan::Qa(_) => {}
     }
 }
 
@@ -220,7 +230,7 @@ pub(crate) fn encode<const C: u64, T: Symbol<C>>(
             out
         }
         Plan::BasefoldQa(plan) => plan.encode::<C, T>(input, parallel),
-        Plan::Hfc => unreachable!(),
+        Plan::Hfc | Plan::HfcQa(_) => unreachable!(),
     }
 }
 
@@ -247,6 +257,15 @@ pub(crate) fn transpose<const C: u64>(pp: &Params<C>, layer: usize, rows: &[(usi
         }
         Plan::BasefoldQa(plan) => plan.transpose::<C>(input),
         Plan::Hfc => unreachable!(),
+        Plan::HfcQa(spectrum) => {
+            let (msg, parity) = input.split_at_mut(k);
+            qa_parity::<C, E>(spectrum, parity, true);
+            msg.par_iter_mut()
+                .zip(parity)
+                .for_each(|(a, b)| *a = a.add::<C>(*b));
+            input.truncate(k);
+            input
+        }
     }
 }
 
@@ -369,6 +388,15 @@ pub(crate) fn right_extension<const C: u64>(
                         .iter()
                         .map(|&j| plan.lifted_coordinate::<C>(tail, &betas[i..], n, j))
                         .collect()
+                }
+                BaseCode::HfcQa => {
+                    let Plan::HfcQa(spectrum) = &pp.transform else { unreachable!() };
+                    let msg = lift::<C>(tail, &betas[i..]);
+                    let mut parity = msg.clone();
+                    qa_parity::<C, E>(spectrum, &mut parity, false);
+                    coordinates.iter().map(|&j| {
+                        if j < 256 { msg[j] } else { parity[j - 256] }
+                    }).collect()
                 }
                 BaseCode::Hfc | BaseCode::HfcRs => unreachable!(),
             };

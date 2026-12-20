@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "generation": {
+    "status": "ok",
+    "exit_code": 0,
+    "argv": [
+      "taskset",
+      "-c",
+      "64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95",
+      "$WORKSPACE/hypershift/experiments/.build/final-v2-gold/release/gust",
+      "prove",
+      "--domain",
+      "gold",
+      "--base-code",
+      "qa",
+      "--bits",
+      "22",
+      "--pow",
+      "0",
+      "--threads",
+      "32",
+      "--sample",
+      "26012003",
+      "--setup-seed",
+      "26012103",
+      "--factors",
+      "1,1,1,1",
+      "--weights",
+      "0,0,0,0",
+      "--query-counts",
+      "497,497,500,502",
+      "--verify-reps",
+      "3",
+      "--out",
+      "experiments/raw/final-v2-gust/qa-n22-r2-S0/sample-3/attempt-001",
+      "--expansion",
+      "distinct-sparse"
+    ],
+    "elapsed_s": 0.618338682979811
+  },
+  "verification": {
+    "verify-1-wire": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "64",
+        "$WORKSPACE/hypershift/experiments/.build/final-v2-gold/release/gust",
+        "verify",
+        "experiments/raw/final-v2-gust/qa-n22-r2-S0/sample-3/attempt-001/instance.bin",
+        "--threads",
+        "1",
+        "--reps",
+        "3",
+        "--samples",
+        "experiments/raw/final-v2-gust/qa-n22-r2-S0/sample-3/attempt-001/verify-1-wire.csv"
+      ],
+      "elapsed_s": 0.3682632800191641
+    },
+    "verify-32-wire": {
+      "status": "ok",
+      "exit_code": 0,
+      "argv": [
+        "taskset",
+        "-c",
+        "64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95",
+        "$WORKSPACE/hypershift/experiments/.build/final-v2-gold/release/gust",
+        "verify",
+        "experiments/raw/final-v2-gust/qa-n22-r2-S0/sample-3/attempt-001/instance.bin",
+        "--threads",
+        "32",
+        "--reps",
+        "3",
+        "--samples",
+        "experiments/raw/final-v2-gust/qa-n22-r2-S0/sample-3/attempt-001/verify-32-wire.csv"
+      ],
+      "elapsed_s": 0.3680002940236591
+    }
+  },
+  "commitment_sha256": "5a02b4fc1e24584b1211f6733d21436a4d138b96d0346c7a356f8309eed0e1d5",
+  "root_hex": "bb09b889cd12e9a232f8e52b4a490e5bbe46b9683766e7f029da3cd582e84166",
+  "setup_seed_hex": "0245f107addbdea074c7814774be02d764d9958d2522d4d64557ed829b8ba3fe",
+  "instance_sha256": "626bc9b5eb780770c7fbc59f3d580542260ea3a0f8fbb24a2b2fd93a180701bd"
+}

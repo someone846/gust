@@ -1,0 +1,1382 @@
+[
+  {
+    "id": "rs-n22-r2-S0",
+    "base": "rs",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 22,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      207,
+      207,
+      207,
+      208
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.375392961234139920872477188125549485806553",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "rs"
+  },
+  {
+    "id": "rs-n22-r2-S2",
+    "base": "rs",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 22,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      207,
+      75,
+      44,
+      32
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.808553727151458400133981705349294720277237",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "rs"
+  },
+  {
+    "id": "rs-n24-r2-S0",
+    "base": "rs",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      207,
+      207,
+      207,
+      208
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.415408535005225275991252037119617045761466",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "rs"
+  },
+  {
+    "id": "rs-n24-r2-S2",
+    "base": "rs",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      207,
+      75,
+      44,
+      32
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.836471878357984318558561682922586246686405",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "rs"
+  },
+  {
+    "id": "rs-n26-r2-S0",
+    "base": "rs",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 26,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      207,
+      207,
+      207,
+      207,
+      209
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.177025568313947422390916311128535839811760",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "rs"
+  },
+  {
+    "id": "rs-n26-r2-S2",
+    "base": "rs",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 26,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      207,
+      75,
+      44,
+      32,
+      25
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.816505515514092154589896050567489671486783",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "rs"
+  },
+  {
+    "id": "rs-n28-r2-S0",
+    "base": "rs",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      207,
+      207,
+      207,
+      207,
+      209
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.211840608349438016686003487076837975649265",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "rs"
+  },
+  {
+    "id": "rs-n28-r2-S2",
+    "base": "rs",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      207,
+      75,
+      44,
+      32,
+      25
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.821030689047407560564454927037224058634043",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "rs"
+  },
+  {
+    "id": "hfc-rs-n22-r2-S0",
+    "base": "hfc-rs",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 22,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      221,
+      219,
+      217,
+      208
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.188143960878340684617843341859408336902539",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "hfc-rs"
+  },
+  {
+    "id": "hfc-rs-n22-r2-S2",
+    "base": "hfc-rs",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 22,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      221,
+      77,
+      45,
+      32
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "102.146345218258535596986781807151540200916335",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "hfc-rs"
+  },
+  {
+    "id": "hfc-rs-n24-r2-S0",
+    "base": "hfc-rs",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      220,
+      218,
+      216,
+      208
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.177832204393201020978079518106751762230506",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "hfc-rs"
+  },
+  {
+    "id": "hfc-rs-n24-r2-S2",
+    "base": "hfc-rs",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      220,
+      77,
+      45,
+      32
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "102.230229640200264509071840244116982906684670",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "hfc-rs"
+  },
+  {
+    "id": "hfc-rs-n26-r2-S0",
+    "base": "hfc-rs",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 26,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      224,
+      222,
+      220,
+      218,
+      209
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.315597130397010917143302141881720002185889",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "hfc-rs"
+  },
+  {
+    "id": "hfc-rs-n26-r2-S2",
+    "base": "hfc-rs",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 26,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      224,
+      77,
+      45,
+      32,
+      25
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "102.090888428534994002394631361230184315525387",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "hfc-rs"
+  },
+  {
+    "id": "hfc-rs-n28-r2-S0",
+    "base": "hfc-rs",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      223,
+      221,
+      219,
+      217,
+      209
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.315126701135519160090037107660357015066899",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "hfc-rs"
+  },
+  {
+    "id": "hfc-rs-n28-r2-S2",
+    "base": "hfc-rs",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      223,
+      77,
+      45,
+      32,
+      25
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "102.184078202226001328670660441158238119129145",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "hfc-rs"
+  },
+  {
+    "id": "hfc-qa-n22-r2-S0",
+    "base": "hfc-qa",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 22,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      239,
+      238,
+      236,
+      234
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.172906573666417844825817662757199602644177",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "hfc-qa-n22-r2-S2",
+    "base": "hfc-qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 22,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      239,
+      77,
+      45,
+      32
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.861200413940491497732362369983153830501870",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "hfc-qa-n24-r2-S0",
+    "base": "hfc-qa",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      238,
+      236,
+      235,
+      234
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.248693889503576956856570391601617684531588",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "hfc-qa-n24-r2-S2",
+    "base": "hfc-qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      238,
+      77,
+      45,
+      32
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "102.081317454429480013306875650759198401765276",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "hfc-qa-n26-r2-S0",
+    "base": "hfc-qa",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 26,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      242,
+      240,
+      239,
+      237,
+      234
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.180479500848056777668160121860299722842024",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "hfc-qa-n26-r2-S2",
+    "base": "hfc-qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 26,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      242,
+      78,
+      45,
+      32,
+      25
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "102.338224383327538975332145675686726093909222",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "hfc-qa-n28-r2-S0",
+    "base": "hfc-qa",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      240,
+      239,
+      237,
+      236,
+      234
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.201049756128030812525981570270297448234640",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "hfc-qa-n28-r2-S2",
+    "base": "hfc-qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      240,
+      77,
+      45,
+      32,
+      25
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.985227050738768974579395031124857451835129",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "basefold-qa-n22-r2-S0",
+    "base": "basefold-qa",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 22,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      311,
+      283,
+      259,
+      249
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.178683551270299781401043300812903424474236",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "basefold-qa-n22-r2-S2",
+    "base": "basefold-qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 22,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      311,
+      82,
+      46,
+      32
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "102.035441032154263572405005820841922310989761",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "basefold-qa-n24-r2-S0",
+    "base": "basefold-qa",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      328,
+      296,
+      271,
+      249
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.228449825458934059403471713472937565433055",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "basefold-qa-n24-r2-S2",
+    "base": "basefold-qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      328,
+      83,
+      46,
+      32
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.933780859180466842539858574113809121079657",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "basefold-qa-n26-r2-S0",
+    "base": "basefold-qa",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 26,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      347,
+      312,
+      284,
+      260,
+      249
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.132073227751006935176252997967038564989971",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "basefold-qa-n26-r2-S2",
+    "base": "basefold-qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 26,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      347,
+      84,
+      46,
+      32,
+      25
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.590144101048472475244806044974219725989953",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "basefold-qa-n28-r2-S0",
+    "base": "basefold-qa",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      367,
+      329,
+      297,
+      271,
+      249
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.071603740231180051295920777289017203348921",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "basefold-qa-n28-r2-S2",
+    "base": "basefold-qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "m127",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      367,
+      86,
+      47,
+      32,
+      25
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.924042598396295200642443549257061033760770",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "qa-n22-r2-S0",
+    "base": "qa",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 22,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      497,
+      497,
+      500,
+      502
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.157770944795032023113121054186839378564032",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "qa-n22-r2-S2",
+    "base": "qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 22,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      497,
+      98,
+      52,
+      36
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.906312929552520164994170672890620261006557",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "qa-n24-r2-S0",
+    "base": "qa",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      497,
+      497,
+      498,
+      502
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.161113739181097640890750148023390446826630",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "qa-n24-r2-S2",
+    "base": "qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 24,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      497,
+      98,
+      52,
+      36
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.951505210207892627896272525118691736189351",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "qa-n26-r2-S0",
+    "base": "qa",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 26,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      521,
+      498,
+      499,
+      501,
+      503
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.104299630953412909879011943410480654740407",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "qa-n26-r2-S2",
+    "base": "qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 26,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      521,
+      98,
+      52,
+      36,
+      27
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.637665746456203880024522704453455173734933",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "qa-n28-r2-S0",
+    "base": "qa",
+    "schedule": "S0",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "queries": [
+      561,
+      498,
+      498,
+      499,
+      503
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.049103209839710464205037575690726234966414",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  {
+    "id": "qa-n28-r2-S2",
+    "base": "qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 28,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      561,
+      98,
+      52,
+      36,
+      27
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.621618846931335499901162235778861492804804",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  }
+]

@@ -4,12 +4,12 @@ The final evaluation consists of the [main paper section](Gust_Section7_Final.te
 
 | Dataset | Scope |
 | --- | --- |
-| [Performance](processed/main_results.csv) | Half rate at log sizes 20, 24, 26 and 28, plus quarter rate at 28 |
-| [Rate shifting](processed/rate_shifting.csv) | Matched fixed-rate and progressively inflated folds for four Gust codes |
-| [Nonfoldable QA](processed/non_foldable.csv) | Six audited prior runs using independent QA encoders on Goldilocks |
-| [Opening optimization](processed/foldable_ablation.csv) | Dense versus factored, with equality of paired proof bytes checked |
-| [Security](processed/security_comparison.csv) | Per-profile statistical errors and native model differences |
-| [Failure log](processed/failure_log.csv) | Final attempts and archived failures |
+| [Performance](processed/main_results_v2.csv) | Half rate at log sizes 20, 24, 26 and 28, plus quarter rate at 28 |
+| [Rate shifting](processed/rate_shifting_v2.csv) | Matched fixed-rate and progressively inflated folds for four Gust codes |
+| [Nonfoldable QA](processed/non_foldable_v2.csv) | Six audited prior runs using independent QA encoders on Goldilocks |
+| [Opening optimization](processed/hfcqa_ablation.csv) | Dense versus factored, with equality of paired proof bytes checked |
+| [Security](processed/security_comparison_v2.csv) | Per-profile statistical errors and native model differences |
+| [Failure log](processed/failure_log_v2.csv) | Final attempts and archived failures |
 
 ## Reproduce the final results
 

@@ -1,0 +1,55 @@
+Security level: 110.41 bits using list decoding
+Source field: 64.00 bits, target field: 192.00 bits
+Initial:
+  commit   size 1×67108864/16 rate 2⁻1.00 samples 257 in-domain
+  sumcheck size 67108864 rounds 4 pow 0.00 standard
+Round 0:
+  commit   size 1×4194304/16 rate 2⁻4.00 samples 58 in-domain
+  pow      0.00 bits
+  sumcheck size 4194304 rounds 4 pow 0.00 standard
+Round 1:
+  commit   size 1×262144/16 rate 2⁻7.00 samples 33 in-domain
+  pow      0.00 bits
+  sumcheck size 262144 rounds 4 pow 0.00 standard
+Round 2:
+  commit   size 1×16384/16 rate 2⁻10.00 samples 23 in-domain
+  pow      0.00 bits
+  sumcheck size 16384 rounds 4 pow 0.00 standard
+Round 3:
+  commit   size 1×1024/16 rate 2⁻13.00 samples 18 in-domain
+  pow      0.00 bits
+  sumcheck size 1024 rounds 4 pow 0.00 standard
+Round 4:
+  commit   size 1×64/16 rate 2⁻16.00 samples 14 in-domain
+  pow      0.00 bits
+  sumcheck size 64 rounds 4 pow 0.00 standard
+Final:
+  pow      0.00bits
+  sumcheck size 4 rounds 2 pow 0.00 standard
+------------------------------------
+Round by round soundness analysis:
+------------------------------------
+no loss -- initial vector RLC (1 vector)
+188.8 bits -- initial linear-form RLC (10 linear form)
+158.4 bits -- OOD commitment
+151.1 bits -- (x4) prox gaps: 151.1, sumcheck: 186.7, pow: 0.0, list size 2^4.3
+156.4 bits -- OOD sample
+110.4 bits -- query error: 110.4, combination: 175.7, pow: 0.0
+147.6 bits -- (x4) prox gaps: 147.6, sumcheck: 183.7, pow: 0.0, list size 2^7.3
+154.4 bits -- OOD sample
+111.9 bits -- query error: 111.9, combination: 174.8, pow: 0.0
+144.1 bits -- (x4) prox gaps: 144.1, sumcheck: 180.7, pow: 0.0, list size 2^10.3
+152.4 bits -- OOD sample
+113.2 bits -- query error: 113.2, combination: 172.6, pow: 0.0
+140.6 bits -- (x4) prox gaps: 140.6, sumcheck: 177.7, pow: 0.0, list size 2^13.3
+150.4 bits -- OOD sample
+113.4 bits -- query error: 113.4, combination: 170.1, pow: 0.0
+137.1 bits -- (x4) prox gaps: 137.1, sumcheck: 174.7, pow: 0.0, list size 2^16.3
+148.4 bits -- OOD sample
+115.7 bits -- query error: 115.7, combination: 167.4, pow: 0.0
+133.6 bits -- (x4) prox gaps: 133.6, sumcheck: 171.7, pow: 0.0, list size 2^19.3
+111.0 bits -- query error: 111.0, pow: 0.0
+191.0 bits -- (x2) combination: 191.0, pow: 0.0
+
+WHIR Commit 2.446 s, Open
+WHIR Open 9.862 s, verified 276032 B

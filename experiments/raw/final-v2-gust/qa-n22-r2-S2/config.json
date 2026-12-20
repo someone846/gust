@@ -1,0 +1,80 @@
+{
+  "config": {
+    "id": "qa-n22-r2-S2",
+    "base": "qa",
+    "schedule": "S2",
+    "schedule_aliases": [],
+    "log2_n": 22,
+    "initial_rate": "1/2",
+    "domain": "gold",
+    "pow": 0,
+    "expansion": "distinct-sparse",
+    "factors": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "weights": [
+      0,
+      32,
+      32,
+      32
+    ],
+    "queries": [
+      497,
+      98,
+      52,
+      36
+    ],
+    "meets_100_bits_in_stated_model": true,
+    "modeled_interactive_bits": "101.906312929552520164994170672890620261006557",
+    "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+    "bottom_code": "QA"
+  },
+  "binary_sha256": "43763eed82fa86298c6b8599890f57775f05825ab7ea94d89a4d6d170591bbbc",
+  "cpus": [
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95
+  ],
+  "numa_memory_policy": "default first-touch",
+  "reencode": false,
+  "verifier_threads": [
+    1,
+    32
+  ],
+  "verify_reps": 3,
+  "timeout_s": 1200,
+  "rlimit_as_gib": 360,
+  "wire_only": true
+}

@@ -1,0 +1,5 @@
+scheme,log2_n,mode,status,samples,open_ms_median,commit_encoding_ms_median,commit_root_ms_median,refresh_ms_median,first_refresh_ms_median,transpose_ms_median,rank_one_ms_median,rss_gib_median,total_kib_median,reason,source
+Gust[HFCQA],24,QA bottom + all foldable optimizations,verified,3,1130.911447,883.446976,42.612127,45.555811,36.033684,0.0,15.078819,1.4790916442871094,293.6875,,
+Gust[HFCQA],24,QA bottom reference re-encoding,failed,0,,,,,,,,,,final sumcheck mismatch,raw/final-v2-gust/hfc-qa-n24-r2-S2-reencode
+Gust[HFCQA],28,QA bottom + all foldable optimizations,verified,3,17202.110634,18068.576151,670.146043,595.0444259999999,535.013789,0.0,26.980338999999997,23.980003356933594,366.2578125,,
+Gust[HFCQA],28,QA bottom reference re-encoding,failed,0,,,,,,,,,,final sumcheck mismatch,raw/final-v2-gust/hfc-qa-n28-r2-S2-reencode

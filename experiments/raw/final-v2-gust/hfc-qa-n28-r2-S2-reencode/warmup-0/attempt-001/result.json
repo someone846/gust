@@ -1,0 +1,43 @@
+{
+  "status": "process_error",
+  "generation": {
+    "status": "process_error",
+    "exit_code": 1,
+    "argv": [
+      "taskset",
+      "-c",
+      "64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95",
+      "$WORKSPACE/hypershift/experiments/.build/final-v2-m127/release/gust",
+      "prove",
+      "--domain",
+      "m127",
+      "--base-code",
+      "hfc-qa",
+      "--bits",
+      "28",
+      "--pow",
+      "0",
+      "--threads",
+      "32",
+      "--sample",
+      "26012000",
+      "--setup-seed",
+      "26012100",
+      "--factors",
+      "1,4,16,64,256",
+      "--weights",
+      "0,32,32,32,32",
+      "--query-counts",
+      "240,77,45,32,25",
+      "--verify-reps",
+      "3",
+      "--out",
+      "experiments/raw/final-v2-gust/hfc-qa-n28-r2-S2-reencode/warmup-0/attempt-001",
+      "--expansion",
+      "distinct-sparse",
+      "--reencode"
+    ],
+    "elapsed_s": 38.271863239002414
+  },
+  "verification": {}
+}

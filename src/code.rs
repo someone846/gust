@@ -36,9 +36,19 @@ fn hfc_interleaved<const C: u64>(
         .for_each(|(j, out)| {
             for a in 0..outer {
                 let input: &[Base; 256] = msg[a * branch + j * 256..][..256].try_into().unwrap();
+                let qa_parity = match &pp.transform {
+                    base_kernel::Plan::HfcQa(spectrum) => {
+                        let mut values = input.to_vec();
+                        base_kernel::qa_parity::<C, Base>(spectrum, &mut values, false);
+                        Some(values)
+                    }
+                    _ => None,
+                };
                 for k in 0..256 {
                     out[k * outer + a] = input[k];
-                    out[(256 + k) * outer + a] = kernel.dot::<C>(input, &pp.r[k]);
+                    out[(256 + k) * outer + a] = qa_parity
+                        .as_ref()
+                        .map_or_else(|| kernel.dot::<C>(input, &pp.r[k]), |v| v[k]);
                 }
             }
         });
@@ -409,6 +419,12 @@ impl Cache {
 pub fn encode_tail<const C: u64>(pp: &Params<C>, y: &[E], kernel: Kernel) -> [E; 512] {
     let mut base = [E::ZERO; 512];
     base[..256].copy_from_slice(y);
+    if let base_kernel::Plan::HfcQa(spectrum) = &pp.transform {
+        let mut parity = y.to_vec();
+        base_kernel::qa_parity::<C, E>(spectrum, &mut parity, true);
+        base[256..].copy_from_slice(&parity);
+        return base;
+    }
     let planes = std::array::from_fn(|i| std::array::from_fn(|j| y[j].0[i]));
     for (out, r) in base[256..].iter_mut().zip(pp.r.iter()) {
         *out = kernel.dot3::<C>(&planes, r);

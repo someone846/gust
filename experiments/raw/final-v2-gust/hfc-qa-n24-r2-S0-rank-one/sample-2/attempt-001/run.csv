@@ -1,0 +1,2 @@
+domain,bits,threads,pow,height,sample,fused,scalar,commit_bytes,proof_bytes,total_bytes,commit_ms,open_ms,serialize_ms,verify_median_ms,verify_p95_ms,rss_kib,setup_ms,disk_read_ms,envelope_ms,encoding_ms,initial_root_ms,claim_ms,commit_state_bytes,dense_weight_bytes,scan_passes,verify_reps,scan_cumulative_hwm_kib
+m127,24,32,0,10,26012002,true,false,96,601792,601888,994.371739,792.229244,0.530221,2.152907,2.186118,1555092,0.535192,0.089971,1.255037,931.818369,42.590566,7.476272,805437440,536870912,16,3,1555092

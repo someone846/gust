@@ -1,0 +1,4 @@
+base,expansion,refresh_mode,transform_table_bytes,round,n,k,native_n,L,t,queries,leaf_bytes,path_bytes,protocol_bytes,kernel_or_local_ms,layout_ms,root_ms,root_sparse_worker_ms,root_hash_worker_ms,root_upper_ms,transpose_ms,rank_one_ms
+BasefoldQa,DistinctSparse,local,2096128,0,131072,65536,131072,1,0,295,75264,75360,1480,13.180847,2.205054,5.833894,0.000000,0.000000,0.000000,0.000000,0.253716
+BasefoldQa,DistinctSparse,local,2096128,1,8192,4096,8192,1,0,269,136704,34592,1384,3.958618,0.000000,2.304317,0.000000,0.000000,0.000000,0.000000,0.896923
+BasefoldQa,DistinctSparse,local,2096128,2,512,256,512,1,0,248,107008,6336,9480,1.100078,0.000000,0.479272,0.000000,0.000000,0.000000,0.000000,1.417955

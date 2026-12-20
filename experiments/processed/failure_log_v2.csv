@@ -1,0 +1,5 @@
+family,profile,sample,status,reason,source
+Gust[QA],qa-n28-r2-S0,warmup-0,partial,"n28 generic QA warmup accepted but formal samples incomplete",experiments/raw/final-v2-gust/qa-n28-r2-S0
+Gust[QA],qa-n28-r2-S2,warmup-0,unavailable,"n28 generic QA formal run interrupted before three samples",experiments/raw/final-v2-gust/qa-n28-r2-S2
+Gust[HFCQA],hfc-qa-n24-r2-S2-reencode,warmup-0,failed,"reference re-encoding final sumcheck mismatch",experiments/raw/final-v2-gust/hfc-qa-n24-r2-S2-reencode/warmup-0/attempt-001/prove.log
+Gust[HFCQA],hfc-qa-n28-r2-S2-reencode,warmup-0,unattempted,"blocked by the n24 reference correctness failure",experiments/raw/final-v2-gust

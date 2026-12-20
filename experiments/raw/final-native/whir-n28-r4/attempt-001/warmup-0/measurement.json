@@ -1,0 +1,20 @@
+{
+  "bits": "28",
+  "sample": 0,
+  "threads": "32",
+  "max_pow": "0",
+  "commit_bytes": "56",
+  "proof_bytes": 217160,
+  "total_bytes": "217208",
+  "commit_ms": "18879.940604",
+  "open_ms": 61662.201456,
+  "serialize_ms": "0.327808",
+  "rss_kib": 43277652,
+  "setup_ms": "0.013740",
+  "queries": "256",
+  "verify_ms": 3.063341,
+  "verify_1_ms": 1.4834265,
+  "commitment_bytes": 56,
+  "verified": true,
+  "input_seed": 26012000
+}

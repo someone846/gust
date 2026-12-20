@@ -56,9 +56,18 @@ def native(bits, base):
             d, _ = hfc_step(2**logk, d, 2, q, level_bits)
             distances[logk] = d
         return [(distances[logk], -STAGE_SETUP_BITS) for logk in dimensions]
-    if base != "hfc":
+    if base not in ("hfc", "hfc-qa"):
         return native_chain(bits, base)
     q = FIELDS["M127"]
+    if base == "hfc-qa":
+        d, _ = qa_distance(256, q, STAGE_SETUP_BITS + 1)
+        chain = [(d, -STAGE_SETUP_BITS)]
+        n = 512
+        for fold in reversed(folds_for(bits)[1:]):
+            arity = 2**fold
+            chain.append(hfc_step(n, chain[-1][0], arity, q, STAGE_SETUP_BITS))
+            n *= arity
+        return chain[::-1]
     k = 256
     zeros = first_true(2*k, lambda s: choose_upper(2*k, s) + (k-s)*lg(q) - lg(q-1)
                        <= -STAGE_SETUP_BITS - 1 - ROUNDING_SLACK)
@@ -89,7 +98,7 @@ def opening_errors(stages, *, include_queries=True):
 def account(base, bits, factors, weights, *, single_target=None):
     folds = folds_for(bits)
     root_extension = factors[0] != 1
-    m127 = base in ("hfc", "basefold-qa")
+    m127 = base in ("hfc", "hfc-qa", "basefold-qa")
     q = FIELDS["M127"] if m127 else GOLD
     extension_degree = 2 if m127 else 3
     field = D(q**extension_degree)

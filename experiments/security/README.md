@@ -6,6 +6,13 @@ In the Gust classical ROM theorem, `q_pin`, `q_init`, and each `q_r` scale their
 
 ## Gust
 
+The new M127 HFC profile is named HFCQA. Its bottom code is the systematic
+256-symbol Walsh QA transform with an independent nonzero spectrum. The
+finite-length distance report starts from the QA ensemble bound at the
+512-symbol bottom and applies the HFC superregular mixing induction above it.
+Its verifier evaluates the QA bottom once and reuses shared parent columns
+through the grouped history path.
+
 The [per-profile ledgers](final/) follow the supplied manuscript Sections 4–6. For each native chain, the ledger gives the finite-length distance bound, the setup failure contribution, the inflated distance, integral Johnson proximity radius and list cap. RS has a deterministic MDS bound. HFC and HFC-RS use the superregular local mixing bounds below. The HFC bottom over M127 is a random dense systematic generator. The BaseFold-style path has a length-128 Walsh-spectrum QA bottom conditioned on nonzero eigenvalues and binary superregular mixing above it. A union bound charges the distinct binary levels used by each Gust stage. Nonfoldable QA samples each layer independently. The code ensemble and challenge analysis use ideal draws and the runtime expands its setup from public seeds.
 
 The final profile uses distinct sample positions per sparse column. With `z=n-d` native zeros, a fixed support is missed with probability `binom(z,w)/binom(n,w)`. The support union uses padded zero sets of size `z`. Cancellation is bounded by the shortened-code argument in Section 4 (bound III). If the certificate does not improve the guaranteed distance, the deterministic prefix bound is used. The retained legacy analysis below covers earlier samplers.

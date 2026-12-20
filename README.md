@@ -4,6 +4,7 @@ Gust（原 HyperShift）使用 inflated codes 构造单点多线性多项式承�
 新实验入口见 [experiments/README.md](experiments/README.md)。当前 Rust 包和默认二进制名为
 `gust`，`hypershift` 二进制入口仍可回放历史实验。
 最终论文正文、附录、逐层参数和复现命令见 [Gust 论文实验](experiments/README.md)。
+M127 的 HFCQA 入口使用 `--base-code hfc-qa`，底层是快速 Walsh QA 编码。
 
 ## 历史试验入口
 

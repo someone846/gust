@@ -1,0 +1,324 @@
+{
+  "base_field_order": 18446744069414584321,
+  "challenge_field_order": 6277101731002175853884774869567645561244584131361410908161,
+  "terminal_dimension": 256,
+  "construction_scope": "canonical uninflated root, finite-length S2/S0 schedule",
+  "setup_model": "ideal independent draws for seed-derived public code parameters",
+  "epsilon_setup": "9.62964972193617926527988971292463659269050825E-34",
+  "epsilon_commit": "1.08427608166541115175641675469646409900468377E-102",
+  "epsilon_open": "3.65958501418728904351353227527793283525535662E-31",
+  "epsilon_single_open": "3.66921466390922522277881216499085747184804713E-31",
+  "epsilon_two_open": "7.32879967809651426629234444026879030710340375E-31",
+  "maximum_challenge_error": "7.77787585461578781023782632364510602103962560E-32",
+  "modeled_interactive_bits": "101.104299630953412909879011943410480654740407",
+  "meets_100_bits_in_stated_model": true,
+  "fiat_shamir_rom_security_bits": null,
+  "stages": [
+    {
+      "stage": 0,
+      "k": 4194304,
+      "native_length": 8388608,
+      "width": 16,
+      "sigma": 1,
+      "weight": 0,
+      "inflated_length": 8388608,
+      "oracle_symbols": 134217728,
+      "base_distance": 2018986,
+      "inflated_distance": 2018986,
+      "distance_bound": "native code",
+      "base_setup_log2_increment": -112,
+      "inflation_setup_log2": null,
+      "johnson_radius": 1078869,
+      "proximity": "0.12861120700836181640625",
+      "johnson_list_cap": 355526,
+      "query_count": 521,
+      "query_error": "7.08657586497220664995400005346425131095160771E-32",
+      "ood_points": 2,
+      "ood_degree": 26,
+      "ood_error": "1.08427608166541115175641675469646409900468377E-102",
+      "claim_batch_error": "5.66385595192891996113870058809119423658742532E-53",
+      "beep": [
+        {
+          "fold_index": 0,
+          "zero_evader_points": 4,
+          "degree": 25,
+          "ood_error": "2.40257378272863691324898247102822628020782059E-48",
+          "fold_error": "2.85151026174977815256304890051286447976829754E-52",
+          "batch_error": "5.66385595192891996113870058809119423658742532E-53"
+        },
+        {
+          "fold_index": 1,
+          "zero_evader_points": 4,
+          "degree": 24,
+          "ood_error": "2.04061777750675517575704168526812365399610850E-48",
+          "fold_error": "2.85151026174977815256304890051286447976829754E-52",
+          "batch_error": "5.66385595192891996113870058809119423658742532E-53"
+        },
+        {
+          "fold_index": 2,
+          "zero_evader_points": 4,
+          "degree": 23,
+          "ood_error": "1.72118694382736507504770176940802526842787001E-48",
+          "fold_error": "2.85151026174977815256304890051286447976829754E-52",
+          "batch_error": "5.66385595192891996113870058809119423658742532E-53"
+        },
+        {
+          "fold_index": 3,
+          "zero_evader_points": 4,
+          "degree": 22,
+          "ood_error": "1.44081234956001169600013731259696172927068984E-48",
+          "fold_error": "2.85151026174977815256304890051286447976829754E-52",
+          "batch_error": "5.66385595192891996113870058809119423658742532E-53"
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "k": 262144,
+      "native_length": 524288,
+      "width": 16,
+      "sigma": 1,
+      "weight": 0,
+      "inflated_length": 524288,
+      "oracle_symbols": 8388608,
+      "base_distance": 131072,
+      "inflated_distance": 131072,
+      "distance_bound": "native code",
+      "base_setup_log2_increment": -112,
+      "inflation_setup_log2": null,
+      "johnson_radius": 70240,
+      "proximity": "0.13397216796875",
+      "johnson_list_cap": 27587,
+      "query_count": 498,
+      "query_error": "7.77787585461578781023782632364510602103962560E-32",
+      "ood_points": 2,
+      "ood_degree": 22,
+      "ood_error": "4.67401646970271962038010589116248293999709407E-105",
+      "claim_batch_error": "4.39486265831087219972472711204445737877784754E-54",
+      "beep": [
+        {
+          "fold_index": 4,
+          "zero_evader_points": 4,
+          "degree": 21,
+          "ood_error": "1.31840871353135617485422236819753055952135533E-49",
+          "fold_error": "1.99797622174233529172609073388572741566471073E-53",
+          "batch_error": "4.39486265831087219972472711204445737877784754E-54"
+        },
+        {
+          "fold_index": 5,
+          "zero_evader_points": 4,
+          "degree": 20,
+          "ood_error": "1.08465811140942810853849773968462158012050973E-49",
+          "fold_error": "1.99797622174233529172609073388572741566471073E-53",
+          "batch_error": "4.39486265831087219972472711204445737877784754E-54"
+        },
+        {
+          "fold_index": 6,
+          "zero_evader_points": 4,
+          "degree": 19,
+          "ood_error": "8.83460810856175503330284774583997305893030930E-50",
+          "fold_error": "1.99797622174233529172609073388572741566471073E-53",
+          "batch_error": "4.39486265831087219972472711204445737877784754E-54"
+        },
+        {
+          "fold_index": 7,
+          "zero_evader_points": 4,
+          "degree": 18,
+          "ood_error": "7.11644186895725782012108367007080218717066435E-50",
+          "fold_error": "1.99797622174233529172609073388572741566471073E-53",
+          "batch_error": "4.39486265831087219972472711204445737877784754E-54"
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "k": 16384,
+      "native_length": 32768,
+      "width": 16,
+      "sigma": 1,
+      "weight": 0,
+      "inflated_length": 32768,
+      "oracle_symbols": 524288,
+      "base_distance": 8192,
+      "inflated_distance": 8192,
+      "distance_bound": "native code",
+      "base_setup_log2_increment": -112,
+      "inflation_setup_log2": null,
+      "johnson_radius": 4389,
+      "proximity": "0.133941650390625",
+      "johnson_list_cap": 2033,
+      "query_count": 499,
+      "query_error": "6.85534593487874685075625230025673588152255629E-32",
+      "ood_points": 2,
+      "ood_degree": 18,
+      "ood_error": "1.69846953883313606585214534413160315227580752E-107",
+      "claim_batch_error": "3.23875585759452031103069207191299592237480119E-55",
+      "beep": [
+        {
+          "fold_index": 8,
+          "zero_evader_points": 4,
+          "degree": 17,
+          "ood_error": "5.80122371624070206112259523137106938412935868E-51",
+          "fold_error": "1.34711852099455306198108864535643352285299158E-54",
+          "batch_error": "3.23875585759452031103069207191299592237480119E-55"
+        },
+        {
+          "fold_index": 9,
+          "zero_evader_points": 4,
+          "degree": 16,
+          "ood_error": "4.55201682771459453643670934355592489503599873E-51",
+          "fold_error": "1.34711852099455306198108864535643352285299158E-54",
+          "batch_error": "3.23875585759452031103069207191299592237480119E-55"
+        },
+        {
+          "fold_index": 10,
+          "zero_evader_points": 4,
+          "degree": 15,
+          "ood_error": "3.51632464451677472545026261165647427080074213E-51",
+          "fold_error": "1.34711852099455306198108864535643352285299158E-54",
+          "batch_error": "3.23875585759452031103069207191299592237480119E-55"
+        },
+        {
+          "fold_index": 11,
+          "zero_evader_points": 4,
+          "degree": 14,
+          "ood_error": "2.66830869222234899462513162448187882641148266E-51",
+          "fold_error": "1.34711852099455306198108864535643352285299158E-54",
+          "batch_error": "3.23875585759452031103069207191299592237480119E-55"
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "k": 1024,
+      "native_length": 2048,
+      "width": 16,
+      "sigma": 1,
+      "weight": 0,
+      "inflated_length": 2048,
+      "oracle_symbols": 32768,
+      "base_distance": 512,
+      "inflated_distance": 512,
+      "distance_bound": "native code",
+      "base_setup_log2_increment": -112,
+      "inflation_setup_log2": null,
+      "johnson_radius": 273,
+      "proximity": "0.13330078125",
+      "johnson_list_cap": 99,
+      "query_count": 501,
+      "query_error": "7.44853647376222692940364219656496772374683128E-32",
+      "ood_points": 2,
+      "ood_degree": 14,
+      "ood_error": "2.41306495052338280979870041751281947466304835E-110",
+      "claim_batch_error": "1.57716099312276198126924995139885192481606157E-56",
+      "beep": [
+        {
+          "fold_index": 12,
+          "zero_evader_points": 4,
+          "degree": 13,
+          "ood_error": "5.88056019921147620658867414479337576444677008E-53",
+          "fold_error": "7.51939382579741065817258562687129402538566730E-56",
+          "batch_error": "1.57716099312276198126924995139885192481606157E-56"
+        },
+        {
+          "fold_index": 13,
+          "zero_evader_points": 4,
+          "degree": 12,
+          "ood_error": "4.26943371348514304890664707350707047552845574E-53",
+          "fold_error": "7.51939382579741065817258562687129402538566730E-56",
+          "batch_error": "1.57716099312276198126924995139885192481606157E-56"
+        },
+        {
+          "fold_index": 14,
+          "zero_evader_points": 4,
+          "degree": 11,
+          "ood_error": "3.01450516006635703023930458155946271374479748E-53",
+          "fold_error": "7.51939382579741065817258562687129402538566730E-56",
+          "batch_error": "1.57716099312276198126924995139885192481606157E-56"
+        },
+        {
+          "fold_index": 15,
+          "zero_evader_points": 4,
+          "degree": 10,
+          "ood_error": "2.05894758559275802898661606554160420309049756E-53",
+          "fold_error": "7.51939382579741065817258562687129402538566730E-56",
+          "batch_error": "1.57716099312276198126924995139885192481606157E-56"
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "k": 256,
+      "native_length": 512,
+      "width": 4,
+      "sigma": 1,
+      "weight": 0,
+      "inflated_length": 512,
+      "oracle_symbols": 2048,
+      "base_distance": 128,
+      "inflated_distance": 128,
+      "distance_bound": "native code",
+      "base_setup_log2_increment": -112,
+      "inflation_setup_log2": null,
+      "johnson_radius": 68,
+      "proximity": "0.1328125",
+      "johnson_list_cap": 58,
+      "query_count": 503,
+      "query_error": "7.42751601364392139245351337917361414409972017E-32",
+      "ood_points": 2,
+      "ood_degree": 10,
+      "ood_error": "4.19521786294341981308004218586183638931802291E-111",
+      "claim_batch_error": "9.23993309102224191046631284657913248882137083E-57",
+      "beep": [
+        {
+          "fold_index": 16,
+          "zero_evader_points": 4,
+          "degree": 9,
+          "ood_error": "4.28347927322626485493072308264374575307297197E-53",
+          "fold_error": "2.94722003765364612661425495968472329384819587E-56",
+          "batch_error": "9.23993309102224191046631284657913248882137083E-57"
+        },
+        {
+          "fold_index": 17,
+          "zero_evader_points": 4,
+          "degree": 8,
+          "ood_error": "2.67415502257807968995522660364407599521214650E-53",
+          "fold_error": "2.94722003765364612661425495968472329384819587E-56",
+          "batch_error": "9.23993309102224191046631284657913248882137083E-57"
+        }
+      ]
+    }
+  ],
+  "id": "qa-n26-r2-S0",
+  "base": "qa",
+  "schedule": "S0",
+  "schedule_aliases": [],
+  "log2_n": 26,
+  "initial_rate": "1/2",
+  "domain": "gold",
+  "pow": 0,
+  "expansion": "distinct-sparse",
+  "factors": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "weights": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "queries": [
+    521,
+    498,
+    499,
+    501,
+    503
+  ],
+  "bottom_code": "QA",
+  "target_single_open_bits": 100
+}

@@ -133,12 +133,14 @@ pub enum BaseCode {
     Rs,
     Qa,
     HfcRs,
-    BasefoldQa,
+    BasefoldQa = 4,
+    /// HFC with a Walsh QA bottom code over the M127 base field.
+    HfcQa = 5,
 }
 
 impl BaseCode {
     pub fn is_hfc(self) -> bool {
-        matches!(self, Self::Hfc | Self::HfcRs)
+        matches!(self, Self::Hfc | Self::HfcRs | Self::HfcQa)
     }
 
     pub fn has_local_mixing(self) -> bool {
@@ -179,7 +181,8 @@ impl CodeConfig {
             1 => BaseCode::Rs,
             2 => BaseCode::Qa,
             3 => BaseCode::HfcRs,
-            4 => BaseCode::BasefoldQa,
+            4 => BaseCode::HfcQa,
+            5 => BaseCode::BasefoldQa,
             _ => return Err("invalid base code"),
         };
         let expansion = match bytes[1] {
@@ -245,7 +248,7 @@ impl<const C: u64> Params<C> {
     ) -> Result<Self> {
         #[cfg(feature = "m127")]
         let supported_field =
-            C == M127 && matches!(config.base, BaseCode::Hfc | BaseCode::BasefoldQa);
+            C == M127 && matches!(config.base, BaseCode::Hfc | BaseCode::HfcQa | BaseCode::BasefoldQa);
         #[cfg(not(feature = "m127"))]
         let supported_field = [P64, GOLD].contains(&C) && config.base != BaseCode::BasefoldQa;
         if !supported_field
@@ -301,7 +304,9 @@ impl<const C: u64> Params<C> {
                 let rt = transpose_bottom(&r);
                 (r.into(), rt)
             }
-            BaseCode::Rs | BaseCode::Qa | BaseCode::BasefoldQa => (Arc::from([]), Arc::from([])),
+            BaseCode::Rs | BaseCode::Qa | BaseCode::HfcQa | BaseCode::BasefoldQa => {
+                (Arc::from([]), Arc::from([]))
+            }
         };
         let mut pp = Self {
             profile,

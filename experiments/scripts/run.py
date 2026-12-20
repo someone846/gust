@@ -221,7 +221,7 @@ def main():
     if args.wire_only:
         identity["wire_only"] = True
     for config in selected:
-        if args.rank_one and config["base"] not in ("hfc", "hfc-rs", "basefold-qa"):
+        if args.rank_one and config["base"] not in ("hfc", "hfc-rs", "hfc-qa", "basefold-qa"):
             p.error("rank-one tracking requires local generator-column mixing")
         if not config["meets_100_bits_in_stated_model"] and not args.allow_unmodeled:
             print(f"{config['id']} skipped: insufficient modeled interactive bound", flush=True)

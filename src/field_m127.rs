@@ -44,7 +44,8 @@ pub fn mul<const C: u64>(a: Base, b: Base) -> Base {
 mod tests {
     use super::*;
     use crate::{
-        E, InflationSchedule, Metrics, Options, Params, Profile, commit, open_rank_one, verify,
+        BaseCode, CodeConfig, E, Expansion, InflationSchedule, Metrics, Options, Params, Profile,
+        commit, open_rank_one, verify,
     };
 
     #[test]
@@ -91,5 +92,33 @@ mod tests {
         verify(&pp, &commitment, &point, opening.value, &bytes).unwrap();
         bytes.pop();
         assert!(verify(&pp, &commitment, &point, opening.value, &bytes).is_err());
+    }
+
+    #[test]
+    fn hfcqa_fast_bottom_matches_commit_open_verify_and_rejects_tampering() {
+        let profile = Profile { bits: 14, pow: 0 };
+        let config = CodeConfig {
+            base: BaseCode::HfcQa,
+            expansion: Expansion::DistinctSparse,
+            queries: [32, 24, 0, 0, 0, 0],
+        };
+        let schedule = InflationSchedule {
+            factors: [1, 4, 1, 1, 1, 1],
+            weights: [0, 8, 0, 0, 0, 0],
+        };
+        let pp = Params::<M127>::setup_with_schedule(profile, [23; 32], config, Some(schedule))
+            .unwrap();
+        let message = (0..1 << profile.bits).map(|i| (1 << 126) + i * 17).collect();
+        let point = vec![E([19, 31]); profile.bits as usize];
+        let mut metrics = Metrics::default();
+        let (commitment, prover) =
+            commit(&pp, message, Options::default(), &mut metrics).unwrap();
+        let opening = open_rank_one(&pp, prover, &point, &mut metrics).unwrap();
+        let mut bytes = opening.to_bytes();
+        verify(&pp, &commitment, &point, opening.value, &bytes).unwrap();
+        let middle = bytes.len() / 2;
+        bytes[middle] ^= 1;
+        assert!(verify(&pp, &commitment, &point, opening.value, &bytes).is_err());
+        assert!(verify(&pp, &commitment, &point, opening.value.add::<M127>(E::ONE), &opening.to_bytes()).is_err());
     }
 }
